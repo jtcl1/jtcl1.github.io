@@ -119,11 +119,8 @@ if (cur && !EDIT && matchMedia("(hover: hover) and (pointer: fine)").matches) {
 // back-to-top button: after the first screen, but not while a walking section is pinned (its controls sit at the bottom)
 const toTop = $(".to-top");
 if (toTop) {
-  const walks = $$("[data-walk]");
-  const upd = () => {
-    const pinned = walks.some((s) => { const r = s.getBoundingClientRect(); return r.top <= 1 && r.bottom >= innerHeight - 1; });
-    toTop.classList.toggle("show", scrollY > innerHeight * 0.9 && !pinned);
-  };
+  const bar = $(".topbar");
+  const upd = () => { toTop.classList.toggle("show", scrollY > innerHeight * 0.9 && !walkPinned()); bar?.classList.toggle("scrolled", scrollY > 30); };
   addEventListener("scroll", upd, { passive: true }); upd();
   toTop.addEventListener("click", () => { toTop.classList.add("fly"); setTimeout(() => toTop.classList.remove("fly"), 700); lenis ? lenis.scrollTo(0, { duration: 1.4 }) : scrollTo({ top: 0, behavior: "smooth" }); });
 }
@@ -212,6 +209,7 @@ function setupWalk(sec) {
       trigger: sec, start: "top top", end: () => "+=" + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1,
       onUpdate: (st) => {
         loadNear();
+        if (sec.classList.contains("social-walk")) stickHeads(sec);
         if (jumping) return; // the jump animation owns the figure while it is in the air
         const ph = (st.progress * dist()) / 45; // one stride every ~140px of travel, whatever the section length
         const s = Math.sin(ph);
@@ -241,6 +239,26 @@ function setupWalk(sec) {
   return tween;
 }
 let jumping = false, socialTween = null;
+// true while a walking section fills the screen (its jump / next buttons sit at the bottom)
+// keep each client's name + blurb on screen while its wall slides past (they would otherwise leave with the stop's edge)
+function stickHeads(sec) {
+  const W = innerWidth, m = Math.max(12, W * 0.04), rtl = document.documentElement.dir === "rtl";
+  $$(".client-stop", sec).forEach((s) => {
+    const r = s.getBoundingClientRect();
+    if (r.right < -W || r.left > 2 * W) return;
+    const kids = $$(":scope > :not(.wall)", s); if (!kids.length) return;
+    const hx = parseFloat(s.style.getPropertyValue("--hx")) || 0;
+    let L = Infinity, R = -Infinity;
+    kids.forEach((k) => { const b = k.getBoundingClientRect(); if (b.width) { L = Math.min(L, b.left); R = Math.max(R, b.right); } });
+    if (L === Infinity) return;
+    const nl = L - hx, nr = R - hx; // where the text sits without the shift
+    let x = 0;
+    if (rtl) { const need = nr - (W - m); if (need > 0) x = Math.min(0, Math.max(-need, r.left + m - nl)); }
+    else { const need = m - nl; if (need > 0) x = Math.max(0, Math.min(need, r.right - m - nr)); }
+    if (Math.abs(x - hx) > 0.5) s.style.setProperty("--hx", x.toFixed(1) + "px");
+  });
+}
+function walkPinned() { return $$("[data-walk]").some((s) => { const r = s.getBoundingClientRect(); return r.top <= 1 && r.bottom >= innerHeight - 1; }); }
 
 /* ================= wall images: loaded by script, a couple of screens ahead =================
    native loading="lazy" never fires on iPhone Safari inside the sideways-moving track, so the frames stayed empty */
@@ -252,7 +270,8 @@ function loadNear() {
     const W = innerWidth;
     $$("[data-walk] .client-stop:not([data-loaded])").forEach((s) => {
       const r = s.getBoundingClientRect();
-      if (r.right < -W || r.left > 3 * W) return; // more than a screen behind or two screens ahead: wait
+      // the track runs left in English and right in Arabic, so look a few screens out on both sides
+      if (r.right < -4 * W || r.left > 5 * W) return;
       s.dataset.loaded = "1";
       $$("img[data-lazy]", s).forEach((img) => { img.src = img.dataset.lazy; img.removeAttribute("data-lazy"); });
     });
@@ -260,7 +279,10 @@ function loadNear() {
 }
 addEventListener("load", loadNear); addEventListener("resize", loadNear);
 // fallback: once the page is idle, quietly fetch the rest so fast jumps never land on empty frames
-if (innerWidth >= 760 && !navigator.connection?.saveData) setTimeout(() => $$("img[data-lazy]").forEach((img, i) => setTimeout(() => { if (img.dataset.lazy) { img.src = img.dataset.lazy; img.removeAttribute("data-lazy"); } }, i * 120)), 12000);
+if (!navigator.connection?.saveData) {
+  const mob = innerWidth < 760;
+  setTimeout(() => $$("img[data-lazy]").forEach((img, i) => setTimeout(() => { if (img.dataset.lazy) { img.src = img.dataset.lazy; img.removeAttribute("data-lazy"); } }, i * (mob ? 260 : 120))), mob ? 8000 : 12000);
+}
 
 /* ================= SOCIAL: jump straight to the next / previous client ================= */
 (() => {
@@ -519,7 +541,9 @@ document.addEventListener("click", (ev) => {
   const ss = { get: (k) => { try { return sessionStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch {} } };
   let shown = +(ss.get("collab-n") || 0), timer;
   const done = () => ss.get("collab-done") === "1" || shown >= MAX;
-  const busy = () => $(".lb")?.classList.contains("open") || document.hidden;
+  const busy = () => $(".lb")?.classList.contains("open") || document.hidden || walkPinned();
+  // walking into a pinned section while it is open: step aside and come back a bit later
+  addEventListener("scroll", () => { if (pop.classList.contains("show") && walkPinned()) hide(60000); }, { passive: true });
   const schedule = (ms) => { clearTimeout(timer); if (!done()) timer = setTimeout(show, ms); };
   function show() {
     if (done()) return;

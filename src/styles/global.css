@@ -64,7 +64,7 @@ o.on { --o: 1; }
 /* ---------- chrome ---------- */
 .topbar { position: fixed; inset: 0 0 auto 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px var(--gutter); pointer-events: none; }
 .topbar > * { pointer-events: auto; }
-.topbar .brand { display: flex; align-items: baseline; gap: 8px; text-decoration: none; }
+.topbar .brand { display: flex; align-items: baseline; gap: 8px; text-decoration: none; flex: none; } /* the logo never gets squeezed by the menu */
 .topbar .brand img { height: 26px; width: auto; }
 .topbar nav { display: flex; gap: clamp(10px, 2vw, 28px); align-items: center; background: rgba(255,255,255,.86); backdrop-filter: blur(6px); padding: 6px 14px; border-radius: 999px; }
 .topbar nav a { text-decoration: none; font-size: .95em; position: relative; }
@@ -94,10 +94,22 @@ html[dir="rtl"] .progress { transform-origin: 100% 50%; }
   .topbar nav a.hide-m { display: none; }
   .topbar .brand img { height: 18px; }
   .chip { padding: 1px 8px; }
+  .topbar { gap: 8px; }
+  .topbar nav { gap: 6px; padding: 3px 6px; min-width: 0; }
   .work-menu { position: fixed; top: 58px; left: 12px; right: 12px; min-width: 0; transform: translateY(10px); }
   .nav-work:hover .work-menu { opacity: 0; visibility: hidden; } /* phones: tap opens it, not a sticky hover */
   .nav-work.open .work-menu { opacity: 1; visibility: visible; transform: none; }
 }
+
+@media (max-width: 420px) { #sound { display: none; } .topbar nav .chip { min-width: 38px; min-height: 38px; } }
+
+/* social wall: the client's name + blurb follow the screen while the wall slides (shift set by stickHeads in main.js) */
+.social-walk .client-stop > :not(.wall) { transform: translateX(var(--hx, 0px)); }
+
+/* top bar gets a paper background once the page scrolls, so the logo and menu never sit on top of text */
+.topbar { transition: background .3s, box-shadow .3s; }
+.topbar.scrolled { background: rgba(255,255,255,.94); backdrop-filter: blur(8px); box-shadow: 0 2px 0 rgba(0,0,0,.06); }
+@media (max-width: 760px) { .topbar.scrolled { padding-block: 6px; } }
 
 /* back to top: a hand-drawn circle with a red arrow */
 .to-top { position: fixed; z-index: 45; bottom: 22px; left: 22px; width: 54px; height: 54px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); box-shadow: 4px 5px 0 var(--ink); display: grid; place-items: center; padding: 0;
@@ -738,12 +750,14 @@ html[dir="rtl"] .collab-fig { transform: scaleX(-1); animation-name: wave-fig-r;
 .collab-x { position: absolute; top: 8px; inset-inline-end: 10px; width: var(--tap); height: var(--tap); font-size: 18px; background: none; border: 0; cursor: pointer; }
 .collab-later { margin-top: var(--s-2); background: none; border: 0; padding: var(--s-2) 0; color: var(--muted); font: inherit; font-size: .82em; text-decoration: underline; cursor: pointer; min-height: var(--tap); }
 @media (max-width: 760px) {
-  .collab { bottom: var(--s-3); inset-inline-end: var(--s-3); padding: var(--s-4) var(--s-4) var(--s-2); }
-  .collab-fig { display: none; }
-  .collab h3 { font-size: 24px; margin-bottom: var(--s-1); }
-  .collab p { font-size: .84em; line-height: 1.5; margin-bottom: var(--s-3); }
-  .collab .cta { font-size: 19px; }
-  .collab-later { margin-top: 0; }
+  /* phones: a small card, not half the screen */
+  .collab { bottom: var(--s-3); left: var(--s-3); right: var(--s-3); width: auto; max-width: none; padding: var(--s-3) var(--s-4) var(--s-3); }
+  .collab-fig, .collab p, .collab-later, .collab-act .collab-cv:not(.collab-wa) { display: none; }
+  .collab small { font-size: .8em; }
+  .collab h3 { font-size: 21px; margin: 0 0 var(--s-2); }
+  .collab-act { flex-wrap: nowrap; gap: var(--s-3); }
+  .collab .cta { font-size: 17px; padding: 2px 16px; min-height: 40px; }
+  .collab-x { top: 2px; }
 }
 @media print { .collab, .dl-m { display: none !important; } }
 
