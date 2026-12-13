@@ -159,11 +159,30 @@ window.addEventListener("load", () => {
     const len = ring.getTotalLength(); gsap.set(ring, { strokeDasharray: len, strokeDashoffset: len });
     tl.to(ring, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" });
   }
-  tl.to(".loader", { yPercent: -100, duration: 0.8, ease: "power4.inOut", delay: 0.15 })
-    .from(".hero-cover", { y: 40, scale: 0.96, opacity: 0, duration: 1.1, ease: "power3.out" }, "-=0.3")
-    .add(() => $(".loader")?.remove());
+  const cover = $(".hero-cover");
+  const live = () => cover?.classList.add("live");
+  tl.to(".loader", { yPercent: -100, duration: 0.8, ease: "power4.inOut", delay: 0.15 });
+  if (reduced || !cover) { tl.add(live); }
+  else {
+    // the cover builds itself piece by piece, then the idle motion (CSS, .live) takes over
+    const C = { clearProps: "transform,opacity,clipPath" };
+    tl.from(".hp-grass", { scaleY: 0, transformOrigin: "50% 100%", stagger: 0.05, duration: 0.5, ease: "back.out(2)", ...C }, "-=0.35")
+      .from(".hp-tree, .hp-flowers", { scaleY: 0, transformOrigin: "50% 100%", stagger: 0.1, duration: 0.8, ease: "back.out(1.8)", ...C }, "-=0.3")
+      .from(".hp-sun", { scale: 0, rotate: -90, duration: 0.9, ease: "back.out(1.6)", ...C }, "-=0.6")
+      .from(".hp-cloud", { x: (i) => (i % 2 ? 120 : -120), opacity: 0, stagger: 0.08, duration: 0.9, ease: "power3.out", ...C }, "-=0.7")
+      .from(".hp-title", { y: -120, rotate: -3, opacity: 0, duration: 1, ease: "bounce.out", ...C }, "-=0.6")
+      .from(".hp-bird", { x: -60, y: 30, opacity: 0, stagger: 0.07, duration: 0.6, ease: "power2.out", ...C }, "-=0.6")
+      .from(".hp-balloon", { y: 160, opacity: 0, duration: 1.2, ease: "power2.out", ...C }, "-=0.6")
+      .from(".hp-name", { x: -80, opacity: 0, duration: 0.6, ease: "power3.out", ...C }, "-=0.9")
+      .from(".hp-arrow", { clipPath: "inset(0 0 0 100%)", duration: 0.7, ease: "power2.inOut", ...C }, "-=0.3")
+      .from(".hp-pill", { scale: 0, rotate: -8, duration: 0.6, ease: "back.out(2.4)", ...C }, "-=0.3")
+      .from(".hp-stick", { x: "-40vw", duration: 1.3, ease: "power2.out", onStart: () => { for (let i = 0; i < 6; i++) setTimeout(Sfx.step, i * 200); }, ...C }, "-=0.5")
+      .from(".hp-sword, .hp-tablet", { y: 40, opacity: 0, stagger: 0.12, duration: 0.6, ease: "back.out(2)", ...C }, "-=0.9")
+      .add(live);
+  }
+  tl.add(() => $(".loader")?.remove());
 });
-// the cover is his Portfolio 2025 first page, shown exactly as designed: only a light mouse drift
+// light mouse drift on the whole cover (pieces keep their own idle motion)
 const hero = $(".hero");
 hero?.addEventListener("mousemove", (e) => {
   const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;

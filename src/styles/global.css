@@ -839,11 +839,43 @@ html[dir="rtl"] .car-ctrl button { transform: scaleX(-1); }
 /* HERO = his Portfolio 2025 cover page, exact (portfolio 1st page.ai) */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .hero .hero-stage { width: 100%; align-items: center; gap: 0; }
-.hero-cover { display: block; width: min(100vw, calc((100svh - var(--topbar, 70px) - 20px) * 16 / 9)); height: auto; margin: 0 auto; }
+.hero-cover { position: relative; display: block; width: min(100vw, calc((100svh - var(--topbar, 70px) - 20px) * 16 / 9)); aspect-ratio: 16 / 9; margin: 0 auto; }
+.hp { position: absolute; display: block; max-width: none; pointer-events: none; user-select: none; will-change: transform; }
 @media (max-width: 760px) {
   .hero { min-height: auto; padding-top: calc(var(--topbar, 60px) + 24px); padding-bottom: 8px; }
   .hero-cover { width: 112vw; max-width: none; margin: 0 -6vw; }
 }
+/* idle motion, switched on after the intro (.live): a breeze in the trees, flowers and grass, drifting sky */
+.hero-cover.live .hp-tree { transform-origin: 50% 100%; animation: hp-sway 4.6s ease-in-out infinite alternate; }
+.hero-cover.live .hp-tree:nth-of-type(odd) { animation-duration: 5.4s; animation-delay: -1.3s; }
+.hero-cover.live .hp-flowers { transform-origin: 50% 100%; animation: hp-sway-big 2.8s ease-in-out infinite alternate; }
+.hero-cover.live .hp-grass { transform-origin: 50% 100%; animation: hp-grass 2.6s ease-in-out infinite alternate; }
+.hero-cover.live .hp-grass:nth-child(2) { animation-delay: -.4s; } .hero-cover.live .hp-grass:nth-child(3) { animation-delay: -.8s; }
+.hero-cover.live .hp-grass:nth-child(4) { animation-delay: -1.2s; } .hero-cover.live .hp-grass:nth-child(5) { animation-delay: -1.6s; }
+.hero-cover.live .hp-grass:nth-child(6) { animation-delay: -2s; }
+.hero-cover.live .hp-cloud { animation: hp-drift 9s ease-in-out infinite alternate; }
+.hero-cover.live .hp-cloud:nth-of-type(even) { animation-duration: 12s; animation-direction: alternate-reverse; }
+.hero-cover.live .hp-sun { animation: hp-sun 14s ease-in-out infinite alternate; }
+.hero-cover.live .hp-bird { animation: hp-bird 2.4s ease-in-out infinite; }
+.hero-cover.live .hp-bird:nth-of-type(even) { animation-duration: 2s; animation-delay: -.7s; }
+.hero-cover.live .hp-balloon { transform-origin: 50% 100%; animation: hp-float 3.6s ease-in-out infinite alternate; }
+.hero-cover.live .hp-stick { transform-origin: 40% 100%; animation: hp-sway-big 1.3s ease-in-out infinite alternate; }
+.hero-cover.live .hp-arrow { animation: hp-poke 1.6s ease-in-out infinite; }
+.hero-cover.live .hp-pill { animation: hp-pulse 2.4s ease-in-out infinite; }
+.hero-cover.live .hp-sword { transform-origin: 50% 100%; animation: hp-shake 5s ease-in-out infinite; }
+.hero-cover.live .hp-tablet { transform-origin: 80% 100%; animation: hp-tilt 4s ease-in-out infinite alternate; }
+@keyframes hp-sway { from { transform: rotate(-1.4deg); } to { transform: rotate(1.6deg); } }
+@keyframes hp-sway-big { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes hp-grass { from { transform: skewX(-5deg); } to { transform: skewX(4deg); } }
+@keyframes hp-drift { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
+@keyframes hp-sun { from { transform: rotate(-8deg) scale(.98); } to { transform: rotate(8deg) scale(1.03); } }
+@keyframes hp-bird { 0%, 100% { transform: translate(0, 0) scaleY(1); } 25% { transform: translate(6%, 8%) scaleY(.65); } 50% { transform: translate(12%, 0) scaleY(1); } 75% { transform: translate(6%, -6%) scaleY(.7); } }
+@keyframes hp-float { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-14%) rotate(3deg); } }
+@keyframes hp-poke { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-2.5%); } }
+@keyframes hp-pulse { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.035) rotate(-.6deg); } }
+@keyframes hp-shake { 0%, 88%, 100% { transform: rotate(0); } 91% { transform: rotate(-2.5deg); } 94% { transform: rotate(2.5deg); } 97% { transform: rotate(-1deg); } }
+@keyframes hp-tilt { from { transform: rotate(0); } to { transform: rotate(-1.8deg); } }
+@media (prefers-reduced-motion: reduce) { .hero-cover.live .hp { animation: none !important; } }
 
 /* menus showcase: the menu lies open on a doodle table (outline style, like the rest of the site) */
 .menu-show { max-width: 1200px; margin: 0 auto clamp(50px, 7vw, 100px); }

@@ -7,6 +7,7 @@ import BrandCase from "../components/BrandCase.astro";
 import { brandCases } from "../data/brandcases.js";
 import { clients } from "../data/clients.js";
 import { T, I, IMG } from "../data/cms-attr.js";
+import HERO from "../data/hero.json";
 
 const en = t.en;
 const D = (n) => `/doodles/${n}`;
@@ -46,7 +47,13 @@ const LEAVES = VINES.flatMap((v, vi) => Array.from({ length: NLEAF[vi] }, (_, i)
     <section class="hero">
       <div class="hero-stage">
         <h1 class="sr-only">Portfolio — Yousef Ahmad (JtcL1), Senior Graphic Designer</h1>
-        <img class="hero-cover" src={D("hero-cover-1920.webp")} srcset={`${D("hero-cover-1920.webp")} 1920w, ${D("hero-cover.webp")} 3840w`} sizes="100vw" width="1920" height="1080" alt="Portfolio — Yousef Ahmad (JtcL1), Senior Graphic Designer" fetchpriority="high" />
+        {/* his Portfolio 2025 cover, every drawing its own piece (source/tools/hero_split.py) so each one can move */}
+        <div class="hero-cover" role="img" aria-label="Portfolio — Yousef Ahmad (JtcL1), Senior Graphic Designer">
+          {HERO.map((m) => (
+            <img class={`hp hp-${m.a}`} data-depth={m.d} src={D(`hero/${m.n}.webp`)} width={m.pw} height={m.ph} alt="" fetchpriority={m.a === "title" ? "high" : undefined}
+              style={`left:${m.x}%;top:${m.y}%;width:${m.w}%;height:${m.h}%`} />
+          ))}
+        </div>
       </div>
     </section>
 
