@@ -444,6 +444,11 @@
       "key": "rollup.note",
       "en": "Printed stands, shown at real proportions.",
       "ar": "ستاندات مطبوعة بمقاساتها الحقيقية."
+    },
+    {
+      "key": "top",
+      "en": "Back to top",
+      "ar": "لأول الصفحة"
     }
   ]
 }

@@ -99,6 +99,19 @@ html[dir="rtl"] .progress { transform-origin: 100% 50%; }
   .nav-work.open .work-menu { opacity: 1; visibility: visible; transform: none; }
 }
 
+/* back to top: a hand-drawn circle with a red arrow */
+.to-top { position: fixed; z-index: 45; bottom: 22px; left: 22px; width: 54px; height: 54px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); box-shadow: 4px 5px 0 var(--ink); display: grid; place-items: center; padding: 0;
+  opacity: 0; visibility: hidden; transform: translateY(24px) rotate(-8deg); transition: opacity .3s, visibility .3s, transform .45s var(--ease), box-shadow .25s; }
+.to-top svg { width: 30px; height: 30px; overflow: visible; }
+.to-top .ar { fill: none; stroke: var(--red); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.to-top.show { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { transform: translateY(-4px) rotate(-4deg); box-shadow: 6px 8px 0 var(--ink); }
+.to-top:hover svg { animation: top-bob .6s ease-in-out infinite alternate; }
+.to-top.fly svg { animation: top-fly .6s var(--ease); }
+@keyframes top-bob { to { transform: translateY(-4px); } }
+@keyframes top-fly { 50% { transform: translateY(-22px); opacity: 0; } 51% { transform: translateY(18px); opacity: 0; } }
+@media (max-width: 760px) { .to-top { width: 46px; height: 46px; bottom: 16px; left: 14px; } .to-top svg { width: 24px; height: 24px; } }
+
 /* cursor: a small stick figure that walks with the mouse; the raised hand (red dot) is the pointer tip */
 .cursor { position: fixed; top: 0; left: 0; width: 34px; height: 44px; margin: -3px 0 0 -3px; pointer-events: none; z-index: 2147483000; color: var(--ink); opacity: 0; transition: opacity .2s; }
 .cursor.on { opacity: 1; }

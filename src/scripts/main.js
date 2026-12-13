@@ -71,6 +71,7 @@ function applyLang(l) {
   document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
   $$("[data-i18n]").forEach((el) => { const v = d[el.dataset.i18n]; if (v != null) el.textContent = v; });
   $$("[data-i18n-html]").forEach((el) => { const v = d[el.dataset.i18nHtml]; if (v != null) el.innerHTML = v; });
+  $$("[data-i18n-title]").forEach((el) => { const v = d[el.dataset.i18nTitle]; if (v != null) { el.title = v; el.setAttribute("aria-label", v); } });
   $$("[data-en]").forEach((el) => { el.textContent = el.dataset[l] || el.dataset.en; });
   $$("[data-j]").forEach((el) => { const [i, k] = el.dataset.j.split("."); el.textContent = J[i][l][k]; });
   $$("[data-b]").forEach((el) => { const [s, k] = el.dataset.b.split("."); if (B[s]) el.textContent = B[s][l][k]; });
@@ -114,6 +115,18 @@ if (cur && !EDIT && matchMedia("(hover: hover) and (pointer: fine)").matches) {
   document.addEventListener("mouseover", (e) => cur.classList.toggle("big", !!e.target.closest("a, button, [data-lb], .book, .browser, .flipbook, .hang, .bx-sw")));
   document.documentElement.addEventListener("mouseleave", () => cur.classList.remove("on"));
 } else cur?.remove();
+
+// back-to-top button: after the first screen, but not while a walking section is pinned (its controls sit at the bottom)
+const toTop = $(".to-top");
+if (toTop) {
+  const walks = $$("[data-walk]");
+  const upd = () => {
+    const pinned = walks.some((s) => { const r = s.getBoundingClientRect(); return r.top <= 1 && r.bottom >= innerHeight - 1; });
+    toTop.classList.toggle("show", scrollY > innerHeight * 0.9 && !pinned);
+  };
+  addEventListener("scroll", upd, { passive: true }); upd();
+  toTop.addEventListener("click", () => { toTop.classList.add("fly"); setTimeout(() => toTop.classList.remove("fly"), 700); lenis ? lenis.scrollTo(0, { duration: 1.4 }) : scrollTo({ top: 0, behavior: "smooth" }); });
+}
 
 // "Work" dropdown on phones: first tap opens the categories, a tap outside closes them
 const navWork = $(".nav-work");

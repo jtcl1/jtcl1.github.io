@@ -116,6 +116,11 @@ const brandsJSON = JSON.stringify(brands);
     <div data-i18n="protect">{en.protect}</div>
   </footer>
 
+  <!-- back to the top: shows after the first screen, hides inside the walking sections -->
+  <button class="to-top" data-sfx="pop" data-i18n-title="top" title={en.top} aria-label={en.top}>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path class="ar" d="M20 31 C19 24 21 16 20 9" /><path class="ar" d="M12 16 C15 13 18 11 20 8 C22 11 25 13 28 16" /></svg>
+  </button>
+
   <aside class="collab" role="dialog" aria-labelledby="collab-t" aria-hidden="true">
     <button class="collab-x" aria-label="close" data-sfx="tick">✕</button>
     <img class="collab-fig" src={D("stickman-wave.svg")} alt="" />
