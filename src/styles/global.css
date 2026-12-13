@@ -790,7 +790,7 @@ footer { text-align: center; padding: 30px var(--gutter) 70px; font-size: .8em; 
   .walk.social-walk { height: auto; overflow: visible; padding: var(--s-6) 0 var(--s-8); }
   .social-walk .track, html[dir="rtl"] .social-walk .track { position: static; display: block; width: auto; height: auto; padding: 0; transform: none !important; will-change: auto; }
   .social-walk .lane, .social-walk .walker, .social-walk .walk-bar, .social-walk .walk-note, .social-walk .cat-stop .legs { display: none !important; }
-  .social-walk .track > .client-stop[style] { display: none; } /* the end-of-walk spacer */
+  .social-walk .track > .client-stop[style*="width"] { display: none; } /* the end-of-walk spacer */
   .social-walk .cat-stop { height: auto; display: block; padding: var(--s-8) var(--gutter) var(--s-3); text-align: center; }
   .social-walk .cat-board { display: inline-block; min-width: 0; padding: 12px 22px; box-shadow: 4px 4px 0 var(--red); }
   .social-walk .cat-board h3 { font-size: 34px; }
@@ -813,4 +813,43 @@ footer { text-align: center; padding: 30px var(--gutter) 70px; font-size: .8em; 
   .bx-hero { min-height: 0; padding: calc(var(--topbar) + 18px) 0 46px; }
   .bx-hero-in { gap: 14px; padding: 10px var(--gutter); }
   .bx-hero .bx-logo { max-height: 42vh; }
+}
+
+/* ===== PHONES: tighter page — no near-empty screens ===== */
+@media (max-width: 760px) {
+  /* section title screens: a title, not a whole screen */
+  .divider { min-height: 0; padding: 72px var(--gutter) 64px; }
+  .divider .display { font-size: clamp(52px, 15vw, 72px); }
+  .divider .sky img { transform: scale(.7); }
+
+  /* journey: a vertical list of signposts (no pinned walk on phones) */
+  .walk.journey { height: auto; overflow: visible; padding: var(--s-7) 0 var(--s-6); }
+  .journey .sec-head { position: static; margin: 0 0 var(--s-5); }
+  .journey .track, html[dir="rtl"] .journey .track { position: static; display: grid; gap: var(--s-6); width: auto; height: auto; padding: 0 var(--gutter); transform: none !important; }
+  .journey .lane, .journey .walker, .journey .walk-bar, .journey .stop .legs, .journey .track > .stop[style*="width"] { display: none !important; }
+  .journey .stop { width: auto; height: auto; padding: 0; align-items: stretch; justify-content: flex-start; }
+  .journey .stop .year { font-size: 44px; margin-bottom: 4px; }
+  .journey .stop .board { width: auto; text-align: start; padding: 14px 16px; box-shadow: 4px 4px 0 rgba(0,0,0,.1); }
+
+  /* brand case studies: compact blocks */
+  .bx { margin-bottom: var(--s-7); }
+  .bx-idea, .bx-palette, .bx-versions, .bx-apps, .bx-live, .bx-role { padding-top: var(--s-6); }
+  .bx-h { font-size: 30px; margin-bottom: var(--s-3); }
+  .bx-lead { margin-bottom: var(--s-3); font-size: 1em; }
+  .bx-anatomy { margin-top: var(--s-3); }
+  .bx-swatches { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; height: auto; }
+  .bx-sw { min-height: 74px; border-radius: 12px; padding: 10px; }
+  .bx-sw .nm { font-size: 17px; }
+  .bx-sw .hx { font-size: .8em; }
+  .bx-vgrid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .bx-vgrid > div { border-radius: 10px; }
+  .bx-app { width: 78vw; }
+  .bx-strip { padding-bottom: 14px; }
+  .bx-live-grid { grid-auto-rows: 110px; gap: 8px; }
+  .bx-role { gap: var(--s-4); }
+
+  /* other sections */
+  section { padding-block: var(--s-7); }
+  .sec-head { margin-bottom: var(--s-5); }
+  .contact { min-height: 0; padding-block: var(--s-8) 120px; }
 }

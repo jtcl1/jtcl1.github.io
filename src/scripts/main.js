@@ -194,7 +194,7 @@ const STACK = stackMQ.matches;
 stackMQ.addEventListener?.("change", () => location.reload()); // crossing the breakpoint (rotating a tablet) rebuilds the page
 function setupJourney() {
   walkers.forEach((w) => { w.scrollTrigger?.kill(); w.kill(); });
-  walkers = $$("[data-walk]").filter((s) => !(STACK && s.classList.contains("social-walk"))).map(setupWalk).filter(Boolean);
+  walkers = (STACK ? [] : $$("[data-walk]")).map(setupWalk).filter(Boolean); // phones: journey + social are plain stacked lists
   ScrollTrigger.sort(); ScrollTrigger.refresh();
 }
 function setupWalk(sec) {
