@@ -217,6 +217,11 @@ const LEAVES = VINES.flatMap((v, vi) => Array.from({ length: NLEAF[vi] }, (_, i)
           </div>
         </article>
       ))}
+      <!-- floating jump buttons while inside Branding: next client / skip to the next section -->
+      <nav class="bx-nav" aria-label="Branding">
+        <button class="bx-next" data-sfx="tick"><span class="lbl" data-i18n="bxnav.next">{en["bxnav.next"]}</span><span class="who"></span><i aria-hidden="true">↓</i></button>
+        <button class="bx-skip" data-sfx="tick"><span data-i18n="bxnav.skip">{en["bxnav.skip"]}</span><i aria-hidden="true">⇊</i></button>
+      </nav>
     </section>
 
     <!-- PRINT -->

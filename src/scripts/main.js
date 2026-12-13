@@ -393,7 +393,6 @@ $$(".car-phone").forEach((ph) => {
 $$(".bx").forEach((bx) => {
   // hero: logo lands, stripes slide in, parallax while leaving
   const hero = $(".bx-hero", bx), logo = $(".bx-logo", bx);
-  gsap.from($$(".bx-stripes i", bx), { xPercent: (i) => (i % 2 ? 60 : -60), opacity: 0, duration: 1.2, ease: "power3.out", stagger: 0.1, scrollTrigger: { trigger: hero, start: "top 70%", once: true } });
   gsap.from(logo, { scale: 0.6, rotate: -6, opacity: 0, duration: 1.1, ease: "back.out(1.7)", scrollTrigger: { trigger: hero, start: "top 60%", once: true, onEnter: () => Sfx.whoosh() } });
   gsap.to(logo, { yPercent: -18, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
   // idea: doodle notes draw themselves
@@ -605,4 +604,33 @@ ScrollTrigger.refresh();
   box.addEventListener("mouseleave", play);
   ScrollTrigger.create({ trigger: box, start: "top 80%", end: "bottom top", onToggle: (s) => (s.isActive ? play() : clearInterval(timer)) });
   show(0);
+})();
+
+/* ================= BRANDING: next client / skip section ================= */
+(() => {
+  const sec = $("#branding"), nav = $(".bx-nav"); if (!sec || !nav) return;
+  const cases = $$("#branding > article"), next = $(".bx-next", nav), skip = $(".bx-skip", nav), who = $(".who", next);
+  const after = sec.nextElementSibling; // the Print divider
+  // images lazy-load on the way and grow the page, so re-aim when the scroll lands (up to 3 times)
+  const go = (el, tries = 0) => {
+    const off = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--topbar")) || 60;
+    const y = el.getBoundingClientRect().top + scrollY - off;
+    const again = () => { if (tries < 3 && Math.abs(el.getBoundingClientRect().top - off) > 24) go(el, tries + 1); };
+    if (lenis) lenis.scrollTo(y, { duration: tries ? 0.5 : 1.2, easing: (k) => 1 - Math.pow(1 - k, 3), force: true, onComplete: () => setTimeout(again, 120) });
+    else { scrollTo({ top: y, behavior: "smooth" }); setTimeout(again, 900); }
+  };
+  const current = () => { let i = 0; cases.forEach((c, k) => { if (c.getBoundingClientRect().top <= innerHeight * 0.45) i = k; }); return i; };
+  const update = () => {
+    const r = sec.getBoundingClientRect();
+    const inside = r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.6;
+    nav.classList.toggle("show", inside && !EDIT);
+    if (!inside) return;
+    const n = cases[current() + 1];
+    next.hidden = !n;
+    if (n) { const l = window.__site?.lang || "en"; who.textContent = "· " + (l === "ar" ? n.dataset.nar : n.dataset.nen); }
+  };
+  next.addEventListener("click", () => { const n = cases[current() + 1]; if (n) go(n); });
+  skip.addEventListener("click", () => after && go(after));
+  addEventListener("scroll", update, { passive: true });
+  update();
 })();

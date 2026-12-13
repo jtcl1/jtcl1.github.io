@@ -96,6 +96,16 @@
       "ar": "استخدام يومي متقدّم لـ Claude AI في توليد الأفكار والكتابة وتنظيم العمل، وللذكاء الاصطناعي التوليدي في الصور، وخاصة Magnific لتوليد الصور ورفع دقتها باحترافية، إلى جانب ChatGPT وGemini وNano Banana."
     },
     {
+      "key": "bxnav.next",
+      "en": "Next client",
+      "ar": "العميل التالي"
+    },
+    {
+      "key": "bxnav.skip",
+      "en": "Skip to Print",
+      "ar": "القسم التالي"
+    },
+    {
       "key": "menus.title",
       "en": "Menus, on the table",
       "ar": "المنيوهات على الطاولة"

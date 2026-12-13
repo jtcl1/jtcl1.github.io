@@ -882,3 +882,20 @@ html[lang="en"] .ms-cap { direction: ltr; }
   .ms-thumbs { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding: 4px 2px 8px; }
   .ms-thumbs button { flex: none; width: 58px; }
 }
+/* branding: floating "next client" + "next section" buttons */
+.bx-nav { position: fixed; left: 50%; bottom: 22px; z-index: 60; display: flex; gap: 10px; transform: translate(-50%, 140%); opacity: 0; pointer-events: none; transition: transform .45s cubic-bezier(.3, 1.4, .5, 1), opacity .3s; }
+.bx-nav.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+.bx-nav button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; background: #fff; color: var(--ink); border: 2.5px solid var(--ink); border-radius: 999px; padding: 9px 18px; font-weight: 800; font-size: 15px; box-shadow: 3px 4px 0 var(--ink); transition: transform .2s, box-shadow .2s; }
+.bx-nav button:hover { transform: translateY(-2px); box-shadow: 4px 6px 0 var(--ink); }
+.bx-nav button:active { transform: translateY(2px); box-shadow: 1px 1px 0 var(--ink); }
+.bx-nav .bx-next { background: var(--red); color: #fff; }
+.bx-nav .who { font-weight: 600; opacity: .9; max-width: 170px; overflow: hidden; text-overflow: ellipsis; }
+.bx-nav i { font-style: normal; font-size: 1.15em; animation: bx-bob 1.4s ease-in-out infinite; }
+.bx-nav button[hidden] { display: none; }
+@keyframes bx-bob { 50% { transform: translateY(3px); } }
+@media (max-width: 760px) {
+  .bx-nav { left: auto; right: 12px; bottom: 16px; gap: 8px; transform: translateY(150%); }
+  .bx-nav.show { transform: none; }
+  .bx-nav button { padding: 8px 12px; font-size: 13px; }
+  .bx-nav .who { display: none; }
+}

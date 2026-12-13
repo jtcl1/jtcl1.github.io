@@ -11,7 +11,7 @@ const light = (h) => { const n = parseInt(h.slice(1), 16); return ((n >> 16) * 0
 const [stripeA, stripeB] = c.colors.map((x) => x.hex).filter((h) => h.toLowerCase() !== c.hero.toLowerCase() && !(light(h) && light(c.hero))).concat(["#ffffff", "#ffffff"]);
 const RING = "M6,52 C2,22 70,4 150,6 C232,8 296,22 294,48 C292,76 220,94 146,92 C70,90 8,78 10,50 C12,26 90,12 160,12";
 ---
-<article class="bx" data-bx={slug} style={`--c1:${stripeA};--c2:${stripeB};--hero:${c.hero};--hero-ink:${c.ink || "#fff"};--icf:${light(c.hero) ? "none" : "invert(1)"}`} {...I("brands", bp, "brand")}>
+<article class="bx" data-bx={slug} data-nen={c.name.en} data-nar={c.name.ar || c.name.en} style={`--c1:${stripeA};--c2:${stripeB};--hero:${c.hero};--hero-ink:${c.ink || "#fff"};--icf:${light(c.hero) ? "none" : "invert(1)"}`} {...I("brands", bp, "brand")}>
   <!-- 1. hero -->
   <div class="bx-hero">
     <div class="bx-hero-in">
