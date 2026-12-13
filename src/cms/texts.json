@@ -417,13 +417,13 @@
     },
     {
       "key": "cat.profiles",
-      "en": "Profiles",
-      "ar": "بروفايلات"
+      "en": "Profiles & brochures",
+      "ar": "بروفايلات وبروشورات"
     },
     {
       "key": "profiles.title",
-      "en": "Company profiles",
-      "ar": "بروفايلات الشركات"
+      "en": "Profiles & brochures",
+      "ar": "بروفايلات وبروشورات"
     },
     {
       "key": "profiles.lib",
@@ -432,8 +432,8 @@
     },
     {
       "key": "profiles.pick",
-      "en": "Pick a profile from the shelves — it opens right next to them.",
-      "ar": "اختر بروفايل من الرفوف، ويفتح بجانبها مباشرة."
+      "en": "Pick a company profile or a brochure from the shelves — it opens right next to them.",
+      "ar": "اختر بروفايل أو بروشور من الرفوف، ويفتح بجانبها مباشرة."
     },
     {
       "key": "rollup.title",

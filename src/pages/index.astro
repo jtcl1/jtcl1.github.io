@@ -14,6 +14,22 @@ const rot = (i) => [-2.2, 1.6, -1, 2.4, -1.8, 1.1][i % 6];
 // a hand-drawn ellipse path (two loose loops, like a marker circle)
 const RING = "M6,52 C2,22 70,4 150,6 C232,8 296,22 294,48 C292,76 220,94 146,92 C70,90 8,78 10,50 C12,26 90,12 160,12";
 
+// Pothos on top of the profiles bookcase: vines (cubic béziers) with heart-shaped leaves hanging off them.
+const bez = (p, t) => { const u = 1 - t; return [0, 1].map((k) => u * u * u * p[0][k] + 3 * u * u * t * p[1][k] + 3 * u * t * t * p[2][k] + t * t * t * p[3][k]); };
+// (viewBox units: the case's right edge is at x≈83, its side face runs to x≈111, so the vines hang along the side)
+const VINES = [
+  [[84, 64], [102, 100], [108, 220], [100, 330]], // long vine down the side face
+  [[92, 62], [116, 84], [120, 160], [112, 236]],  // second vine, further back
+  [[80, 64], [84, 80], [94, 92], [96, 124]],      // short one over the corner
+];
+const NLEAF = [10, 7, 3];
+const vinePath = (p) => `M${p[0]} C${p[1]} ${p[2]} ${p[3]}`;
+const LEAVES = VINES.flatMap((v, vi) => Array.from({ length: NLEAF[vi] }, (_, i) => {
+  const t = 0.08 + (i / (NLEAF[vi] - 1)) * 0.9, [x, y] = bez(v, t), side = (i + vi) % 2 ? 1 : -1;
+  // leaves hang down, tilted a little away from the vine; a red one now and then (doodle accent)
+  return { x: (x + side * 3).toFixed(1), y: y.toFixed(1), r: side * (14 + ((i * 11 + vi * 5) % 24)), s: (0.62 + ((i * 7 + vi * 3) % 5) * 0.06).toFixed(2), red: (i * 3 + vi) % 8 === 5 };
+}));
+
 ---
 <Base home>
     <!-- HERO -->
@@ -284,12 +300,41 @@ const RING = "M6,52 C2,22 70,4 150,6 C232,8 296,22 294,48 C292,76 220,94 146,92 
         <section id="profiles" class="lib-sec">
           <p class="sec-head" style="margin-bottom:26px;color:var(--muted)" data-i18n="profiles.pick">{en["profiles.pick"]}</p>
           <div class="library">
-            <div class="lib-case reveal">
-              <div class="lib-top"><span data-i18n="profiles.lib">{en["profiles.lib"]}</span></div>
-              {Array.from({ length: Math.ceil(work.profiles.length / 2) }, (_, r) => work.profiles.slice(r * 2, r * 2 + 2)).map((row, r) => (
+            <div class="lib-stand reveal">
+            {/* hanging pothos on the top corner, leaves trailing down the case (from his sketch) */}
+            <svg class="lib-plant" viewBox="0 0 160 340" aria-hidden="true">
+              <g class="vines" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round">
+                {VINES.map((v) => <path d={vinePath(v)} />)}
+              </g>
+              <g class="leaves" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+                {LEAVES.map((l) => (
+                  <g transform={`translate(${l.x} ${l.y}) rotate(${l.r}) scale(${l.s})`}>
+                    <path d="M0 -6 L0 2" fill="none" stroke-width="1.8" />
+                    <path d="M0 2 C-5 -2 -15 1 -15 11 C-15 21 -5 27 0 36 C5 27 15 21 15 11 C15 1 5 -2 0 2 Z" fill={l.red ? "var(--red)" : "#fff"} />
+                    <path d="M0 5 Q1 19 0 31" fill="none" stroke-width="1.3" />
+                  </g>
+                ))}
+              </g>
+              {/* the pot: sits on the top face */}
+              <g stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M46 34 L106 32 L98 78 L54 80 Z" fill="#fff" />
+                <path d="M42 30 L110 28 L109 40 L43 42 Z" fill="#fff" />
+                <path d="M58 52 L95 51" fill="none" stroke="var(--red)" stroke-width="3.4" />
+                <path d="M60 60 L93 59" fill="none" stroke="var(--red)" stroke-width="2" />
+              </g>
+              {/* a few upright leaves in the pot */}
+              <g stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round">
+                <path d="M74 30 C60 18 62 4 70 2 C80 6 82 20 74 30 Z" fill="#fff" />
+                <path d="M84 30 C92 14 106 12 110 18 C106 28 96 32 84 30 Z" fill="#fff" />
+                <path d="M66 31 C52 26 46 16 50 10 C60 10 66 20 66 31 Z" fill="#fff" />
+              </g>
+            </svg>
+            <div class="lib-case">
+              <i class="lib-face-top" aria-hidden="true"></i><i class="lib-face-side" aria-hidden="true"></i>
+              {Array.from({ length: Math.max(2, Math.ceil(work.profiles.length / 2)) }, (_, r) => work.profiles.slice(r * 2, r * 2 + 2)).map((row, r) => (
                 <div class="lib-shelf">
                   {row.map((m, k) => { const i = r * 2 + k; return (
-                    <button class={`book${i === 0 ? " active" : ""}`} data-book={m.slug} data-sfx="flip" {...I("print", `profiles.${i}`, "book")}>
+                    <button class={`book${i === 0 ? " active" : ""}${m.pages[0].w >= m.pages[0].h ? " land" : " port"}`} data-book={m.slug} data-sfx="flip" title={m.nameAr} {...I("print", `profiles.${i}`, "book")}>
                       <span class="cover" style={`--ar:${m.pages[0].w}/${m.pages[0].h}`}><img loading="lazy" src={m.pages[0].src} alt="" /></span>
                       <span class="t" data-en={m.name} data-ar={m.nameAr} {...T("print", `profiles.${i}`, "name", "nameAr")}>{m.name}</span>
                     </button>
@@ -297,6 +342,9 @@ const RING = "M6,52 C2,22 70,4 150,6 C232,8 296,22 294,48 C292,76 220,94 146,92 
                   <div class="lib-board" aria-hidden="true"></div>
                 </div>
               ))}
+            </div>
+            <div class="lib-feet" aria-hidden="true"><i></i><i></i></div>
+            <div class="lib-grass" aria-hidden="true"></div>
             </div>
             <div class="flip-wrap">
               <div class="client-head">

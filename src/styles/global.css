@@ -540,28 +540,41 @@ html[dir="rtl"] .bx-label { direction: rtl; }
 .flip-wrap { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 16px; }
 
 /* ===== company profiles library: bookcase + the open profile beside it ===== */
-.library { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: clamp(24px, 4vw, 60px); align-items: start; max-width: 1400px; margin: 0 auto; }
+.library { display: grid; grid-template-columns: minmax(330px, 420px) minmax(0, 1fr); gap: clamp(24px, 4vw, 60px); align-items: start; max-width: 1400px; margin: 0 auto; }
 .library .flip-wrap { width: 100%; min-width: 0; margin: 0; }
 .library .client-head { flex-wrap: wrap; justify-content: center; text-align: center; }
-.lib-case { border: 3px solid var(--ink); border-radius: 10px 10px 4px 4px; background: var(--paper-2); box-shadow: 6px 7px 0 var(--ink); padding: 0 14px 10px; position: relative; }
-.lib-case::before, .lib-case::after { content: ""; position: absolute; bottom: -16px; width: 14px; height: 14px; border: 3px solid var(--ink); border-top: 0; background: var(--paper-2); }
-.lib-case::before { left: 18px; } .lib-case::after { right: 18px; }
-.lib-top { text-align: center; font-family: var(--f-display); font-size: 1.5em; padding: 10px 0 6px; border-bottom: 3px solid var(--ink); margin: 0 -14px 6px; background: #fff; border-radius: 7px 7px 0 0; }
-.lib-shelf { position: relative; display: flex; justify-content: space-around; align-items: flex-end; gap: 10px; padding: 26px 6px 16px; min-height: 150px; }
-.lib-board { position: absolute; left: -14px; right: -14px; bottom: 0; height: 12px; border-block: 3px solid var(--ink); background: #fff; }
-.lib-shelf .book { max-width: 48%; }
-.lib-shelf .book .cover { height: auto; width: clamp(110px, 12vw, 140px); }
-.lib-shelf .book .t { font-size: .95em; text-align: center; line-height: 1.15; }
-.lib-shelf .book.active .cover { transform: perspective(600px) rotateY(0) translateY(-10px) scale(1.04); box-shadow: -6px 0 0 var(--ink) inset, 0 0 0 4px var(--red), 6px 8px 0 rgba(0,0,0,.15); }
+/* the bookcase, drawn like his sketch: a 3D marker-line case (top + side faces), 4 shelves, a hanging pothos on top */
+.lib-stand { --d: 22px; position: relative; padding: 96px 34px 0 0; direction: ltr; }
+/* the case: clean marker lines, a cream back panel, a top and a side face for depth */
+.lib-case { position: relative; z-index: 1; border: 3px solid var(--ink); border-radius: 4px; background: #fff; padding: 0 10px; box-shadow: 14px 16px 0 rgba(0,0,0,.06); }
+.lib-face-top, .lib-face-side { position: absolute; pointer-events: none; border: 3px solid var(--ink); background: #fff; }
+.lib-face-top { left: -3px; right: -3px; top: -3px; height: var(--d); border-bottom: 0; border-radius: 4px 4px 0 0; transform: translateY(-100%) skewX(-45deg); transform-origin: bottom left; }
+.lib-face-side { top: -3px; bottom: -3px; right: -3px; width: var(--d); border-left: 0; transform: translateX(100%) skewY(-45deg); transform-origin: top left; background: #f1efe8; }
+.lib-plant { position: absolute; z-index: 4; width: 140px; right: -30px; top: 22px; pointer-events: none; overflow: visible; }
+/* shelves: two equal cells, everything stands on the board */
+.lib-shelf { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; justify-items: center; gap: 14px; padding: 20px 8px 20px; margin-top: 10px; min-height: 172px;
+  background: #f8f6f0; box-shadow: inset 0 14px 14px -12px rgba(0,0,0,.18); border-radius: 2px; }
+.lib-shelf:first-child { margin-top: 10px; }
+.lib-board { position: absolute; left: -10px; right: -10px; bottom: 0; height: 12px; border-top: 3px solid var(--ink); background: #fff; }
+.lib-shelf:not(:last-child) .lib-board { border-bottom: 3px solid var(--ink); }
+.lib-shelf:last-child { margin-bottom: 0; }
+.lib-shelf .book { width: 100%; min-width: 0; max-width: none; gap: 8px; padding-bottom: 4px; direction: rtl; }
+.lib-shelf .book .cover { border: 3px solid var(--ink); border-radius: 3px; box-shadow: 4px 5px 0 rgba(0,0,0,.12); transform: none; transition: transform .45s var(--ease), border-color .3s, box-shadow .3s; background: #fff; }
+.lib-shelf .book.land .cover { width: 100%; height: auto; }
+.lib-shelf .book.port .cover { height: 124px; width: auto; }
+.lib-shelf .book:hover .cover { transform: translateY(-6px) rotate(-1.5deg); }
+.lib-shelf .book.active .cover { border-color: var(--red); box-shadow: 4px 5px 0 var(--ink); transform: translateY(-6px); }
+.lib-shelf .book .t { font-size: .82em; line-height: 1.5; background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 0 10px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lib-shelf .book.active .t { background: var(--red); border-color: var(--red); color: #fff; }
+.lib-feet { display: flex; justify-content: space-between; padding: 0 18px 0 12px; position: relative; z-index: 0; }
+.lib-feet i { width: 20px; height: 12px; border: 3px solid var(--ink); border-top: 0; border-radius: 0 0 4px 4px; background: #fff; }
+.lib-grass { height: 32px; margin: -8px -28px 0 -28px; background: url(/doodles/ground-seamless.png) repeat-x center bottom / auto 100%; }
 @media (max-width: 900px) {
   .library { grid-template-columns: minmax(0, 1fr); }
   .library .client-head .name { font-size: 1.25em; }
-  .lib-case { display: flex; overflow-x: auto; padding: 0 0 6px; border-radius: 10px; scrollbar-width: none; }
-  .lib-case::-webkit-scrollbar { display: none; }
-  .lib-case::before, .lib-case::after, .lib-top { display: none; }
-  .lib-shelf { padding: 18px 10px 14px; min-height: 0; flex: none; }
-  .lib-shelf .book { max-width: none; }
-  .lib-board { left: 0; right: 0; }
+  .lib-stand { width: min(100%, 420px); margin: 0 auto; }
+  .lib-shelf { min-height: 150px; }
+  .lib-shelf .book.port .cover { height: 108px; }
 }
 .flipbook { width: 100%; filter: drop-shadow(0 20px 30px rgba(0,0,0,.18)); }
 .flip-ctrl { display: flex; gap: 12px; align-items: center; }
