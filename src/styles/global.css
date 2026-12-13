@@ -366,14 +366,15 @@ p, .bx-lead, .pj-intro p, .about p { max-width: var(--measure); }
 footer { padding: var(--s-6) var(--gutter) var(--s-9); }
 /* social wall: name + blurb + button always fit under the top bar, then the art, then the floor */
 .social-walk .client-stop { padding-top: calc(var(--topbar) + var(--s-5)); gap: var(--s-3); }
-.client-stop .blurb { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; max-width: 440px; }
-.social-walk { --head: 236px; --row: clamp(180px, calc(100svh - var(--topbar) - var(--head) - var(--floor) - var(--s-6)), 520px); }
+.client-stop .blurb { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; max-width: 440px; flex-shrink: 0; } /* never squeezed mid-line by the full-height stop */
+.client-stop > * { flex-shrink: 0; }
+.social-walk { --head: 246px; --row: clamp(180px, calc(100svh - var(--topbar) - var(--head) - var(--floor) - var(--s-6)), 520px); }
 .social-walk .cat-stop { padding-top: calc(var(--topbar) + var(--s-5)); }
 .walk .sec-head { top: calc(var(--topbar) + var(--s-4)); }
 @media (max-width: 760px) {
   :root { --topbar: 60px; }
   section { padding: var(--s-8) var(--gutter); }
-  .social-walk { --head: 220px; }
+  .social-walk { --head: 232px; }
   .topbar nav { gap: var(--s-2); }
 }
 
