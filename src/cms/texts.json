@@ -96,6 +96,16 @@
       "ar": "استخدام يومي متقدّم لـ Claude AI في توليد الأفكار والكتابة وتنظيم العمل، وللذكاء الاصطناعي التوليدي في الصور، وخاصة Magnific لتوليد الصور ورفع دقتها باحترافية، إلى جانب ChatGPT وGemini وNano Banana."
     },
     {
+      "key": "menus.title",
+      "en": "Menus, on the table",
+      "ar": "المنيوهات على الطاولة"
+    },
+    {
+      "key": "menus.note",
+      "en": "Restaurant menus I designed, open on the table. Tap a page to see it full size, or flip through every page below.",
+      "ar": "منيوهات مطاعم من تصميمي، مفتوحة على الطاولة. اضغط على أي صفحة لعرضها بالحجم الكامل، أو تصفّح كل الصفحات بالأسفل."
+    },
+    {
       "key": "edu.title",
       "en": "Certificate",
       "ar": "الشهادة"

@@ -585,3 +585,24 @@ document.addEventListener("click", (ev) => {
 /* ================= NAV active state ================= */
 $$("section[id]").forEach((s) => ScrollTrigger.create({ trigger: s, start: "top 50%", end: "bottom 50%", onToggle: (st) => { if (st.isActive) $$(".topbar nav a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + s.id)); } }));
 ScrollTrigger.refresh();
+
+/* ================= MENUS SHOWCASE ================= */
+(() => {
+  const box = $(".menu-show"); if (!box) return;
+  const imgs = $$(".ms-book", box), th = $$(".ms-thumbs button", box), cap = $(".ms-cap", box);
+  let i = 0, timer;
+  const show = (n) => {
+    i = (n + imgs.length) % imgs.length;
+    imgs.forEach((im, k) => im.classList.toggle("on", k === i));
+    th.forEach((b, k) => b.classList.toggle("on", k === i));
+    const l = window.__site?.lang || document.documentElement.lang || "en";
+    cap.dataset.en = th[i].dataset.cen; cap.dataset.ar = th[i].dataset.car;
+    cap.textContent = l === "ar" ? th[i].dataset.car : th[i].dataset.cen;
+  };
+  const play = () => { clearInterval(timer); if (!reduced) timer = setInterval(() => show(i + 1), 4500); };
+  th.forEach((b, k) => b.addEventListener("click", () => { show(k); play(); }));
+  box.addEventListener("mouseenter", () => clearInterval(timer));
+  box.addEventListener("mouseleave", play);
+  ScrollTrigger.create({ trigger: box, start: "top 80%", end: "bottom top", onToggle: (s) => (s.isActive ? play() : clearInterval(timer)) });
+  show(0);
+})();

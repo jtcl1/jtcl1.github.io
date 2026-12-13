@@ -12,6 +12,16 @@ const en = t.en;
 const D = (n) => `/doodles/${n}`;
 const rot = (i) => [-2.2, 1.6, -1, 2.4, -1.8, 1.1][i % 6];
 // a hand-drawn ellipse path (two loose loops, like a marker circle)
+// menus open on a doodle table (Arabic menus: the lower page number sits on the right)
+const QP = (n) => `/work/print/qaranful-menu/${String(n).padStart(2, "0")}.webp`;
+const MENUS = [
+  { r: QP(1), l: QP(2), en: "Qaranful — cover & QR", ar: "قرنفل — الغلاف ورمز QR" },
+  { r: QP(3), l: QP(4), en: "Qaranful — soups & salads", ar: "قرنفل — الشوربات والسلطات" },
+  { r: QP(12), l: QP(13), en: "Qaranful — grills", ar: "قرنفل — المشويات" },
+  { r: QP(21), l: QP(23), en: "Qaranful — drinks", ar: "قرنفل — المشروبات" },
+  { r: "/work/print/shatta-menu/01.webp", spread: true, en: "Shatta & Lemon — menu front", ar: "شطة وليمون — واجهة المنيو" },
+  { r: "/work/print/shatta-menu/02.webp", spread: true, en: "Shatta & Lemon — menu inside", ar: "شطة وليمون — داخل المنيو" },
+];
 const RING = "M6,52 C2,22 70,4 150,6 C232,8 296,22 294,48 C292,76 220,94 146,92 C70,90 8,78 10,50 C12,26 90,12 160,12";
 
 // Pothos on top of the profiles bookcase: vines (cubic béziers) with heart-shaped leaves hanging off them.
@@ -216,6 +226,46 @@ const LEAVES = VINES.flatMap((v, vi) => Array.from({ length: NLEAF[vi] }, (_, i)
       <div class="ground"></div>
     </section>
     <section id="print">
+      <div class="menu-show reveal">
+        <div class="client-head"><span class="marker name"><span data-i18n="menus.title">{en["menus.title"]}</span><svg class="ring" viewBox="0 0 300 100" preserveAspectRatio="none"><path d={RING} /></svg></span></div>
+        <p class="store-note" data-i18n="menus.note">{en["menus.note"]}</p>
+        <div class="ms-stage">
+          <svg class="ms-scene" viewBox="0 0 1200 760" aria-hidden="true" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <!-- lamp hanging from the top -->
+            <path d="M600 0 V70" /><path d="M548 118 Q552 72 600 70 Q648 72 652 118 Z" /><path d="M540 120 Q600 132 660 120" /><path class="red" d="M586 126 Q600 150 614 126" />
+            <!-- table top (in perspective) + cloth edge -->
+            <path d="M150 300 Q600 286 1050 300 L1150 560 Q600 578 50 560 Z" />
+            <path d="M50 560 Q70 600 92 566 Q118 606 142 568 Q166 606 192 568 Q218 608 244 568 Q270 606 296 568 Q322 608 348 568 Q374 606 400 570 Q426 608 452 570 Q478 606 504 570 Q530 608 556 570 Q582 608 608 572 Q634 608 660 570 Q686 606 712 570 Q738 608 764 570 Q790 606 816 568 Q842 608 868 568 Q894 606 920 568 Q946 608 972 568 Q998 606 1024 566 Q1050 604 1076 566 Q1102 602 1126 564 Q1140 590 1150 560" />
+            <!-- legs -->
+            <path d="M120 588 Q114 680 126 756" /><path d="M150 590 Q146 680 152 756" /><path d="M1080 588 Q1086 680 1074 756" /><path d="M1050 590 Q1054 680 1048 756" />
+            <!-- plate, fork, knife (right) -->
+            <ellipse cx="1010" cy="430" rx="92" ry="38" /><ellipse cx="1010" cy="428" rx="58" ry="22" />
+            <path d="M1112 400 L1132 470" /><path d="M1106 398 L1102 384 M1112 396 L1110 382 M1118 394 L1118 380" />
+            <path d="M904 404 L886 470" /><path d="M904 404 Q914 380 906 372 L896 402" />
+            <!-- glass (right, behind) -->
+            <path d="M944 236 L1000 236 L992 330 Q972 338 952 330 Z" /><path class="red" d="M949 270 Q972 276 996 270" />
+            <!-- coffee cup with steam (left) -->
+            <path d="M150 380 L240 380 Q236 440 196 444 Q156 440 150 380 Z" /><path d="M240 392 Q266 396 258 414 Q250 428 234 424" /><ellipse cx="196" cy="450" rx="64" ry="14" />
+            <path class="steam" d="M180 360 Q168 340 182 322 Q196 304 184 284" /><path class="steam" d="M210 360 Q198 338 212 318 Q226 300 214 280" />
+            <!-- little vase with a flower (left, behind) -->
+            <path d="M266 280 Q256 240 276 226 L292 226 Q312 240 302 280 Z" /><path d="M284 226 Q282 196 290 170" /><circle class="red" cx="291" cy="160" r="12" /><path d="M286 196 Q270 188 266 176 Q282 178 286 196" />
+          </svg>
+          {MENUS.map((m, i) => (
+            <div class={`ms-book${m.spread ? " spread" : ""}${i === 0 ? " on" : ""}`}>
+              {m.spread
+                ? <button class="pg full protect" data-lb="menus" data-src={m.r}><img src={m.r} loading="lazy" alt={m.en} /></button>
+                : <>
+                    <button class="pg l protect" data-lb="menus" data-src={m.l}><img src={m.l} loading="lazy" alt={m.en} /></button>
+                    <button class="pg r protect" data-lb="menus" data-src={m.r}><img src={m.r} loading="lazy" alt={m.en} /></button>
+                  </>}
+            </div>
+          ))}
+          <span class="ms-cap" data-en={MENUS[0].en} data-ar={MENUS[0].ar}>{MENUS[0].en}</span>
+        </div>
+        <div class="ms-thumbs" role="tablist">
+          {MENUS.map((m, i) => <button class={i === 0 ? "on" : ""} data-i={i} data-cen={m.en} data-car={m.ar} role="tab" data-sfx="tick" aria-label={m.en}><img src={m.r} loading="lazy" alt="" /></button>)}
+        </div>
+      </div>
       <p class="sec-head" style="margin-bottom:26px;color:var(--muted)" data-i18n="print.pick">{en["print.pick"]}</p>
       <div class="bookshelf" role="tablist">
         {work.print.map((m, i) => (
