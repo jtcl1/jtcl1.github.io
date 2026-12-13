@@ -853,3 +853,22 @@ footer { text-align: center; padding: 30px var(--gutter) 70px; font-size: .8em; 
   .sec-head { margin-bottom: var(--s-5); }
   .contact { min-height: 0; padding-block: var(--s-8) 120px; }
 }
+
+/* ===== PHONES: client project pages ===== */
+@media (max-width: 760px) {
+  /* carousel: the phone viewer is enough — the strip under it repeated the same slides */
+  .pj-car .car-view > div:last-child, .pj-car .car-strip, .pj-car .car-hint { display: none; }
+  .pj-car .car-phone { width: 100%; max-width: 420px; margin: 0 auto; }
+  .pj-car h3 { margin-bottom: var(--s-3); }
+  /* stories: two side by side instead of one full screen each */
+  .pj-stories { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pj-stories .pj-img.story img { width: 100%; height: auto; }
+  .pj-feed { gap: var(--s-5); }
+  /* full-screen viewer: the image fills the phone, arrows sit at the bottom */
+  .lb { padding: 56px 8px 76px; }
+  .lb .frame { max-width: 100%; max-height: calc(100svh - 140px); }
+  .lb .nav { top: auto; bottom: 14px; transform: none; font-size: 34px; width: 52px; height: 52px; padding: 0; border: 3px solid var(--ink); border-radius: 50%; background: #fff; display: grid; place-items: center; }
+  .lb .nav.prev { left: calc(50% - 64px); } .lb .nav.next { right: calc(50% - 64px); left: auto; }
+}
+/* Arabic: carousel arrows point the way they move (the "next" button sits on the left) */
+html[dir="rtl"] .car-ctrl button { transform: scaleX(-1); }

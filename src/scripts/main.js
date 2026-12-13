@@ -384,11 +384,19 @@ $$(".post").forEach((p) => p.addEventListener("dblclick", (e) => { e.preventDefa
 
 /* ================= CAROUSEL VIEWER (project pages) ================= */
 $$(".car-phone").forEach((ph) => {
-  const track = $(".car-track", ph), dots = $$(".car-ctrl .dots i", ph);
-  const go = (d) => { track.scrollBy({ left: (document.documentElement.dir === "rtl" ? -d : d) * track.clientWidth, behavior: "smooth" }); Sfx.flip(); };
+  const track = $(".car-track", ph), dots = $$(".car-ctrl .dots i", ph), N = dots.length;
+  // go to an exact slide (quick double taps never get lost mid-animation, in both reading directions)
+  let cur = 0, moving = 0;
+  const paint = (i) => dots.forEach((d, k) => d.classList.toggle("on", k === i));
+  const go = (d) => {
+    cur = Math.max(0, Math.min(N - 1, cur + d)); paint(cur);
+    const sign = document.documentElement.dir === "rtl" ? -1 : 1;
+    clearTimeout(moving); moving = setTimeout(() => (moving = 0), 700);
+    track.scrollTo({ left: sign * cur * track.clientWidth, behavior: "smooth" }); Sfx.flip();
+  };
   $(".prev", ph).addEventListener("click", () => go(-1));
   $(".next", ph).addEventListener("click", () => go(1));
-  track.addEventListener("scroll", () => { const i = Math.round(Math.abs(track.scrollLeft) / track.clientWidth); dots.forEach((d, k) => d.classList.toggle("on", k === i)); }, { passive: true });
+  track.addEventListener("scroll", () => { if (moving) return; cur = Math.round(Math.abs(track.scrollLeft) / track.clientWidth); paint(cur); }, { passive: true });
 });
 
 /* ================= BRAND CASES ================= */
@@ -508,14 +516,29 @@ function closeLB() { lb.classList.remove("open"); lenis?.start(); }
 function step(n) { idx = (idx + n + group.length) % group.length; lbImg.src = group[idx]; Sfx.flip(); $(".lb .frame").scrollTop = 0; }
 document.addEventListener("click", (e) => {
   const it = e.target.closest("[data-lb]"); if (!it || e.target.closest(".like")) return;
-  const list = $$(`[data-lb="${it.dataset.lb}"]`).map((x) => x.dataset.src);
+  // each design once (carousel slides sit both in the phone viewer and in the strip)
+  const list = [...new Set($$(`[data-lb="${it.dataset.lb}"]`).map((x) => x.dataset.src))];
   openLB(list, list.indexOf(it.dataset.src));
 });
+// phones: swipe sideways for the next / previous design, swipe down to close
+(() => {
+  let x0 = 0, y0 = 0, t0 = 0;
+  lb.addEventListener("touchstart", (e) => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); }, { passive: true });
+  lb.addEventListener("touchend", (e) => {
+    if (e.touches.length) return; // pinch zoom
+    const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+    if (Date.now() - t0 > 800) return;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) step((dx < 0) === (document.documentElement.dir !== "rtl") ? 1 : -1);
+    else if (dy > 90 && Math.abs(dy) > Math.abs(dx) * 1.3 && !$(".lb .frame").scrollTop) closeLB();
+  }, { passive: true });
+})();
 $(".lb .close").addEventListener("click", closeLB);
-$(".lb .prev").addEventListener("click", () => step(-1));
-$(".lb .next").addEventListener("click", () => step(1));
+// arrows follow the reading direction: in Arabic the left arrow goes forward
+const rtlNow = () => document.documentElement.dir === "rtl";
+$(".lb .prev").addEventListener("click", () => step(rtlNow() ? 1 : -1));
+$(".lb .next").addEventListener("click", () => step(rtlNow() ? -1 : 1));
 lb.addEventListener("click", (e) => { if (e.target === lb) closeLB(); });
-addEventListener("keydown", (e) => { if (!lb.classList.contains("open")) return; if (e.key === "Escape") closeLB(); if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+addEventListener("keydown", (e) => { if (!lb.classList.contains("open")) return; if (e.key === "Escape") closeLB(); if (e.key === "ArrowRight") step(rtlNow() ? -1 : 1); if (e.key === "ArrowLeft") step(rtlNow() ? 1 : -1); });
 
 /* ================= EVENT COUNTS for /admin/insights (no cookies, no personal data) ================= */
 const track = (e) => { if (EDIT) return; try { navigator.sendBeacon?.("/api/track", e); } catch {} };
