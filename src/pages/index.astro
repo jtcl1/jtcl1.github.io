@@ -59,7 +59,16 @@ const LEAVES = VINES.flatMap((v, vi) => Array.from({ length: NLEAF[vi] }, (_, i)
             <div class="tools ai">
               {[["claude", "Claude"], ["magnific", "Magnific"], ["chatgpt", "ChatGPT"], ["gemini", "Gemini"], ["flask", "Gen-AI"]].map(([x, n]) => <div class="tool" data-sfx="pop"><img src={D(`tool-${x}.svg`)} alt={n} /><span>{n}</span></div>)}
             </div>
-
+            <h3 class="ai-h" data-i18n="edu.title">{en["edu.title"]}</h3>
+            <button class="diploma" data-lb="diploma" data-src={D("diploma-rcc.webp")} data-sfx="pop">
+              <img class="dip-img" src={D("diploma-rcc.webp")} width="400" height="594" alt="Graphics Diploma certificate, Russian Culture Center" loading="lazy" />
+              <span class="dip-txt">
+                <b data-i18n="edu.name">{en["edu.name"]}</b>
+                <span data-i18n="edu.from">{en["edu.from"]}</span>
+                <small data-i18n="edu.tools">{en["edu.tools"]}</small>
+                <u data-i18n="edu.view">{en["edu.view"]}</u>
+              </span>
+            </button>
           </div>
         </div>
         <div class="photo protect reveal">
@@ -379,11 +388,14 @@ const LEAVES = VINES.flatMap((v, vi) => Array.from({ length: NLEAF[vi] }, (_, i)
     <!-- WORKSHOP -->
     <section>
       <div class="workshop">
-        <div class="reveal">
+        <div class="ws-text reveal">
           <h2 class="display" data-i18n="workshop.title">{en["workshop.title"]}</h2>
           <p data-i18n="workshop.p">{en["workshop.p"]}</p>
         </div>
-        <div class="protect reveal"><img loading="lazy" src={D("workshop-scene.png")} alt="Workshop" /></div>
+        <div class="ws-doodle protect reveal"><img loading="lazy" src={D("workshop-doodle.webp")} width="2610" height="978" alt="Workshop: the trainer explains Saudi culture in front of the Saudi flag" /></div>
+        <div class="ws-photos protect">
+          {[1, 2, 3].map((n) => <button class="ws-ph reveal" data-lb="workshop" data-src={D(`workshop-${n}.webp`)} data-sfx="pop" aria-label="Workshop photo"><img loading="lazy" src={D(`workshop-${n}.webp`)} alt="" /></button>)}
+        </div>
       </div>
     </section>
 

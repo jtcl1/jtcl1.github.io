@@ -96,6 +96,36 @@
       "ar": "استخدام يومي متقدّم لـ Claude AI في توليد الأفكار والكتابة وتنظيم العمل، وللذكاء الاصطناعي التوليدي في الصور، وخاصة Magnific لتوليد الصور ورفع دقتها باحترافية، إلى جانب ChatGPT وGemini وNano Banana."
     },
     {
+      "key": "edu.title",
+      "en": "Certificate",
+      "ar": "الشهادة"
+    },
+    {
+      "key": "edu.name",
+      "en": "Graphics Diploma",
+      "ar": "دبلومة الجرافيك"
+    },
+    {
+      "key": "edu.from",
+      "en": "Russian Culture Center (RCC) · Computer Studies · 2023",
+      "ar": "المركز الثقافي الروسي (RCC) · قسم دراسات الحاسب · 2023"
+    },
+    {
+      "key": "edu.tools",
+      "en": "Photoshop (Levels 1 & 2) · Illustrator · InDesign",
+      "ar": "فوتوشوب (المستوى 1 و2) · إليستريتور · إن ديزاين"
+    },
+    {
+      "key": "edu.view",
+      "en": "View certificate",
+      "ar": "عرض الشهادة"
+    },
+    {
+      "key": "workshop.photos",
+      "en": "From the sessions",
+      "ar": "من داخل الورشة"
+    },
+    {
       "key": "journey.title",
       "en": "My Journey",
       "ar": "مسيرتي"
