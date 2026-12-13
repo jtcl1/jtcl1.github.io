@@ -188,9 +188,13 @@ $$(".divider .display").forEach((el) => {
 
 /* ================= JOURNEY (stick figure walks through the stops) ================= */
 let walkers = [];
+// phones: the social wall is a plain vertical list (clients stacked, designs in a swipe row), not a pinned sideways walk
+const stackMQ = matchMedia("(max-width: 760px)");
+const STACK = stackMQ.matches;
+stackMQ.addEventListener?.("change", () => location.reload()); // crossing the breakpoint (rotating a tablet) rebuilds the page
 function setupJourney() {
   walkers.forEach((w) => { w.scrollTrigger?.kill(); w.kill(); });
-  walkers = $$("[data-walk]").map(setupWalk).filter(Boolean);
+  walkers = $$("[data-walk]").filter((s) => !(STACK && s.classList.contains("social-walk"))).map(setupWalk).filter(Boolean);
   ScrollTrigger.sort(); ScrollTrigger.refresh();
 }
 function setupWalk(sec) {
@@ -267,17 +271,20 @@ function loadNear() {
   if (nearQueued) return; nearQueued = true;
   requestAnimationFrame(() => {
     nearQueued = false;
-    const W = innerWidth;
+    const W = innerWidth, H = innerHeight;
     $$("[data-walk] .client-stop:not([data-loaded])").forEach((s) => {
       const r = s.getBoundingClientRect();
-      // the track runs left in English and right in Arabic, so look a few screens out on both sides
+      // sideways walk: the track runs left in English and right in Arabic, so look a few screens out on both sides
       if (r.right < -4 * W || r.left > 5 * W) return;
+      // phones (stacked list): only the clients within a couple of screens above / below
+      if (r.top > 3 * H || r.bottom < -2 * H) return;
       s.dataset.loaded = "1";
       $$("img[data-lazy]", s).forEach((img) => { img.src = img.dataset.lazy; img.removeAttribute("data-lazy"); });
     });
   });
 }
 addEventListener("load", loadNear); addEventListener("resize", loadNear);
+if (STACK) addEventListener("scroll", loadNear, { passive: true }); // stacked list: no walk tween to drive the loader
 // fallback: once the page is idle, quietly fetch the rest so fast jumps never land on empty frames
 if (!navigator.connection?.saveData) {
   const mob = innerWidth < 760;
@@ -550,6 +557,8 @@ document.addEventListener("click", (ev) => {
     if (busy()) return schedule(10000);
     shown++; ss.set("collab-n", shown);
     pop.classList.add("show"); pop.setAttribute("aria-hidden", "false"); Sfx.pop();
+    // phones: the card steps aside on its own after a while (unless they are touching it)
+    if (innerWidth < 760) { let touched = false; pop.addEventListener("pointerdown", () => (touched = true), { once: true }); setTimeout(() => { if (!touched && pop.classList.contains("show")) hide(AGAIN); }, 15000); }
   }
   function hide(next) { pop.classList.remove("show"); pop.setAttribute("aria-hidden", "true"); if (next) schedule(next); }
   $(".collab-x", pop).addEventListener("click", () => hide(AGAIN));
