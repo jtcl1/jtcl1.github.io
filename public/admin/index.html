@@ -9,11 +9,45 @@
   <style>
     .jt-top { position: fixed; z-index: 9999; bottom: 14px; inset-inline-end: 14px; display: flex; gap: 8px; font: 600 13px system-ui, sans-serif; }
     .jt-top a { background: #000; color: #fff; text-decoration: none; padding: 9px 14px; border-radius: 999px; box-shadow: 3px 3px 0 #ff0000; }
+    /* sign-in help: shown only on the login screen */
+    .jt-help { position: fixed; z-index: 9998; left: 50%; top: 14px; transform: translateX(-50%); width: min(460px, calc(100vw - 32px)); background: #fff; color: #111; border: 3px solid #000; border-radius: 14px; box-shadow: 5px 5px 0 #ff0000; padding: 14px 18px; font: 14px/1.6 system-ui, "Segoe UI", Tahoma, sans-serif; direction: rtl; text-align: right; display: none; }
+    .jt-help.on { display: block; }
+    @media (max-height: 760px) { .jt-help { font-size: 13px; line-height: 1.5; padding: 10px 14px; } .jt-help ol { margin: 4px 0 8px; } }
+    .jt-help b { display: block; font-size: 15px; margin-bottom: 4px; }
+    .jt-help ol { margin: 6px 0 10px; padding-inline-start: 20px; }
+    .jt-help a.go { display: inline-block; background: #ff0000; color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 999px; font-weight: 700; }
+    .jt-help code { background: #f1f1f1; padding: 0 4px; border-radius: 4px; direction: ltr; unicode-bidi: embed; }
   </style>
 </head>
 <body>
   <!-- quick links to the other dashboard tools (insights + QR) -->
   <div class="jt-top"><a href="/admin/insights.html">📊 Insights</a><a href="/links?qr=" target="_blank">▦ QR</a><a href="/" target="_blank">↗ Site</a></div>
+
+  <!-- GitHub's one-click sign-in needs an auth server (comes with Cloudflare later), so the token sign-in is the way in for now -->
+  <div class="jt-help" id="jt-help">
+    <b>الدخول للوحة التحكم</b>
+    أول مرة فقط:
+    <ol>
+      <li>اضغط الزر الأحمر، فتُفتح صفحة GitHub والبيانات معبّأة.</li>
+      <li>في <b style="display:inline">Repository access</b> اختر <code>Only select repositories</code> ثم <code>jtcl1.github.io</code>.</li>
+      <li>اضغط <code>Generate token</code> وانسخ التوكن.</li>
+      <li>عُد إلى هنا واضغط <code>Sign In Using Access Token</code> والصق التوكن.</li>
+    </ol>
+    <a class="go" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=JtcL1-Dashboard&description=Edit%20the%20portfolio%20site&target_name=jtcl1&expires_in=none&contents=write">إنشاء توكن على GitHub ↗</a>
+  </div>
+
   <script src="/admin/sveltia-cms.js"></script>
+  <script>
+    // on the login screen: hide the OAuth button (no auth server yet) and show the help card
+    const help = document.getElementById('jt-help');
+    const tick = () => {
+      const btns = [...document.querySelectorAll('button')];
+      const tokenBtn = btns.find(b => /Access Token/i.test(b.textContent));
+      btns.filter(b => /Sign In with GitHub/i.test(b.textContent)).forEach(b => (b.style.display = 'none'));
+      help.classList.toggle('on', !!tokenBtn);
+    };
+    new MutationObserver(tick).observe(document.body, { childList: true, subtree: true });
+    tick();
+  </script>
 </body>
 </html>
