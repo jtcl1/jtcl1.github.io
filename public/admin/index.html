@@ -43,7 +43,7 @@
     const tick = () => {
       const btns = [...document.querySelectorAll('button')];
       const tokenBtn = btns.find(b => /Access Token/i.test(b.textContent));
-      btns.filter(b => /Sign In with GitHub/i.test(b.textContent)).forEach(b => (b.style.display = 'none'));
+      btns.filter(b => /Sign In with\s*\S*GitHub/i.test(b.textContent)).forEach(b => (b.style.display = 'none'));
       help.classList.toggle('on', !!tokenBtn);
     };
     new MutationObserver(tick).observe(document.body, { childList: true, subtree: true });
