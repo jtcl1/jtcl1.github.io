@@ -34,6 +34,7 @@ const print = (printFile.books || []).map(book);
 // company profiles library (same flip-book format) and roll-up banners
 const profiles = (printFile.profiles || []).map(book);
 const rollups = (printFile.rollups || []).map((r) => ({ name: r.name, nameAr: r.nameAr, ...sized(r.src) }));
+const billboards = (printFile.billboards || []).map((r) => ({ name: r.name, nameAr: r.nameAr, kind: r.kind, kindAr: r.kindAr, ...sized(r.src) }));
 
 const ui = uiFile.sites.map((u) => ({
   slug: u.slug, name: u.name, nameAr: u.nameAr, tag: u.tag, tagAr: u.tagAr, url: u.url,
@@ -45,6 +46,6 @@ const store = { shatta: Object.fromEntries(Object.entries(printFile.store || {})
 export default {
   socialCats,
   branding: brandsFile.brands.map((b) => ({ slug: b.slug, name: b.name_en, nameAr: b.name_ar })),
-  print, profiles, rollups, ui, store,
+  print, profiles, rollups, billboards, ui, store,
 };
 export { dims };

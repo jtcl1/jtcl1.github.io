@@ -96,6 +96,16 @@
       "ar": "استخدام يومي متقدّم لـ Claude AI في توليد الأفكار والكتابة وتنظيم العمل، وللذكاء الاصطناعي التوليدي في الصور، وخاصة Magnific لتوليد الصور ورفع دقتها باحترافية، إلى جانب ChatGPT وGemini وNano Banana."
     },
     {
+      "key": "bb.title",
+      "en": "Billboards",
+      "ar": "اللوحات الإعلانية"
+    },
+    {
+      "key": "bb.note",
+      "en": "Outdoor boards for Wahaj Real Estate projects: one big message, readable from the road.",
+      "ar": "لوحات خارجية لمشاريع وهج العقارية: رسالة واحدة واضحة تُقرأ من الطريق."
+    },
+    {
       "key": "bxnav.next",
       "en": "Next client",
       "ar": "العميل التالي"
@@ -114,6 +124,31 @@
       "key": "menus.note",
       "en": "Restaurant menus I designed, open on the table. Tap a page to see it full size, or flip through every page below.",
       "ar": "منيوهات مطاعم من تصميمي، مفتوحة على الطاولة. اضغط على أي صفحة لعرضها بالحجم الكامل، أو تصفّح كل الصفحات بالأسفل."
+    },
+    {
+      "key": "sys.title",
+      "en": "Team systems & KPIs",
+      "ar": "أنظمة الفرق ومؤشرات الأداء"
+    },
+    {
+      "key": "sys.1",
+      "en": "Build workflows and systems for design teams",
+      "ar": "بناء أنظمة وسير عمل لفرق التصميم"
+    },
+    {
+      "key": "sys.2",
+      "en": "Set and track the team's KPIs",
+      "ar": "وضع مؤشرات أداء الفريق (KPIs) ومتابعتها"
+    },
+    {
+      "key": "sys.3",
+      "en": "Briefs, reviews and quality checks",
+      "ar": "نظام البريف والمراجعة وضبط الجودة"
+    },
+    {
+      "key": "sys.4",
+      "en": "Set it all up for companies",
+      "ar": "تأسيس هذه الأنظمة للشركات"
     },
     {
       "key": "edu.title",

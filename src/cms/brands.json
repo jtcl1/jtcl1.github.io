@@ -465,6 +465,124 @@
       }
     },
     {
+      "slug": "tjarti",
+      "name_en": "Tjarti",
+      "name_ar": "تجارتي",
+      "tag_en": "E-commerce platform · KSA · rebrand",
+      "tag_ar": "منصة تجارة إلكترونية · السعودية · تطوير هوية",
+      "logo": "/work/branding/tjarti/logo-h.svg",
+      "heroLogo": "/work/branding/tjarti/logo-white.svg",
+      "hero": "#045633",
+      "ink": "#ffffff",
+      "about_en": "A Saudi platform that helps entrepreneurs launch and grow online stores: store building, design, content, ads and SEO. Its old logo was thin and hard to read, and didn't feel Saudi.",
+      "about_ar": "منصة سعودية تساعد رواد الأعمال على إطلاق متاجرهم الإلكترونية وتنميتها: بناء المتجر والتصميم والمحتوى والإعلانات وتحسين الظهور في محركات البحث. كان شعارها القديم رفيعاً وصعب القراءة ولا يعبّر عن هويتها السعودية.",
+      "role_en": "Full rebrand and brand guidelines: a simplified mark (shopping bag + cursor), a bolder Arabic wordmark with TJARTI lettering, a green and gold palette with tonal scales, logo versions (primary, horizontal, mono, reversed), typography and usage rules.",
+      "role_ar": "تطوير الهوية كاملة مع دليل الهوية البصرية: علامة مبسّطة (حقيبة تسوق ومؤشر)، وشعار نصي عربي أقوى مع كتابة TJARTI، ولوحة ألوان خضراء وذهبية بتدرجاتها، ونسخ الشعار (الأساسي والأفقي وأحادي اللون والمعكوس)، والخطوط وقواعد الاستخدام.",
+      "idea_en": "From trade caravans to online carts. The shopping bag and the click cursor say e-commerce at a glance, while the deep green and desert gold tie the brand to Saudi Arabia, its heritage and the trade routes it grew from.",
+      "idea_ar": "من قوافل التجارة إلى سلة التسوق الإلكترونية. حقيبة التسوق ومؤشر النقر يعبّران عن التجارة الإلكترونية من النظرة الأولى، والأخضر العميق مع ذهبي الصحراء يربطان العلامة بالمملكة وتراثها وطرق التجارة القديمة.",
+      "colors": [
+        {
+          "hex": "#045633",
+          "en": "Tjarti Green",
+          "ar": "أخضر تجارتي"
+        },
+        {
+          "hex": "#FBB102",
+          "en": "Desert Gold",
+          "ar": "ذهبي الصحراء"
+        },
+        {
+          "hex": "#F3FFF3",
+          "en": "Mint White",
+          "ar": "أبيض نعناعي"
+        },
+        {
+          "hex": "#000000",
+          "en": "Black",
+          "ar": "أسود"
+        }
+      ],
+      "notes": [
+        {
+          "x": 80,
+          "y": 10,
+          "lx": 104,
+          "ly": -12,
+          "align": "left",
+          "en": "shopping bag = your own store",
+          "ar": "حقيبة التسوق = متجرك الخاص"
+        },
+        {
+          "x": 93,
+          "y": 82,
+          "lx": 104,
+          "ly": 108,
+          "align": "left",
+          "en": "cursor = sell with one click",
+          "ar": "المؤشر = البيع بنقرة واحدة"
+        },
+        {
+          "x": 30,
+          "y": 40,
+          "lx": -2,
+          "ly": -18,
+          "align": "left",
+          "en": "bold Arabic wordmark, easy to read",
+          "ar": "شعار عربي عريض وسهل القراءة"
+        },
+        {
+          "x": 20,
+          "y": 88,
+          "lx": -2,
+          "ly": 114,
+          "align": "left",
+          "en": "green + gold = Saudi roots",
+          "ar": "الأخضر والذهبي = جذور سعودية"
+        }
+      ],
+      "versions": [
+        {
+          "src": "/work/branding/tjarti/version-1.webp"
+        },
+        {
+          "src": "/work/branding/tjarti/version-2.webp"
+        },
+        {
+          "src": "/work/branding/tjarti/version-3.webp"
+        }
+      ],
+      "apps": [
+        {
+          "src": "/work/branding/tjarti/app-1.webp",
+          "en": "Guide cover",
+          "ar": "غلاف الدليل"
+        },
+        {
+          "src": "/work/branding/tjarti/app-2.webp",
+          "en": "Old → new logo",
+          "ar": "الشعار القديم والجديد"
+        },
+        {
+          "src": "/work/branding/tjarti/app-3.webp",
+          "en": "About the brand",
+          "ar": "عن العلامة"
+        },
+        {
+          "src": "/work/branding/tjarti/app-4.webp",
+          "en": "Colours",
+          "ar": "الألوان"
+        },
+        {
+          "src": "/work/branding/tjarti/app-5.webp",
+          "en": "Typography",
+          "ar": "الخطوط"
+        }
+      ],
+      "live": {
+        "enabled": false
+      }
+    },
+    {
       "slug": "luma",
       "name_en": "LUMA Restaurant",
       "name_ar": "مطعم لوما",

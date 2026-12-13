@@ -69,6 +69,10 @@ const LEAVES = VINES.flatMap((v, vi) => Array.from({ length: NLEAF[vi] }, (_, i)
             <div class="tools ai">
               {[["claude", "Claude"], ["magnific", "Magnific"], ["chatgpt", "ChatGPT"], ["gemini", "Gemini"], ["flask", "Gen-AI"]].map(([x, n]) => <div class="tool" data-sfx="pop"><img src={D(`tool-${x}.svg`)} alt={n} /><span>{n}</span></div>)}
             </div>
+            <h3 class="ai-h" data-i18n="sys.title">{en["sys.title"]}</h3>
+            <ul class="sys-list">
+              {["sys.1", "sys.2", "sys.3", "sys.4"].map((k) => <li data-sfx="pop"><span data-i18n={k}>{en[k]}</span></li>)}
+            </ul>
             <h3 class="ai-h" data-i18n="edu.title">{en["edu.title"]}</h3>
             <button class="diploma" data-lb="diploma" data-src={D("diploma-rcc.webp")} data-sfx="pop">
               <img class="dip-img" src={D("diploma-rcc.webp")} width="400" height="594" alt="Graphics Diploma certificate, Russian Culture Center" loading="lazy" />
@@ -326,6 +330,21 @@ const LEAVES = VINES.flatMap((v, vi) => Array.from({ length: NLEAF[vi] }, (_, i)
                 </figure>
               ))}
             </div>
+          </div>
+        </div>
+      )}
+      {work.billboards.length > 0 && (
+        <div class="store reveal">
+          <div class="client-head"><span class="marker name"><span data-i18n="bb.title">{en["bb.title"]}</span><svg class="ring" viewBox="0 0 300 100" preserveAspectRatio="none"><path d={RING} /></svg></span></div>
+          <p class="store-note" data-i18n="bb.note">{en["bb.note"]}</p>
+          <div class="bb-row">
+            {work.billboards.map((r) => (
+              <figure class="bb" data-lb="billboards" data-src={r.src}>
+                <div class="bb-board protect"><img loading="lazy" src={r.src} width={r.w} height={r.h} alt={`${r.name} ${r.kind}`} /></div>
+                <div class="bb-legs" aria-hidden="true"><i></i><i></i></div>
+                <figcaption><b data-en={r.name} data-ar={r.nameAr}>{r.name}</b> · <span data-en={r.kind} data-ar={r.kindAr}>{r.kind}</span></figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       )}
