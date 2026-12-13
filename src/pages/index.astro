@@ -76,9 +76,8 @@ const LEAVES = VINES.flatMap((v, vi) => Array.from({ length: NLEAF[vi] }, (_, i)
               {[["ps", "Photoshop"], ["ai", "Illustrator"], ["id", "InDesign"], ["pr", "Premiere"]].map(([x, n]) => <div class="tool" data-sfx="pop"><img src={D(`tool-${x}.svg`)} alt={n} /><span>{n}</span></div>)}
             </div>
             <h3 class="ai-h" data-i18n="skills.ai">{en["skills.ai"]}</h3>
-            <p class="ai-p" data-i18n="skills.aip">{en["skills.aip"]}</p>
             <div class="tools ai">
-              {[["claude", "Claude"], ["magnific", "Magnific"], ["chatgpt", "ChatGPT"], ["gemini", "Gemini"], ["banana", "Nano Banana"], ["flask", "Gen-AI"]].map(([x, n]) => <div class={`tool${x === "claude" || x === "magnific" ? " star" : ""}`} data-sfx="pop"><img src={D(`tool-${x}.svg`)} alt={n} /><span>{n}</span></div>)}
+              {[["claude", "Claude"], ["magnific", "Magnific"], ["chatgpt", "ChatGPT"], ["gemini", "Gemini"], ["flask", "Gen-AI"]].map(([x, n]) => <div class="tool" data-sfx="pop"><img src={D(`tool-${x}.svg`)} alt={n} /><span>{n}</span></div>)}
             </div>
 
           </div>
