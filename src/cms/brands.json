@@ -1,0 +1,944 @@
+{
+  "brands": [
+    {
+      "slug": "crazy-shake",
+      "name_en": "Crazy Shake n Cake",
+      "name_ar": "كريزي شيك آند كيك",
+      "tag_en": "Dessert café & milkshake bar",
+      "tag_ar": "مقهى حلويات وميلك شيك",
+      "logo": "/work/branding/crazy-shake/logo.webp",
+      "heroLogo": "",
+      "hero": "#FFFFFF",
+      "ink": "#FF4772",
+      "about_en": "A dessert café and milkshake bar known for over-the-top shakes, waffles and crepes — youth and family focused, social-media driven, dine-in and takeaway.",
+      "about_ar": "مقهى حلويات وميلك شيك معروف بمشروباته الاستثنائية والوافل والكريب، يستهدف الشباب والعائلات، ويعتمد على السوشيال ميديا، ويخدم داخل المحل وللطلبات الخارجية.",
+      "role_en": "A playful identity around a character-style milkshake jar and a bouncy wordmark; bold pink and aqua with mono variants; a repeatable icon pattern and a micro logo for cups, packaging, signage and social.",
+      "role_ar": "هوية مرحة تتمحور حول شخصية برطمان الميلك شيك وشعار نصي بحروف مرنة، بألوان الوردي والأكوا ونسخ أحادية، مع نمط أيقونات متكرر وشعار مصغّر للأكواب والتغليف واللافتات والسوشيال ميديا.",
+      "idea_en": "A café that feels like a party. The milkshake jar became a character, the wordmark bounces, and bold pink and aqua carry it from cups and boxes to the neon storefront. I also built a repeatable icon pattern and simplified the old logo into a clearer system.",
+      "idea_ar": "مقهى بروح احتفالية. تحوّل برطمان الميلك شيك إلى شخصية، وجاء الشعار بحروف مرنة، فيما ينقل الوردي والأكوا الهوية من الأكواب والعلب إلى الواجهة المضيئة. كما صمّمت نمط أيقونات متكرراً وطوّرت الشعار القديم إلى نظام أوضح.",
+      "colors": [
+        {
+          "hex": "#FF4772",
+          "en": "Shake Pink",
+          "ar": "وردي الشيك"
+        },
+        {
+          "hex": "#9AFEFF",
+          "en": "Aqua",
+          "ar": "أكوا"
+        },
+        {
+          "hex": "#C1FFFE",
+          "en": "Ice",
+          "ar": "ثلجي"
+        },
+        {
+          "hex": "#FF6795",
+          "en": "Candy",
+          "ar": "كاندي"
+        }
+      ],
+      "notes": [
+        {
+          "x": 13,
+          "y": 62,
+          "lx": -2,
+          "ly": 118,
+          "align": "left",
+          "en": "character jar = the over-the-top shake",
+          "ar": "البرطمان بشخصيته = الشيك الاستثنائي"
+        },
+        {
+          "x": 14,
+          "y": 12,
+          "lx": -2,
+          "ly": -20,
+          "align": "left",
+          "en": "donut + churro topping",
+          "ar": "دونات وتشورو في الأعلى"
+        },
+        {
+          "x": 34,
+          "y": 64,
+          "lx": 40,
+          "ly": 122,
+          "align": "center",
+          "en": "the 'n' in a bubble",
+          "ar": "حرف n داخل فقاعة"
+        },
+        {
+          "x": 72,
+          "y": 30,
+          "lx": 104,
+          "ly": 10,
+          "align": "left",
+          "en": "rounded, bouncy wordmark",
+          "ar": "شعار نصي مستدير ومرن"
+        }
+      ],
+      "versions": [
+        {
+          "src": "/work/branding/crazy-shake/version-1.webp"
+        },
+        {
+          "src": "/work/branding/crazy-shake/version-2.webp"
+        },
+        {
+          "src": "/work/branding/crazy-shake/version-3.webp"
+        },
+        {
+          "src": "/work/branding/crazy-shake/version-4.webp"
+        }
+      ],
+      "apps": [
+        {
+          "src": "/work/branding/crazy-shake/app-1.webp",
+          "en": "Hero shake",
+          "ar": "الشيك الأساسي"
+        },
+        {
+          "src": "/work/branding/crazy-shake/app-2.webp",
+          "en": "Donut box & cup",
+          "ar": "علبة الدونات والكوب"
+        },
+        {
+          "src": "/work/branding/crazy-shake/app-3.webp",
+          "en": "Cake packaging",
+          "ar": "تغليف الكيك"
+        },
+        {
+          "src": "/work/branding/crazy-shake/app-4.webp",
+          "en": "Storefront",
+          "ar": "الواجهة"
+        },
+        {
+          "src": "/work/branding/crazy-shake/app-5.webp",
+          "en": "Waffle",
+          "ar": "الوافل"
+        },
+        {
+          "src": "/work/branding/crazy-shake/app-6.webp",
+          "en": "Night facade",
+          "ar": "الواجهة ليلاً"
+        },
+        {
+          "src": "/work/branding/crazy-shake/app-7.webp",
+          "en": "Icon pattern",
+          "ar": "نمط الأيقونات"
+        }
+      ],
+      "live": {
+        "enabled": true,
+        "title_en": "Live in Nasr City, Cairo",
+        "title_ar": "حاضرة على أرض الواقع في مدينة نصر، القاهرة",
+        "text_en": "The identity didn't stay on a board. It's on the storefront, the neon, the chairs, the walls and the website of a café people love, rated 4.6★ on Google from about 1,000 reviews.",
+        "text_ar": "لم تبقَ الهوية على لوحة العرض؛ فهي حاضرة على الواجهة والإضاءة والكراسي والجدران والموقع الإلكتروني لمقهى يحظى بتقييم 4.6★ على جوجل من نحو 1000 مراجعة.",
+        "stats": [
+          {
+            "n": "4.6★",
+            "en": "Google rating",
+            "ar": "تقييم جوجل"
+          },
+          {
+            "n": "~1,000",
+            "en": "Google reviews",
+            "ar": "مراجعة على جوجل"
+          }
+        ],
+        "photos": [
+          {
+            "src": "/work/branding/crazy-shake/live-1.webp",
+            "en": "Storefront by day",
+            "ar": "الواجهة نهاراً"
+          },
+          {
+            "src": "/work/branding/crazy-shake/live-2.webp",
+            "en": "Neon at night",
+            "ar": "الإضاءة ليلاً"
+          },
+          {
+            "src": "/work/branding/crazy-shake/live-3.webp",
+            "en": "Terrace",
+            "ar": "التراس"
+          },
+          {
+            "src": "/work/branding/crazy-shake/live-4.webp",
+            "en": "Branded wall",
+            "ar": "الجدار بهوية العلامة"
+          },
+          {
+            "src": "/work/branding/crazy-shake/live-5.webp",
+            "en": "Shelves",
+            "ar": "الرفوف"
+          },
+          {
+            "src": "/work/branding/crazy-shake/live-6.webp",
+            "en": "Counter & menu",
+            "ar": "الكاونتر والمنيو"
+          },
+          {
+            "src": "/work/branding/crazy-shake/live-7.webp",
+            "en": "Blossom terrace",
+            "ar": "تراس الأشجار"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://www.google.com/maps/place/Crazy+Shake+%E2%80%98n+Cake/@30.0612112,31.3492872,17z",
+            "en": "See it on Google Maps",
+            "ar": "عرضه على خرائط جوجل"
+          },
+          {
+            "href": "https://crazyshakencake.com",
+            "en": "crazyshakencake.com",
+            "ar": "crazyshakencake.com"
+          }
+        ],
+        "credit_en": "Place photos: Google Maps contributors.",
+        "credit_ar": "صور المكان: مساهمو خرائط جوجل."
+      }
+    },
+    {
+      "slug": "baggy",
+      "name_en": "BAGGY",
+      "name_ar": "باجي",
+      "tag_en": "Streetwear label · 100% cotton",
+      "tag_ar": "علامة ستريت وير · قطن 100%",
+      "logo": "/work/branding/baggy/logo.webp",
+      "heroLogo": "",
+      "hero": "#EAEAEA",
+      "ink": "#0E423E",
+      "about_en": "A streetwear label in 100% cotton — oversized tees, sweatshirts and hoodies on seasonal drops, for a youth community shaped by graffiti and urban culture.",
+      "about_ar": "علامة ستريت وير من القطن 100%، تقدّم تيشيرتات وسويتشيرتات وهوديز بمقاسات واسعة ضمن مجموعات موسمية، لجمهور شاب متأثر بالجرافيتي وثقافة الشارع.",
+      "role_en": "A bold identity built on chunky, playful letterforms and an organic symbol that nods to soft cotton; a vibrant palette with mono variants; a matched Arabic/Latin type pair; pictograms for materials and care; packaging and stickers.",
+      "role_ar": "هوية جريئة مبنية على حروف عريضة ومرحة ورمز عضوي يشير إلى نعومة القطن، مع ألوان حيوية ونسخ أحادية اللون، وزوج خطوط عربي ولاتيني متناسق، وأيقونات للخامات والعناية، والتغليف والملصقات.",
+      "idea_en": "Oversized, soft and loud, like the clothes. Chunky letterforms and an organic cotton-flower symbol, in a vibrant palette with mono versions that stay clear on stickers, packaging, storefronts and tags.",
+      "idea_ar": "واسعة وناعمة وجريئة مثل الملابس نفسها. حروف عريضة ورمز عضوي لزهرة القطن، بألوان حيوية ونسخ أحادية تبقى واضحة على الملصقات والتغليف والواجهات والبطاقات.",
+      "colors": [
+        {
+          "hex": "#E1494A",
+          "en": "Street Red",
+          "ar": "أحمر الشارع"
+        },
+        {
+          "hex": "#0E423E",
+          "en": "Dark Green",
+          "ar": "أخضر غامق"
+        },
+        {
+          "hex": "#EE84B5",
+          "en": "Bubble Pink",
+          "ar": "وردي"
+        },
+        {
+          "hex": "#E7E752",
+          "en": "Phosphoric",
+          "ar": "فسفوري"
+        },
+        {
+          "hex": "#36A87D",
+          "en": "Light Green",
+          "ar": "أخضر فاتح"
+        }
+      ],
+      "notes": [
+        {
+          "x": 9,
+          "y": 30,
+          "lx": -2,
+          "ly": -22,
+          "align": "left",
+          "en": "symbol = a soft cotton flower",
+          "ar": "الرمز = زهرة قطن ناعمة"
+        },
+        {
+          "x": 62,
+          "y": 26,
+          "lx": 104,
+          "ly": 8,
+          "align": "left",
+          "en": "chunky, playful Arabic letters",
+          "ar": "حروف عربية عريضة ومرحة"
+        },
+        {
+          "x": 55,
+          "y": 78,
+          "lx": 46,
+          "ly": 124,
+          "align": "center",
+          "en": "matching bubble Latin wordmark",
+          "ar": "شعار لاتيني منتفخ ومتناسق"
+        },
+        {
+          "x": 88,
+          "y": 50,
+          "lx": 104,
+          "ly": 70,
+          "align": "left",
+          "en": "× stitches = handmade, street feel",
+          "ar": "علامات × = روح الشارع والخياطة"
+        }
+      ],
+      "versions": [
+        {
+          "src": "/work/branding/baggy/version-1.webp"
+        },
+        {
+          "src": "/work/branding/baggy/version-2.webp"
+        },
+        {
+          "src": "/work/branding/baggy/version-3.webp"
+        },
+        {
+          "src": "/work/branding/baggy/version-4.webp"
+        }
+      ],
+      "apps": [
+        {
+          "src": "/work/branding/baggy/app-1.webp",
+          "en": "Street poster",
+          "ar": "ملصق في الشارع"
+        },
+        {
+          "src": "/work/branding/baggy/app-2.webp",
+          "en": "Mailer box",
+          "ar": "علبة الشحن"
+        },
+        {
+          "src": "/work/branding/baggy/app-3.webp",
+          "en": "Packaging & stickers",
+          "ar": "التغليف والملصقات"
+        },
+        {
+          "src": "/work/branding/baggy/app-4.webp",
+          "en": "Apparel",
+          "ar": "الملابس"
+        },
+        {
+          "src": "/work/branding/baggy/app-5.webp",
+          "en": "Mailer box, open",
+          "ar": "علبة الشحن مفتوحة"
+        },
+        {
+          "src": "/work/branding/baggy/app-6.webp",
+          "en": "Hang tag",
+          "ar": "بطاقة المنتج"
+        },
+        {
+          "src": "/work/branding/baggy/app-7.webp",
+          "en": "Sticker sheet",
+          "ar": "لوحة الملصقات"
+        }
+      ],
+      "live": {
+        "enabled": false
+      }
+    },
+    {
+      "slug": "al-funei",
+      "name_en": "Al-Funei'",
+      "name_ar": "الفنيع",
+      "tag_en": "Automotive service chain · KSA · 7+ branches",
+      "tag_ar": "سلسلة خدمات سيارات · السعودية · +7 فروع",
+      "logo": "/work/branding/al-funei/logo.webp",
+      "heroLogo": "",
+      "hero": "#0d0d0d",
+      "ink": "",
+      "about_en": "A Saudi automotive service chain with 7+ branches — tires, oils, batteries, wheel alignment and quick-fix services. It needed one high-legibility identity that works on storefronts, vehicles, uniforms and social, and is instantly recognizable on the street.",
+      "about_ar": "سلسلة سعودية لخدمات السيارات تضم أكثر من 7 فروع، تقدّم خدمات الإطارات والزيوت والبطاريات وضبط الزوايا والإصلاحات السريعة. احتاجت إلى هوية واحدة واضحة تعمل على الواجهات والمركبات والزي الموحد ومنصات التواصل، ويمكن التعرّف عليها من الشارع فوراً.",
+      "role_en": "Discovery and competitive audit, positioning, the core logo (oil drop + tire + \"F\") and a micro variant, the full visual system, a service icon set, signage, vehicle livery, uniforms, social templates and a concise brand guide.",
+      "role_ar": "دراسة المنافسين وتحديد التموضع، وتصميم الشعار الأساسي (قطرة زيت + إطار + حرف F) ونسخة مصغّرة منه، وبناء النظام البصري كاملاً، وأيقونات الخدمات، واللافتات، وتغليف المركبات، والزي الموحد، وقوالب السوشيال ميديا، ودليل الهوية.",
+      "idea_en": "One mark that tells the whole story: the oil can, the drop and the tire inside two circular arrows, a car service that never stops. Built to be read from across the street, on a storefront, a van or a key-chain.",
+      "idea_ar": "علامة واحدة تروي القصة كاملة: علبة الزيت وقطرتها والإطار داخل سهمين دائريين، في إشارة إلى خدمة سيارات لا تتوقف. صُمّمت لتُقرأ بوضوح من الجهة الأخرى للشارع، على الواجهات والمركبات وحتى الميداليات.",
+      "colors": [
+        {
+          "hex": "#F20026",
+          "en": "Cherry Red",
+          "ar": "أحمر كرزي"
+        },
+        {
+          "hex": "#EA930E",
+          "en": "Mustard Yellow",
+          "ar": "أصفر خردلي"
+        },
+        {
+          "hex": "#DDDDDD",
+          "en": "Platinum",
+          "ar": "بلاتيني"
+        },
+        {
+          "hex": "#000000",
+          "en": "Black",
+          "ar": "أسود"
+        }
+      ],
+      "notes": [
+        {
+          "x": 30,
+          "y": 22,
+          "lx": 4,
+          "ly": -22,
+          "align": "left",
+          "en": "bold Arabic wordmark, readable from the street",
+          "ar": "اسم عربي عريض واضح القراءة من الشارع"
+        },
+        {
+          "x": 63,
+          "y": 66,
+          "lx": 46,
+          "ly": 124,
+          "align": "center",
+          "en": "oil drop = the service",
+          "ar": "قطرة الزيت = الخدمة"
+        },
+        {
+          "x": 86,
+          "y": 32,
+          "lx": 104,
+          "ly": 12,
+          "align": "left",
+          "en": "tire = the car world",
+          "ar": "الإطار = عالم السيارات"
+        },
+        {
+          "x": 97,
+          "y": 86,
+          "lx": 104,
+          "ly": 104,
+          "align": "left",
+          "en": "arrows = always-on, full cycle",
+          "ar": "الأسهم = خدمة مستمرة ودورة متكاملة"
+        }
+      ],
+      "versions": [
+        {
+          "src": "/work/branding/al-funei/version-4-1.webp"
+        },
+        {
+          "src": "/work/branding/al-funei/version-5-1.webp"
+        }
+      ],
+      "apps": [
+        {
+          "src": "/work/branding/al-funei/app-9.webp",
+          "en": "Service bay",
+          "ar": "منطقة الخدمة"
+        },
+        {
+          "src": "/work/branding/al-funei/app-10.webp",
+          "en": "Car hanger",
+          "ar": "ميدالية السيارة"
+        },
+        {
+          "src": "/work/branding/al-funei/app-11.webp",
+          "en": "Service card & labels",
+          "ar": "بطاقة الخدمة والملصقات"
+        },
+        {
+          "src": "/work/branding/al-funei/app-12.webp",
+          "en": "Car badge",
+          "ar": "شعار السيارة"
+        },
+        {
+          "src": "/work/branding/al-funei/app-13.webp",
+          "en": "Stationery",
+          "ar": "المطبوعات"
+        },
+        {
+          "src": "/work/branding/al-funei/app-14.webp",
+          "en": "Vehicle livery",
+          "ar": "تغليف المركبات"
+        },
+        {
+          "src": "/work/branding/al-funei/app-15.webp",
+          "en": "Storefront",
+          "ar": "الواجهة"
+        },
+        {
+          "src": "/work/branding/al-funei/app-16.webp",
+          "en": "Branch",
+          "ar": "الفرع"
+        }
+      ],
+      "live": {
+        "enabled": false
+      }
+    },
+    {
+      "slug": "luma",
+      "name_en": "LUMA Restaurant",
+      "name_ar": "مطعم لوما",
+      "tag_en": "Street food · Qatar",
+      "tag_ar": "ستريت فود · قطر",
+      "logo": "/work/branding/luma/logo.webp",
+      "heroLogo": "",
+      "hero": "#111111",
+      "ink": "",
+      "about_en": "A bold street-food restaurant in Qatar, known for its energy and loud visual presence, speaking directly to a young, urban crowd.",
+      "about_ar": "مطعم ستريت فود جريء في قطر، معروف بطاقته وحضوره البصري القوي، ويخاطب جمهوراً شاباً من ثقافة الشارع مباشرة.",
+      "role_en": "A high-impact identity mixing neon street culture with packaging practicality: custom graffiti-style wordmarks, high-contrast colours, textures and wraps, where every design choice amplifies the brand's rebellious tone.",
+      "role_ar": "هوية قوية تمزج ثقافة الشارع والنيون مع متطلبات التغليف العملية: شعارات بأسلوب الجرافيتي، وألوان عالية التباين، وخامات وتغليفات، بحيث يعزّز كل قرار تصميمي روح العلامة المتمردة.",
+      "idea_en": "Loud, young and rebellious. A custom graffiti wordmark, neon street colours and textures that live on walls, packaging and wraps, so every touchpoint speaks the language of the crowd it serves.",
+      "idea_ar": "جريء وشبابي ومتمرد. شعار جرافيتي مخصص، وألوان نيون مستوحاة من الشارع، وخامات تعيش على الجدران والتغليف، ليتحدث كل عنصر بلغة الجمهور الذي يخدمه.",
+      "colors": [
+        {
+          "hex": "#F70071",
+          "en": "Graffiti Pink",
+          "ar": "وردي جرافيتي"
+        },
+        {
+          "hex": "#FFD200",
+          "en": "Taxi Yellow",
+          "ar": "أصفر"
+        },
+        {
+          "hex": "#05BDF6",
+          "en": "Spray Cyan",
+          "ar": "سماوي"
+        },
+        {
+          "hex": "#000000",
+          "en": "Black",
+          "ar": "أسود"
+        }
+      ],
+      "notes": [
+        {
+          "x": 45,
+          "y": 28,
+          "lx": 40,
+          "ly": -22,
+          "align": "center",
+          "en": "hand-tagged graffiti wordmark",
+          "ar": "شعار جرافيتي مكتوب باليد"
+        },
+        {
+          "x": 50,
+          "y": 62,
+          "lx": 104,
+          "ly": 50,
+          "align": "left",
+          "en": "spray-paint stroke",
+          "ar": "ضربة رذاذ"
+        },
+        {
+          "x": 10,
+          "y": 80,
+          "lx": -2,
+          "ly": 122,
+          "align": "left",
+          "en": "street stars",
+          "ar": "نجوم الشارع"
+        },
+        {
+          "x": 60,
+          "y": 82,
+          "lx": 104,
+          "ly": 110,
+          "align": "left",
+          "en": "RESTAURANT tag",
+          "ar": "توقيع RESTAURANT"
+        }
+      ],
+      "versions": [
+        {
+          "src": "/work/branding/luma/version-1.webp"
+        },
+        {
+          "src": "/work/branding/luma/version-2.webp"
+        },
+        {
+          "src": "/work/branding/luma/version-3.webp"
+        }
+      ],
+      "apps": [
+        {
+          "src": "/work/branding/luma/app-1.webp",
+          "en": "Packaging & type",
+          "ar": "التغليف والخطوط"
+        },
+        {
+          "src": "/work/branding/luma/app-2.webp",
+          "en": "Store & wall",
+          "ar": "المحل والجدران"
+        }
+      ],
+      "live": {
+        "enabled": false
+      }
+    },
+    {
+      "slug": "hook",
+      "name_en": "Hook",
+      "name_ar": "هوك",
+      "tag_en": "Influencer marketing platform",
+      "tag_ar": "منصة للتسويق عبر المؤثرين",
+      "logo": "/work/branding/hook/logo.webp",
+      "heroLogo": "/work/branding/hook/logo-white.webp",
+      "hero": "#000000",
+      "ink": "",
+      "about_en": "An influencer marketing platform connecting brands with creators — it needed an identity that feels native to social media from the first glance.",
+      "about_ar": "منصة للتسويق عبر المؤثرين تربط العلامات التجارية بصنّاع المحتوى، واحتاجت إلى هوية تبدو جزءاً من السوشيال ميديا من النظرة الأولى.",
+      "role_en": "The logo concept: a chat bubble inspired by messaging apps + a fishing hook for the brand's \"hook your audience\" idea. A black-and-yellow system with a full tonal scale, a custom icon set of 100+ marketing icons, typography, stationery and social applications.",
+      "role_ar": "فكرة الشعار: فقاعة محادثة مستوحاة من تطبيقات المراسلة مع صنارة صيد تعبّر عن فكرة \"اجذب جمهورك\". نظام ألوان أسود وأصفر بتدرجات كاملة، وأكثر من 100 أيقونة تسويقية مخصصة، والخطوط، والمطبوعات، وتطبيقات السوشيال ميديا.",
+      "idea_en": "Simple, and instantly social. The mark joins a chat bubble inspired by messaging apps with a fishing hook, the brand's promise to hook the audience. Black and electric yellow with a full tonal scale, plus 100+ custom marketing icons.",
+      "idea_ar": "بسيط ومرتبط بالسوشيال ميديا من النظرة الأولى. يجمع الشعار فقاعة محادثة مستوحاة من تطبيقات المراسلة مع صنارة صيد، تعبيراً عن وعد العلامة بجذب الجمهور. أسود وأصفر كهربائي بتدرجات كاملة، وأكثر من 100 أيقونة تسويقية مخصصة.",
+      "colors": [
+        {
+          "hex": "#F7EB1F",
+          "en": "Hook Yellow",
+          "ar": "أصفر هوك"
+        },
+        {
+          "hex": "#000000",
+          "en": "Black",
+          "ar": "أسود"
+        },
+        {
+          "hex": "#1C1C1C",
+          "en": "Graphite",
+          "ar": "جرافيت"
+        },
+        {
+          "hex": "#FFFFFF",
+          "en": "White",
+          "ar": "أبيض"
+        }
+      ],
+      "notes": [
+        {
+          "x": 10,
+          "y": 20,
+          "lx": -2,
+          "ly": -24,
+          "align": "left",
+          "en": "chat bubble = social media talk",
+          "ar": "فقاعة المحادثة = لغة السوشيال ميديا"
+        },
+        {
+          "x": 10,
+          "y": 52,
+          "lx": -2,
+          "ly": 120,
+          "align": "left",
+          "en": "fishing hook = catch the audience",
+          "ar": "الصنارة = اجذب الجمهور"
+        },
+        {
+          "x": 62,
+          "y": 40,
+          "lx": 104,
+          "ly": 10,
+          "align": "left",
+          "en": "clean geometric wordmark",
+          "ar": "شعار نصي هندسي نظيف"
+        },
+        {
+          "x": 62,
+          "y": 88,
+          "lx": 104,
+          "ly": 104,
+          "align": "left",
+          "en": "says what it does",
+          "ar": "يعبّر بوضوح عن طبيعة العمل"
+        }
+      ],
+      "versions": [
+        {
+          "src": "/work/branding/hook/version-1.webp"
+        },
+        {
+          "src": "/work/branding/hook/version-2.webp"
+        },
+        {
+          "src": "/work/branding/hook/version-3.webp"
+        },
+        {
+          "src": "/work/branding/hook/version-4.webp"
+        }
+      ],
+      "apps": [
+        {
+          "src": "/work/branding/hook/app-1.webp",
+          "en": "Creators",
+          "ar": "صنّاع المحتوى"
+        },
+        {
+          "src": "/work/branding/hook/app-2.webp",
+          "en": "Stationery",
+          "ar": "المطبوعات"
+        },
+        {
+          "src": "/work/branding/hook/app-3.webp",
+          "en": "Engagement",
+          "ar": "التفاعل"
+        },
+        {
+          "src": "/work/branding/hook/app-4.webp",
+          "en": "Icon set",
+          "ar": "الأيقونات"
+        },
+        {
+          "src": "/work/branding/hook/app-5.webp",
+          "en": "Stats UI",
+          "ar": "واجهة الأرقام"
+        },
+        {
+          "src": "/work/branding/hook/app-6.webp",
+          "en": "Typography",
+          "ar": "الخطوط"
+        },
+        {
+          "src": "/work/branding/hook/app-7.webp",
+          "en": "Tonal scale",
+          "ar": "درجات الألوان"
+        }
+      ],
+      "live": {
+        "enabled": false
+      }
+    },
+    {
+      "slug": "digiverse",
+      "name_en": "Digiverse",
+      "name_ar": "ديجيفرس",
+      "tag_en": "Digital store · KSA",
+      "tag_ar": "متجر رقمي · السعودية",
+      "logo": "/work/branding/digiverse/logo.webp",
+      "heroLogo": "",
+      "hero": "#EBEBEB",
+      "ink": "#5E2590",
+      "about_en": "\"Your first digital destination\" — a Saudi store for game top-ups, gift cards and digital services (PUBG, PlayStation, Apple, Google Play and more).",
+      "about_ar": "\"وجهتك الرقمية الأولى\": متجر سعودي لشحن الألعاب وبطاقات الهدايا والخدمات الرقمية (ببجي وبلايستيشن وأبل وجوجل بلاي وغيرها).",
+      "role_en": "A full brand book: a logo built from planets, orbits and service icons — a universe of digital services; orange #FF781D and purple #5E2590; Avenir for Arabic and Latin; logo variations, a matching icon set, a billboard and the store UI.",
+      "role_ar": "دليل هوية كامل: شعار مبني من كواكب ومدارات وأيقونات الخدمات يعبّر عن عالم من الخدمات الرقمية، بألوان البرتقالي #FF781D والبنفسجي #5E2590، وخط Avenir للعربية واللاتينية، مع نسخ الشعار وأيقونات متناسقة ولوحة إعلانية وواجهة المتجر.",
+      "idea_en": "A universe of digital services. The mark is a planet with orbits, and on every orbit sits a service people top up: games, consoles, app stores. Orange and purple make it feel like gaming, Avenir keeps Arabic and Latin in one voice.",
+      "idea_ar": "عالم من الخدمات الرقمية. الشعار كوكب تحيط به مدارات، وعلى كل مدار خدمة يشحنها العملاء: ألعاب وأجهزة ومتاجر تطبيقات. يمنحه البرتقالي والبنفسجي طابع الألعاب، ويوحّد خط Avenir بين العربية واللاتينية.",
+      "colors": [
+        {
+          "hex": "#FF781D",
+          "en": "Orbit Orange",
+          "ar": "برتقالي"
+        },
+        {
+          "hex": "#5E2590",
+          "en": "Galaxy Purple",
+          "ar": "بنفسجي"
+        },
+        {
+          "hex": "#EBEBEB",
+          "en": "Cloud",
+          "ar": "رمادي فاتح"
+        },
+        {
+          "hex": "#FFFFFF",
+          "en": "White",
+          "ar": "أبيض"
+        }
+      ],
+      "notes": [
+        {
+          "x": 30,
+          "y": 35,
+          "lx": -2,
+          "ly": -24,
+          "align": "left",
+          "en": "Arabic wordmark",
+          "ar": "الاسم باللغة العربية"
+        },
+        {
+          "x": 30,
+          "y": 78,
+          "lx": -2,
+          "ly": 122,
+          "align": "left",
+          "en": "\"your first digital destination\"",
+          "ar": "\"وجهتك الرقمية الأولى\""
+        },
+        {
+          "x": 83,
+          "y": 48,
+          "lx": 104,
+          "ly": 60,
+          "align": "left",
+          "en": "the core = your digital hub",
+          "ar": "المركز = محورك الرقمي"
+        },
+        {
+          "x": 72,
+          "y": 16,
+          "lx": 104,
+          "ly": -10,
+          "align": "left",
+          "en": "orbits + service icons (PUBG, PlayStation, Apple…)",
+          "ar": "مدارات وأيقونات الخدمات (ببجي، بلايستيشن، أبل…)"
+        }
+      ],
+      "versions": [
+        {
+          "src": "/work/branding/digiverse/version-1.webp"
+        },
+        {
+          "src": "/work/branding/digiverse/version-2.webp"
+        },
+        {
+          "src": "/work/branding/digiverse/version-3.webp"
+        },
+        {
+          "src": "/work/branding/digiverse/version-4.webp"
+        }
+      ],
+      "apps": [
+        {
+          "src": "/work/branding/digiverse/app-1.webp",
+          "en": "Billboard, Riyadh",
+          "ar": "لوحة إعلانية في الرياض"
+        },
+        {
+          "src": "/work/branding/digiverse/app-2.webp",
+          "en": "Store UI",
+          "ar": "واجهة المتجر"
+        }
+      ],
+      "live": {
+        "enabled": false
+      }
+    },
+    {
+      "slug": "jaz",
+      "name_en": "JAZ",
+      "name_ar": "جاز",
+      "tag_en": "Premium everyday wear · KSA",
+      "tag_ar": "ملابس يومية فاخرة · السعودية",
+      "logo": "/work/branding/jaz/logo.webp",
+      "heroLogo": "/work/branding/jaz/logo-white.webp",
+      "hero": "#212842",
+      "ink": "",
+      "about_en": "A Saudi apparel brand crafting premium everyday wear for digitally savvy men and women aged 18–35 — minimal, disciplined design with quiet-luxury details.",
+      "about_ar": "علامة أزياء سعودية تقدّم ملابس يومية فاخرة للرجال والنساء من 18 إلى 35 عاماً، بتصميم بسيط ومنضبط ولمسات من الفخامة الهادئة.",
+      "role_en": "A logo of sharp geometric lines merging the initials with a forward tilt; navy, beige and dark gray; IBM Plex Sans Arabic + Inter, with Noto Naskh for editorial moments; packaging and digital touchpoints.",
+      "role_ar": "شعار بخطوط هندسية حادة يدمج الحروف الأولى بميل إلى الأمام، بألوان الكحلي والبيج والرمادي الداكن، وخطوط IBM Plex Sans Arabic وInter، مع التغليف ونقاط التواصل الرقمية.",
+      "idea_en": "Clean, disciplined and confident. The JAZ mark merges the initials in sharp lines with a subtle forward tilt toward a peak of achievement. Navy for trust and precision, beige for quiet luxury and craft, dark gray as the neutral base.",
+      "idea_ar": "نظيف ومنضبط وواثق. يدمج شعار جاز الحروف الأولى بخطوط حادة وميل خفيف إلى الأمام نحو قمة الإنجاز. الكحلي للثقة والدقة، والبيج للفخامة الهادئة والحرفية، والرمادي الداكن أساس محايد.",
+      "colors": [
+        {
+          "hex": "#212842",
+          "en": "Navy",
+          "ar": "كحلي"
+        },
+        {
+          "hex": "#E6D7C4",
+          "en": "Beige",
+          "ar": "بيج"
+        },
+        {
+          "hex": "#2B2B2B",
+          "en": "Dark Gray",
+          "ar": "رمادي غامق"
+        },
+        {
+          "hex": "#FFFFFF",
+          "en": "White",
+          "ar": "أبيض"
+        }
+      ],
+      "notes": [
+        {
+          "x": 47,
+          "y": 30,
+          "lx": 40,
+          "ly": -22,
+          "align": "center",
+          "en": "initials merged in sharp geometric lines",
+          "ar": "الحروف الأولى مدموجة بخطوط هندسية حادة"
+        },
+        {
+          "x": 22,
+          "y": 45,
+          "lx": -2,
+          "ly": 110,
+          "align": "left",
+          "en": "forward tilt = drive to achieve",
+          "ar": "الميل إلى الأمام = طموح الإنجاز"
+        },
+        {
+          "x": 88,
+          "y": 50,
+          "lx": 104,
+          "ly": 30,
+          "align": "left",
+          "en": "the dot = the peak",
+          "ar": "النقطة = القمة"
+        },
+        {
+          "x": 55,
+          "y": 90,
+          "lx": 104,
+          "ly": 104,
+          "align": "left",
+          "en": "Arabic tagline, quiet luxury",
+          "ar": "شعار لفظي عربي بفخامة هادئة"
+        }
+      ],
+      "versions": [
+        {
+          "src": "/work/branding/jaz/version-1.webp"
+        },
+        {
+          "src": "/work/branding/jaz/version-2.webp"
+        },
+        {
+          "src": "/work/branding/jaz/version-3.webp"
+        },
+        {
+          "src": "/work/branding/jaz/version-4.webp"
+        }
+      ],
+      "apps": [
+        {
+          "src": "/work/branding/jaz/app-1.webp",
+          "en": "Storefront",
+          "ar": "الواجهة"
+        },
+        {
+          "src": "/work/branding/jaz/app-2.webp",
+          "en": "Sweatshirt",
+          "ar": "السويتشيرت"
+        },
+        {
+          "src": "/work/branding/jaz/app-3.webp",
+          "en": "Tote bag",
+          "ar": "الحقيبة"
+        },
+        {
+          "src": "/work/branding/jaz/app-4.webp",
+          "en": "In-store poster",
+          "ar": "ملصق المتجر"
+        },
+        {
+          "src": "/work/branding/jaz/app-5.webp",
+          "en": "Woven label",
+          "ar": "الملصق المنسوج"
+        },
+        {
+          "src": "/work/branding/jaz/app-6.webp",
+          "en": "Lookbook",
+          "ar": "الكتالوج"
+        },
+        {
+          "src": "/work/branding/jaz/app-7.webp",
+          "en": "Fabric tag",
+          "ar": "بطاقة القماش"
+        },
+        {
+          "src": "/work/branding/jaz/app-8.webp",
+          "en": "Collection",
+          "ar": "المجموعة"
+        }
+      ],
+      "live": {
+        "enabled": false
+      }
+    }
+  ]
+}

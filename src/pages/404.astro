@@ -1,0 +1,41 @@
+---
+// Not-found page in the sketchbook style (Cloudflare Pages serves dist/404.html for unknown paths).
+import Base from "../layouts/Base.astro";
+import Walker from "../components/Walker.astro";
+const D = (n) => `/doodles/${n}`;
+---
+<Base title="404 · Yousef Ahmad (JtcL1)" description="Page not found">
+  <section class="nf">
+    <div class="sky" aria-hidden="true"><img class="c1" src={D("cloud-b.svg")} alt="" /><img class="c2" src={D("cloud-c.svg")} alt="" /></div>
+    <div class="nf-sign">
+      <div class="nf-board">
+        <span class="nf-code display">404</span>
+        <h1 class="display" data-en="Wrong turn!" data-ar="الطريق غلط!">Wrong turn!</h1>
+        <p data-en="This page doesn't exist, or it moved." data-ar="هذه الصفحة غير موجودة، أو تم نقلها.">This page doesn't exist, or it moved.</p>
+      </div>
+      <div class="legs"><i></i><i></i></div>
+    </div>
+    <div class="nf-walk"><Walker /></div>
+    <div class="nf-act">
+      <a class="cta" href="/" data-sfx="pop"><span data-en="Back to the portfolio" data-ar="العودة إلى البورتفوليو">Back to the portfolio</span> <span class="arr">→</span></a>
+      <a class="chip" href="/links" data-sfx="tick" data-en="All my links" data-ar="كل روابطي">All my links</a>
+    </div>
+    <div class="ground"></div>
+  </section>
+  <style>
+    .nf { min-height: 100svh; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-6); padding: calc(var(--topbar) + var(--s-6)) var(--gutter) 240px; text-align: center; overflow: hidden; }
+    .nf .sky .c1 { position: absolute; width: 150px; top: 16%; left: 8%; }
+    .nf .sky .c2 { position: absolute; width: 120px; top: 24%; right: 10%; }
+    .nf-sign { display: flex; flex-direction: column; align-items: center; transform: rotate(-3deg); }
+    .nf-board { border: 4px solid var(--ink); background: #fff; padding: var(--s-5) var(--s-7); box-shadow: 7px 7px 0 var(--red); display: flex; flex-direction: column; align-items: center; gap: var(--s-2); }
+    .nf-code { color: var(--red); font-size: clamp(56px, 10vw, 110px); line-height: 1; }
+    .nf h1 { margin: 0; font-size: clamp(30px, 5vw, 52px); }
+    .nf p { margin: 0; color: var(--ink-soft); }
+    .nf-sign .legs { display: flex; gap: 90px; } .nf-sign .legs i { width: 4px; height: 70px; background: var(--ink); display: block; }
+    .nf-walk { position: absolute; bottom: 0; left: 0; right: 0; height: 200px; pointer-events: none; }
+    .nf-walk :global(.walker) { animation: lost 6s ease-in-out infinite; }
+    @keyframes lost { 0%, 100% { transform: translateX(-12vw); } 45% { transform: translateX(14vw); } 50% { transform: translateX(14vw) scaleX(-1); } 95% { transform: translateX(-12vw) scaleX(-1); } }
+    .nf-act { display: flex; gap: var(--s-4); align-items: center; flex-wrap: wrap; justify-content: center; position: relative; z-index: 8; }
+    .nf .ground { position: absolute; left: 0; right: 0; bottom: 60px; }
+  </style>
+</Base>

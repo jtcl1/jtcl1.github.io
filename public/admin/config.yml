@@ -1,0 +1,371 @@
+# JtcL1 dashboard (Sveltia CMS). Every save is committed to the GitHub repo and Cloudflare Pages rebuilds the site (~1 min).
+# Locally (Chrome/Edge): open http://localhost:4321/admin → "Work with Local Repository" → pick the F:\JtcL1-Portfolio\site folder.
+backend:
+  name: github
+  repo: jtcl1/jtcl1.github.io
+  branch: main                  # sign in with a GitHub token from the login screen (no OAuth server needed)
+
+site_url: https://jtcl1.com
+display_url: https://jtcl1.com
+logo_url: /doodles/heart.svg
+locale: en
+
+# uploads go to site/public/uploads and are served at /uploads/...; images are converted to WebP on upload
+media_folder: public/uploads
+public_folder: /uploads
+media_libraries:
+  default:
+    config:
+      transformations:
+        raster_image: { format: webp, quality: 85, width: 2400, height: 2400 }
+
+collections:
+  # ───────────────────────── SETTINGS ─────────────────────────
+  - name: settings
+    label: "⚙️ الإعدادات · Settings"
+    files:
+      - name: settings
+        label: "إعدادات الموقع · Site settings"
+        file: src/cms/settings.json
+        fields:
+          - label: "التواصل · Contact"
+            name: contact
+            widget: object
+            fields:
+              - { label: "LinkedIn", name: linkedin, widget: string, required: false }
+              - { label: "WhatsApp (https://wa.me/20...)", name: whatsapp, widget: string, required: false }
+              - { label: "Email", name: email, widget: string, required: false }
+              - { label: "Behance", name: behance, widget: string, required: false }
+          - label: "ملفات التحميل · Downloads"
+            name: downloads
+            widget: object
+            fields:
+              - { label: "السيرة الذاتية (PDF)", name: cv, widget: file, media_folder: /public/downloads, public_folder: /downloads }
+              - { label: "البورتفوليو (PDF)", name: portfolio, widget: file, media_folder: /public/downloads, public_folder: /downloads }
+          - label: "بوب أب لنعمل معاً · Collaboration pop-up"
+            name: popup
+            widget: object
+            fields:
+              - { label: "مفعّل", name: enabled, widget: boolean, default: true }
+              - { label: "يظهر أول مرة بعد (ثانية)", name: first_seconds, widget: number, value_type: int, min: 3 }
+              - { label: "يرجع بعد القفل بـ (دقيقة)", name: again_minutes, widget: number, value_type: int, min: 1 }
+              - { label: "زرار لاحقاً يرجّعه بعد (دقيقة)", name: later_minutes, widget: number, value_type: int, min: 1 }
+              - { label: "أقصى عدد مرات في الزيارة", name: max_per_visit, widget: number, value_type: int, min: 1 }
+          - label: "الإحصائيات · Analytics"
+            name: analytics
+            widget: object
+            fields:
+              - { label: "Cloudflare Web Analytics token", name: cloudflare_token, widget: string, required: false, hint: "من Cloudflare → Web Analytics → Add a site → انسخ الـ token" }
+
+  # ───────────────────────── TEXTS ─────────────────────────
+  - name: texts
+    label: "✏️ نصوص الموقع · Texts"
+    files:
+      - name: texts
+        label: "كل النصوص (عربي / إنجليزي)"
+        file: src/cms/texts.json
+        fields:
+          - label: "النصوص"
+            name: texts
+            widget: list
+            summary: "{{fields.key}} · {{fields.ar}}"
+            collapsed: true
+            fields:
+              - { label: "المفتاح (لا تغيّره)", name: key, widget: string, hint: "اسم داخلي يستخدمه الموقع" }
+              - { label: "English", name: en, widget: text, required: false }
+              - { label: "عربي", name: ar, widget: text, required: false }
+
+  # ───────────────────────── JOURNEY ─────────────────────────
+  - name: journey
+    label: "🚶 المسيرة · Journey"
+    files:
+      - name: journey
+        label: "محطات المسيرة"
+        file: src/cms/journey.json
+        fields:
+          - label: "المحطات (بالترتيب)"
+            name: stops
+            widget: list
+            summary: "{{fields.year}} · {{fields.co_en}}"
+            fields:
+              - { label: "السنة", name: year, widget: string }
+              - { label: "المحطة الحالية؟ (علامة الآن)", name: now, widget: boolean, default: false }
+              - { label: "Company (EN)", name: co_en, widget: string }
+              - { label: "Role (EN)", name: role_en, widget: string }
+              - { label: "Note (EN)", name: note_en, widget: text }
+              - { label: "الشركة (AR)", name: co_ar, widget: string }
+              - { label: "المسمى (AR)", name: role_ar, widget: string }
+              - { label: "ملاحظة (AR)", name: note_ar, widget: text }
+
+  # ───────────────────────── SOCIAL ─────────────────────────
+  - name: social
+    label: "📱 السوشيال ميديا · Social"
+    files:
+      - name: social
+        label: "الكاتيجوريز والعملاء والتصاميم"
+        file: src/cms/social.json
+        media_folder: /public/uploads/social
+        public_folder: /uploads/social
+        fields:
+          - label: "الكاتيجوريز"
+            name: categories
+            widget: list
+            summary: "{{fields.nameAr}} · {{fields.name}}"
+            fields:
+              - { label: "Key", name: key, widget: string }
+              - { label: "Name (EN)", name: name, widget: string }
+              - { label: "الاسم (AR)", name: nameAr, widget: string }
+              - label: "العملاء"
+                name: clients
+                widget: list
+                summary: "{{fields.nameAr}} · {{fields.name}}"
+                collapsed: true
+                fields:
+                  - { label: "Slug (رابط الصفحة /work/...)", name: slug, widget: string, pattern: ['^[a-z0-9-]+$', "حروف إنجليزي صغيرة وأرقام وشرطة فقط"] }
+                  - { label: "Name (EN)", name: name, widget: string }
+                  - { label: "الاسم (AR)", name: nameAr, widget: string }
+                  - { label: "Tag (EN)", name: tag, widget: string, required: false }
+                  - { label: "الوصف القصير (AR)", name: tagAr, widget: string, required: false }
+                  - { label: "About the brand (EN)", name: brand_en, widget: text, required: false }
+                  - { label: "عن العلامة (AR)", name: brand_ar, widget: text, required: false }
+                  - { label: "About the project (EN)", name: project_en, widget: text, required: false }
+                  - { label: "عن المشروع (AR)", name: project_ar, widget: text, required: false }
+                  - label: "كاروسيل"
+                    name: carousels
+                    widget: list
+                    required: false
+                    summary: "{{fields.ar}}"
+                    fields:
+                      - { label: "Title (EN)", name: en, widget: string }
+                      - { label: "العنوان (AR)", name: ar, widget: string }
+                      - { label: "الشرائح بالترتيب", name: slides, widget: list, field: { label: "صورة", name: src, widget: image } }
+                  - { label: "ستوري (9:16)", name: stories, widget: list, required: false, field: { label: "صورة", name: src, widget: image } }
+                  - { label: "منشورات (Feed)", name: feed, widget: list, required: false, field: { label: "صورة", name: src, widget: image } }
+
+  # ───────────────────────── BRANDING ─────────────────────────
+  - name: brands
+    label: "🎨 الهويات البصرية · Branding"
+    files:
+      - name: brands
+        label: "البراندات (الترتيب هنا = الترتيب في الموقع)"
+        file: src/cms/brands.json
+        media_folder: /public/uploads/branding
+        public_folder: /uploads/branding
+        fields:
+          - label: "البراندات"
+            name: brands
+            widget: list
+            summary: "{{fields.name_ar}} · {{fields.name_en}}"
+            collapsed: true
+            fields:
+              - { label: "Slug", name: slug, widget: string }
+              - { label: "Name (EN)", name: name_en, widget: string }
+              - { label: "الاسم (AR)", name: name_ar, widget: string }
+              - { label: "Tag (EN)", name: tag_en, widget: string }
+              - { label: "الوصف القصير (AR)", name: tag_ar, widget: string }
+              - { label: "اللوجو", name: logo, widget: image }
+              - { label: "لوجو للهيرو (اختياري، مثلاً نسخة بيضاء)", name: heroLogo, widget: image, required: false }
+              - { label: "لون خلفية الهيرو", name: hero, widget: color }
+              - { label: "لون الكلام على الهيرو (اختياري)", name: ink, widget: color, required: false }
+              - { label: "The brief (EN)", name: about_en, widget: text }
+              - { label: "المطلوب (AR)", name: about_ar, widget: text }
+              - { label: "My role (EN)", name: role_en, widget: text }
+              - { label: "دوري (AR)", name: role_ar, widget: text }
+              - { label: "The idea (EN)", name: idea_en, widget: text }
+              - { label: "الفكرة (AR)", name: idea_ar, widget: text }
+              - label: "الألوان"
+                name: colors
+                widget: list
+                summary: "{{fields.hex}} · {{fields.ar}}"
+                fields:
+                  - { label: "اللون", name: hex, widget: color }
+                  - { label: "Name (EN)", name: en, widget: string }
+                  - { label: "الاسم (AR)", name: ar, widget: string }
+              - label: "ملاحظات على اللوجو (الخطوط الحمرا)"
+                name: notes
+                widget: list
+                summary: "{{fields.ar}}"
+                hint: "x / y = مكان النقطة على اللوجو بالـ %. lx / ly = مكان الكلام بالـ % (ممكن أقل من 0 أو أكبر من 100 عشان يطلع برا اللوجو)."
+                fields:
+                  - { label: "x %", name: x, widget: number, value_type: float }
+                  - { label: "y %", name: y, widget: number, value_type: float }
+                  - { label: "مكان الكلام lx %", name: lx, widget: number, value_type: float }
+                  - { label: "مكان الكلام ly %", name: ly, widget: number, value_type: float }
+                  - { label: "المحاذاة", name: align, widget: select, options: [left, center], default: left }
+                  - { label: "Note (EN)", name: en, widget: string }
+                  - { label: "الملاحظة (AR)", name: ar, widget: string }
+              - { label: "نسخ الشعار", name: versions, widget: list, field: { label: "صورة", name: src, widget: image } }
+              - label: "على أرض الواقع (موك أبس)"
+                name: apps
+                widget: list
+                summary: "{{fields.ar}}"
+                fields:
+                  - { label: "صورة", name: src, widget: image }
+                  - { label: "Caption (EN)", name: en, widget: string }
+                  - { label: "الوصف (AR)", name: ar, widget: string }
+              - label: "قسم المكان الحقيقي (اختياري)"
+                name: live
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: "مفعّل", name: enabled, widget: boolean, default: false }
+                  - { label: "Title (EN)", name: title_en, widget: string, required: false }
+                  - { label: "العنوان (AR)", name: title_ar, widget: string, required: false }
+                  - { label: "Text (EN)", name: text_en, widget: text, required: false }
+                  - { label: "النص (AR)", name: text_ar, widget: text, required: false }
+                  - label: "أرقام"
+                    name: stats
+                    widget: list
+                    required: false
+                    fields: [{ label: "الرقم", name: n, widget: string }, { label: "EN", name: en, widget: string }, { label: "AR", name: ar, widget: string }]
+                  - label: "صور المكان"
+                    name: photos
+                    widget: list
+                    required: false
+                    fields: [{ label: "صورة", name: src, widget: image }, { label: "EN", name: en, widget: string }, { label: "AR", name: ar, widget: string }]
+                  - label: "روابط"
+                    name: links
+                    widget: list
+                    required: false
+                    fields: [{ label: "الرابط", name: href, widget: string }, { label: "EN", name: en, widget: string }, { label: "AR", name: ar, widget: string }]
+                  - { label: "Credit (EN)", name: credit_en, widget: string, required: false }
+                  - { label: "المصدر (AR)", name: credit_ar, widget: string, required: false }
+
+  # ───────────────────────── PRINT ─────────────────────────
+  - name: print
+    label: "📚 المطبوعات · Print"
+    files:
+      - name: print
+        label: "رف الملفات (Flipbooks) ومشهد المحل"
+        file: src/cms/print.json
+        media_folder: /public/uploads/print
+        public_folder: /uploads/print
+        fields:
+          - label: "الملفات"
+            name: books
+            widget: list
+            summary: "{{fields.nameAr}} · {{fields.name}}"
+            collapsed: true
+            fields:
+              - { label: "Slug", name: slug, widget: string }
+              - { label: "Name (EN)", name: name, widget: string }
+              - { label: "الاسم (AR)", name: nameAr, widget: string }
+              - { label: "Tag (EN)", name: tag, widget: string }
+              - { label: "الوصف (AR)", name: tagAr, widget: string }
+              - { label: "يتقلب من اليمين (عربي)", name: rtl, widget: boolean, default: true }
+              - label: "الصفحات بالترتيب"
+                name: pages
+                widget: list
+                collapsed: true
+                summary: "{{fields.src}}"
+                fields:
+                  - { label: "صورة الصفحة", name: src, widget: image }
+                  - label: "لينكات داخل الصفحة (اختياري)"
+                    name: links
+                    widget: list
+                    required: false
+                    hint: "x/y/w/h بالـ % من الصفحة. إما رابط خارجي أو رقم صفحة (يبدأ من 0)."
+                    fields:
+                      - { label: "x %", name: x, widget: number, value_type: float }
+                      - { label: "y %", name: y, widget: number, value_type: float }
+                      - { label: "w %", name: w, widget: number, value_type: float }
+                      - { label: "h %", name: h, widget: number, value_type: float }
+                      - { label: "رابط خارجي", name: uri, widget: string, required: false }
+                      - { label: "أو رقم صفحة", name: page, widget: number, value_type: int, required: false }
+          - label: "مشهد محل شطة وليمون"
+            name: store
+            widget: object
+            fields:
+              - { label: "جدارية الحائط", name: wall, widget: image }
+              - { label: "رول أب", name: rollup, widget: image }
+              - { label: "تغليف العمود", name: column, widget: image }
+              - { label: "منيو خارجي", name: outdoor, widget: image }
+
+  # ───────────────────────── UI ─────────────────────────
+  - name: ui
+    label: "💻 المواقع · UI"
+    files:
+      - name: ui
+        label: "المواقع والواجهات"
+        file: src/cms/ui.json
+        media_folder: /public/uploads/ui
+        public_folder: /uploads/ui
+        fields:
+          - label: "المواقع"
+            name: sites
+            widget: list
+            summary: "{{fields.nameAr}} · {{fields.url}}"
+            fields:
+              - { label: "Slug", name: slug, widget: string }
+              - { label: "Name (EN)", name: name, widget: string }
+              - { label: "الاسم (AR)", name: nameAr, widget: string }
+              - { label: "Tag (EN)", name: tag, widget: string }
+              - { label: "الوصف (AR)", name: tagAr, widget: string }
+              - { label: "الدومين (بدون https)", name: url, widget: string }
+              - { label: "سكرين شوت ديسكتوب (صفحة كاملة)", name: desktop, widget: image }
+              - { label: "سكرين شوت موبايل (صفحة كاملة)", name: mobile, widget: image }
+
+  # ───────────────────────── LINKS PAGE ─────────────────────────
+  - name: links
+    label: "🔗 صفحة اللينكات · Links page"
+    files:
+      - name: links
+        label: "jtcl1.com/links"
+        file: src/cms/links.json
+        media_folder: /public/uploads/links
+        public_folder: /uploads/links
+        fields:
+          - { label: "اللغة الافتراضية", name: default_lang, widget: select, options: [{ label: "عربي", value: ar }, { label: "English", value: en }] }
+          - label: "البروفايل"
+            name: profile
+            widget: object
+            fields:
+              - { label: "الاسم", name: name, widget: string }
+              - { label: "الهاندل", name: handle, widget: string }
+              - { label: "Title (EN)", name: title_en, widget: string }
+              - { label: "المسمى (AR)", name: title_ar, widget: string }
+              - { label: "Bio (EN)", name: bio_en, widget: text }
+              - { label: "النبذة (AR)", name: bio_ar, widget: text }
+              - { label: "الصورة", name: avatar, widget: image }
+          - label: "اللينكات (بالترتيب)"
+            name: links
+            widget: list
+            summary: "{{fields.label_ar}} · {{fields.url}}"
+            hint: "اللينك اللي الرابط بتاعه فاضي مش بيظهر."
+            fields:
+              - { label: "ظاهر", name: enabled, widget: boolean, default: true }
+              - { label: "مميّز (لون أحمر)", name: highlight, widget: boolean, default: false }
+              - { label: "الأيقونة", name: icon, widget: select, options: [globe, download, file, linkedin, whatsapp, mail, behance, instagram, x, tiktok, youtube, snapchat, phone, link], default: link }
+              - { label: "Label (EN)", name: label_en, widget: string }
+              - { label: "النص (AR)", name: label_ar, widget: string, required: false }
+              - { label: "الرابط", name: url, widget: string, required: false }
+          - label: "أيقونات السوشيال (تحت)"
+            name: socials
+            widget: list
+            required: false
+            summary: "{{fields.icon}} · {{fields.url}}"
+            fields:
+              - { label: "الأيقونة", name: icon, widget: select, options: [linkedin, whatsapp, mail, behance, instagram, x, tiktok, youtube, snapchat, phone, globe, link] }
+              - { label: "الرابط", name: url, widget: string }
+          - label: "الشكل · Theme"
+            name: theme
+            widget: object
+            fields:
+              - { label: "الثيم الجاهز", name: preset, widget: select, options: [{ label: "سكتش (أبيض وأحمر)", value: sketch }, { label: "داكن", value: dark }, { label: "ورقي", value: paper }, { label: "أحمر", value: red }], default: sketch }
+              - { label: "شكل الزراير", name: button_style, widget: select, options: [{ label: "سكتش", value: sketch }, { label: "بيضاوي", value: pill }, { label: "مربع بظل", value: square }, { label: "إطار فقط", value: outline }], default: sketch }
+              - { label: "الخط", name: font, widget: select, options: [{ label: "خط اليد (Segoe Print / DG Forsha)", value: hand }, { label: "خط العناوين (Scribble)", value: display }, { label: "خط عادي", value: sans }], default: hand }
+              - { label: "رسومات الدودل (سحاب، طيور، زرع)", name: doodles, widget: boolean, default: true }
+              - { label: "زراير QR", name: show_qr, widget: boolean, default: true }
+              - { label: "لون الخلفية (اختياري، بيغطي على الثيم)", name: background, widget: color, required: false }
+              - { label: "صورة خلفية (اختياري)", name: background_image, widget: image, required: false }
+              - { label: "لون الكلام", name: text, widget: color, required: false }
+              - { label: "اللون المميز", name: accent, widget: color, required: false }
+              - { label: "لون الزراير", name: button_bg, widget: color, required: false }
+              - { label: "لون كلام الزراير", name: button_text, widget: color, required: false }
+          - label: "إعدادات الـ QR الافتراضية"
+            name: qr
+            widget: object
+            fields:
+              - { label: "لون الكود", name: foreground, widget: color }
+              - { label: "لون الخلفية", name: background, widget: color }
+              - { label: "JtcL1 في المنتصف", name: logo, widget: boolean, default: true }

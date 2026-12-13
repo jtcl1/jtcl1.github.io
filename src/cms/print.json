@@ -1,0 +1,728 @@
+{
+  "books": [
+    {
+      "slug": "adms",
+      "name": "ADMS",
+      "nameAr": "ADMS",
+      "tag": "Company profile · interactive · 39 pages",
+      "tagAr": "بروفايل شركة · تفاعلي · 39 صفحة",
+      "rtl": false,
+      "pages": [
+        {
+          "src": "/work/print/adms/01.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/02.webp",
+          "links": [
+            {
+              "x": 84.03,
+              "y": 5.8,
+              "w": 12.11,
+              "h": 18.57,
+              "uri": "",
+              "page": 0
+            },
+            {
+              "x": 63.56,
+              "y": 16.75,
+              "w": 15.57,
+              "h": 19.25,
+              "uri": "",
+              "page": 0
+            },
+            {
+              "x": 40.77,
+              "y": 8.91,
+              "w": 12.63,
+              "h": 18.18,
+              "uri": "",
+              "page": 0
+            },
+            {
+              "x": 11.36,
+              "y": 12.71,
+              "w": 19.18,
+              "h": 22.46,
+              "uri": "",
+              "page": 0
+            },
+            {
+              "x": 5.01,
+              "y": 36.84,
+              "w": 19.45,
+              "h": 11.17,
+              "uri": "",
+              "page": 0
+            },
+            {
+              "x": 22.12,
+              "y": 49.79,
+              "w": 20.85,
+              "h": 10.93,
+              "uri": "",
+              "page": 0
+            },
+            {
+              "x": 51.6,
+              "y": 39.93,
+              "w": 13.23,
+              "h": 17.11,
+              "uri": "",
+              "page": 0
+            },
+            {
+              "x": 77.4,
+              "y": 42.66,
+              "w": 15.51,
+              "h": 17.94,
+              "uri": "",
+              "page": 0
+            },
+            {
+              "x": 68.31,
+              "y": 69.87,
+              "w": 23.59,
+              "h": 19.01,
+              "uri": "",
+              "page": 25
+            },
+            {
+              "x": 37.03,
+              "y": 64.64,
+              "w": 19.25,
+              "h": 17.94,
+              "uri": "",
+              "page": 0
+            },
+            {
+              "x": 8.69,
+              "y": 65.47,
+              "w": 18.72,
+              "h": 18.89,
+              "uri": "",
+              "page": 38
+            },
+            {
+              "x": 2.14,
+              "y": 87.22,
+              "w": 14.1,
+              "h": 11.76,
+              "uri": "https://theadms.com/",
+              "page": null
+            }
+          ]
+        },
+        {
+          "src": "/work/print/adms/03.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/04.webp",
+          "links": [
+            {
+              "x": 1.87,
+              "y": 80.45,
+              "w": 15.91,
+              "h": 18.42,
+              "uri": "https://theadms.com/",
+              "page": null
+            }
+          ]
+        },
+        {
+          "src": "/work/print/adms/05.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/06.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/07.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/08.webp",
+          "links": [
+            {
+              "x": 2.21,
+              "y": 80.56,
+              "w": 11.23,
+              "h": 18.89,
+              "uri": "https://theadms.com/",
+              "page": null
+            }
+          ]
+        },
+        {
+          "src": "/work/print/adms/09.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/10.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/11.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/12.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/13.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/14.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/15.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/16.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/17.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/18.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/19.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/20.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/21.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/22.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/23.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/24.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/25.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/26.webp",
+          "links": [
+            {
+              "x": 1.87,
+              "y": 81.99,
+              "w": 11.83,
+              "h": 17.35,
+              "uri": "https://theadms.com/",
+              "page": null
+            }
+          ]
+        },
+        {
+          "src": "/work/print/adms/27.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/28.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/29.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/30.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/31.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/32.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/33.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/34.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/35.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/36.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/37.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/38.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/39.webp",
+          "links": [
+            {
+              "x": 87.43,
+              "y": 77.83,
+              "w": 11.23,
+              "h": 20.56,
+              "uri": "https://linktr.ee/theadms1",
+              "page": null
+            },
+            {
+              "x": 1.27,
+              "y": 88.05,
+              "w": 31.01,
+              "h": 4.99,
+              "uri": "https://linktr.ee/theadms1",
+              "page": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "wahaj-106",
+      "name": "Wahaj 106 · Al-Marwa",
+      "nameAr": "مشروع وهج 106 · المروة",
+      "tag": "Real-estate brochure · interactive · 12 pages",
+      "tagAr": "بروشور عقاري · تفاعلي · 12 صفحة",
+      "rtl": true,
+      "pages": [
+        {
+          "src": "/work/print/wahaj-106/01.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/wahaj-106/02.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/wahaj-106/03.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/wahaj-106/04.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/wahaj-106/05.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/wahaj-106/06.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/wahaj-106/07.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/wahaj-106/08.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/wahaj-106/09.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/wahaj-106/10.webp",
+          "links": [
+            {
+              "x": 35.26,
+              "y": 76.03,
+              "w": 27.41,
+              "h": 16,
+              "uri": "https://drive.google.com/file/d/12fRn9X9Rn4HlUNnGsxC7v15cfRv6fPFA/view?usp=sharing",
+              "page": null
+            }
+          ]
+        },
+        {
+          "src": "/work/print/wahaj-106/11.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/wahaj-106/12.webp",
+          "links": [
+            {
+              "x": 11.44,
+              "y": 57.49,
+              "w": 75.72,
+              "h": 20.28,
+              "uri": "https://maps.app.goo.gl/SbP7kBCyR8pRK2QA9?g_st=iw",
+              "page": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "iqtinaa",
+      "name": "Iqtinaa 187",
+      "nameAr": "مشروع اقتناء 187",
+      "tag": "Real-estate brochure · Jeddah · interactive · 20 pages",
+      "tagAr": "بروشور عقاري · جدة · تفاعلي · 20 صفحة",
+      "rtl": true,
+      "pages": [
+        {
+          "src": "/work/print/iqtinaa/01.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/iqtinaa/02.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/iqtinaa/03.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/iqtinaa/04.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/iqtinaa/05.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/iqtinaa/06.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/iqtinaa/07.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/iqtinaa/08.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/iqtinaa/09.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/iqtinaa/10.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/iqtinaa/11.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/iqtinaa/12.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/iqtinaa/13.webp",
+          "links": [
+            {
+              "x": 14.78,
+              "y": 30.38,
+              "w": 69.96,
+              "h": 57.93,
+              "uri": "https://maps.app.goo.gl/UPq8HRBfQko72K3W8",
+              "page": null
+            },
+            {
+              "x": 75.11,
+              "y": 37.16,
+              "w": 7.13,
+              "h": 10.09,
+              "uri": "https://maps.app.goo.gl/UPq8HRBfQko72K3W8",
+              "page": null
+            }
+          ]
+        },
+        {
+          "src": "/work/print/iqtinaa/14.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/iqtinaa/15.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/iqtinaa/16.webp",
+          "links": [
+            {
+              "x": 14.91,
+              "y": 23.48,
+              "w": 70.18,
+              "h": 61.12,
+              "uri": "https://drive.google.com/file/d/1IF3JKe0pI8l2nIwd0P_Ze_67A6oaT-yE/view?usp=drive_link",
+              "page": null
+            },
+            {
+              "x": 14.91,
+              "y": 23.48,
+              "w": 70.18,
+              "h": 61.12,
+              "uri": "https://drive.google.com/file/d/1IF3JKe0pI8l2nIwd0P_Ze_67A6oaT-yE/view?usp=drive_link",
+              "page": null
+            }
+          ]
+        },
+        {
+          "src": "/work/print/iqtinaa/17.webp",
+          "links": [
+            {
+              "x": 14.85,
+              "y": 23.44,
+              "w": 70.3,
+              "h": 61.2,
+              "uri": "https://drive.google.com/file/d/1gS96yBXHP56M7tHz-TKkWpUgIleJgij8/view?usp=drive_link",
+              "page": null
+            },
+            {
+              "x": 14.85,
+              "y": 23.44,
+              "w": 70.3,
+              "h": 61.2,
+              "uri": "https://drive.google.com/file/d/1gS96yBXHP56M7tHz-TKkWpUgIleJgij8/view?usp=drive_link",
+              "page": null
+            }
+          ]
+        },
+        {
+          "src": "/work/print/iqtinaa/18.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/iqtinaa/19.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/iqtinaa/20.webp",
+          "links": []
+        }
+      ]
+    },
+    {
+      "slug": "shatta-menu",
+      "name": "Shatta & Lemon menu",
+      "nameAr": "منيو شطة وليمون",
+      "tag": "Restaurant menu · 2 pages",
+      "tagAr": "منيو مطعم · صفحتان",
+      "rtl": true,
+      "pages": [
+        {
+          "src": "/work/print/shatta-menu/01.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/shatta-menu/02.webp",
+          "links": []
+        }
+      ]
+    },
+    {
+      "slug": "qaranful-menu",
+      "name": "Quranful menu",
+      "nameAr": "منيو قرنفل",
+      "tag": "Restaurant menu · 25 pages",
+      "tagAr": "منيو مطعم · 25 صفحة",
+      "rtl": true,
+      "pages": [
+        {
+          "src": "/work/print/qaranful-menu/01.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/qaranful-menu/02.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/qaranful-menu/03.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/qaranful-menu/04.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/qaranful-menu/05.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/qaranful-menu/06.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/qaranful-menu/07.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/qaranful-menu/08.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/qaranful-menu/09.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/qaranful-menu/10.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/qaranful-menu/11.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/qaranful-menu/12.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/qaranful-menu/13.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/qaranful-menu/14.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/qaranful-menu/15.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/qaranful-menu/16.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/qaranful-menu/17.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/qaranful-menu/18.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/qaranful-menu/19.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/qaranful-menu/20.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/qaranful-menu/21.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/qaranful-menu/22.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/qaranful-menu/23.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/qaranful-menu/24.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/qaranful-menu/25.webp",
+          "links": []
+        }
+      ]
+    },
+    {
+      "slug": "majaraa",
+      "name": "Majaraa",
+      "nameAr": "مجرة",
+      "tag": "Company profile · 14 pages",
+      "tagAr": "بروفايل شركة · 14 صفحة",
+      "rtl": true,
+      "pages": [
+        {
+          "src": "/work/print/majaraa/01.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/majaraa/02.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/majaraa/03.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/majaraa/04.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/majaraa/05.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/majaraa/06.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/majaraa/07.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/majaraa/08.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/majaraa/09.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/majaraa/10.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/majaraa/11.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/majaraa/12.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/majaraa/13.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/majaraa/14.webp",
+          "links": []
+        }
+      ]
+    }
+  ],
+  "store": {
+    "wall": "/work/print/shatta-store/wall.webp",
+    "rollup": "/work/print/shatta-store/rollup.webp",
+    "column": "/work/print/shatta-store/column.webp",
+    "outdoor": "/work/print/shatta-store/outdoor.webp"
+  }
+}

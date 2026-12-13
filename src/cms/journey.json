@@ -1,0 +1,84 @@
+{
+  "stops": [
+    {
+      "year": "2019",
+      "now": false,
+      "co_en": "Freelance",
+      "role_en": "Self-taught Graphic Designer",
+      "note_en": "Where it all started — teaching myself and taking my first clients.",
+      "co_ar": "فريلانس",
+      "role_ar": "جرافيك ديزاينر (تعلّم ذاتي)",
+      "note_ar": "البداية: التعلّم الذاتي وأول العملاء."
+    },
+    {
+      "year": "2021",
+      "now": false,
+      "co_en": "Elingenium",
+      "role_en": "Graphic Designer",
+      "note_en": "Creative agency, Mansoura. My first agency desk.",
+      "co_ar": "إلينجينيوم",
+      "role_ar": "جرافيك ديزاينر",
+      "note_ar": "وكالة إبداعية في المنصورة، وأول تجربة داخل وكالة."
+    },
+    {
+      "year": "2022",
+      "now": false,
+      "co_en": "Azzrk",
+      "role_en": "Senior Designer → Team Leader",
+      "note_en": "Promoted to lead the design team.",
+      "co_ar": "أزرق",
+      "role_ar": "سينيور ديزاينر ← قائد فريق",
+      "note_ar": "ترقية لقيادة فريق التصميم."
+    },
+    {
+      "year": "2023",
+      "now": false,
+      "co_en": "Monafasah",
+      "role_en": "Senior Graphic Designer · Riyadh (remote)",
+      "note_en": "Saudi projects from day one.",
+      "co_ar": "منافسة",
+      "role_ar": "سينيور جرافيك ديزاينر · الرياض (عن بُعد)",
+      "note_ar": "مشاريع سعودية منذ اليوم الأول."
+    },
+    {
+      "year": "2023",
+      "now": false,
+      "co_en": "Design Instructor",
+      "role_en": "Teaching graphic design",
+      "note_en": "Started teaching — 200+ designers trained since.",
+      "co_ar": "مدرّب تصميم",
+      "role_ar": "تدريس الجرافيك ديزاين",
+      "note_ar": "بداية التدريس، وتدريب أكثر من 200 مصمم منذ ذلك الحين."
+    },
+    {
+      "year": "2024",
+      "now": false,
+      "co_en": "Tjartii",
+      "role_en": "Senior Designer & Team Leader",
+      "note_en": "Saudi e-commerce platform — on-site, then remote.",
+      "co_ar": "تجارتي",
+      "role_ar": "سينيور ديزاينر وقائد فريق",
+      "note_ar": "منصة تجارة إلكترونية سعودية، من المكتب ثم عن بُعد."
+    },
+    {
+      "year": "2024",
+      "now": false,
+      "co_en": "Stride Media Group",
+      "role_en": "Senior Designer & Team Leader",
+      "note_en": "Leading campaigns for Saudi brands.",
+      "co_ar": "سترايد ميديا جروب",
+      "role_ar": "سينيور ديزاينر وقائد فريق",
+      "note_ar": "قيادة حملات لعلامات تجارية سعودية."
+    },
+    {
+      "year": "2026",
+      "now": true,
+      "co_en": "Smart Media Company",
+      "role_en": "Senior Graphic Designer · remote",
+      "note_en": "360° marketing agency headquartered in Riyadh. Since Dec 2026 — where I am now.",
+      "co_ar": "سمارت ميديا",
+      "role_ar": "سينيور جرافيك ديزاينر · عن بُعد",
+      "note_ar": "وكالة تسويق متكاملة 360° مقرها الرياض. منذ ديسمبر 2026، وهي محطتي الحالية."
+    }
+  ]
+}

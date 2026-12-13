@@ -1,0 +1,273 @@
+---
+// Link-in-bio page (jtcl1.com/links). Everything here comes from src/cms/links.json, edited in /admin → "Links page".
+import L from "../cms/links.json";
+import { settings } from "../data/content.js";
+
+const P = L.profile;
+const th = L.theme || {};
+const links = (L.links || []).filter((l) => l.enabled !== false && l.url);
+const socials = (L.socials || []).filter((s) => s.url);
+const ar = (L.default_lang || "ar") === "ar";
+
+// custom colours override the preset only when filled in
+const vars = Object.entries({
+  "--bg": th.background, "--text": th.text, "--accent": th.accent, "--btn-bg": th.button_bg, "--btn-text": th.button_text,
+}).filter(([, v]) => v).map(([k, v]) => `${k}:${v}`).join(";") + (th.background_image ? `;--bg-img:url(${th.background_image})` : "");
+
+const ICONS = {
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',
+  download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+  file: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+  linkedin: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>',
+  whatsapp: '<path d="M4 20l1.3-4A8 8 0 1 1 8.5 19z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  behance: '<path d="M3 7h5a2.5 2.5 0 0 1 0 5H3zM3 12h5.5a2.5 2.5 0 0 1 0 5H3zM14 8h5M13.5 14h7a3.5 3.5 0 1 0-1 2.5"/>',
+  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/>',
+  x: '<path d="M4 4l16 16M20 4L4 20"/>',
+  tiktok: '<path d="M14 3v11a4 4 0 1 1-4-4M14 3c.5 2.5 2.5 4 5 4"/>',
+  youtube: '<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/>',
+  snapchat: '<path d="M12 3c3 0 5 2 5 5v2l2 1-2 1c1 2 2 3 4 3-1 1-2 1-3 1l-1 2-2-.5c-1 1-2 1.5-3 1.5s-2-.5-3-1.5L7 18l-1-2c-1 0-2 0-3-1 2 0 3-1 4-3l-2-1 2-1V8c0-3 2-5 5-5z"/>',
+  phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+};
+const icon = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ICONS.link}</svg>`;
+const QR_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>';
+const RING = "M6,52 C2,22 70,4 150,6 C232,8 296,22 294,48 C292,76 220,94 146,92 C70,90 8,78 10,50 C12,26 90,12 160,12";
+const qrCfg = JSON.stringify(L.qr || {});
+const cfToken = settings.analytics?.cloudflare_token || "";
+---
+<!doctype html>
+<html lang={ar ? "ar" : "en"} dir={ar ? "rtl" : "ltr"} data-default={ar ? "ar" : "en"}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{P.name} ({P.handle}) · Links</title>
+  <meta name="description" content={P.bio_en} />
+  <meta property="og:title" content={`${P.name} (${P.handle})`} />
+  <meta property="og:description" content={P.title_en} />
+  <meta property="og:type" content="profile" />
+  <meta property="og:url" content={new URL("/links", Astro.site)} />
+  <meta property="og:image" content={new URL("/og.jpg", Astro.site)} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href={new URL("/links", Astro.site)} />
+  <link rel="icon" href="/doodles/heart.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Marhey:wght@400;700&display=swap" rel="stylesheet" />
+  <script is:inline>try { const l = localStorage.getItem("lang"); if (l) { document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr"; } } catch (e) {}</script>
+  {cfToken && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })}></script>}
+</head>
+<body class={`p-${th.preset || "sketch"} b-${th.button_style || "sketch"} f-${th.font || "hand"}${th.doodles === false ? "" : " doodles"}`} style={vars}>
+  {th.doodles !== false && (
+    <div class="sky" aria-hidden="true">
+      <img class="c1" src="/doodles/cloud-b.svg" alt="" /><img class="c2" src="/doodles/cloud-c.svg" alt="" /><img class="sun" src="/doodles/sun.png" alt="" />
+      <svg class="bird b1" viewBox="0 0 60 24"><path d="M2,14 Q14,2 30,16 Q44,2 58,12" /></svg>
+      <svg class="bird b2" viewBox="0 0 60 24"><path d="M2,14 Q14,2 30,16 Q44,2 58,12" /></svg>
+    </div>
+  )}
+  <button class="lang" id="lang" aria-label="language"><span data-en="عربي" data-ar="EN">{ar ? "EN" : "عربي"}</span></button>
+
+  <main class="wrap">
+    <header class="head">
+      <div class="avatar"><img src={P.avatar} alt={P.name} /><svg class="ring" viewBox="0 0 300 100" preserveAspectRatio="none"><path d={RING} /></svg></div>
+      <h1 class="name">{P.name} <span class="handle">({P.handle})</span></h1>
+      <div class="title" data-en={P.title_en} data-ar={P.title_ar}>{ar ? P.title_ar : P.title_en}</div>
+      <p class="bio" data-en={P.bio_en} data-ar={P.bio_ar}>{ar ? P.bio_ar : P.bio_en}</p>
+    </header>
+
+    <nav class="links">
+      {links.map((l, i) => (
+        <div class={`row${l.highlight ? " hi" : ""}`} style={`--i:${i}`}>
+          <a class="btn" href={l.url} target={/^https?:/.test(l.url) ? "_blank" : undefined} rel="noopener" {...(/\.pdf$/i.test(l.url) ? { download: "" } : {})}>
+            <span class="ic" set:html={icon(l.icon)} />
+            <span class="lbl" data-en={l.label_en} data-ar={l.label_ar || l.label_en}>{ar ? (l.label_ar || l.label_en) : l.label_en}</span>
+          </a>
+          {th.show_qr !== false && <button class="qr-mini" data-url={l.url} data-label={l.label_en} aria-label="QR code" set:html={QR_ICON} />}
+        </div>
+      ))}
+    </nav>
+
+    {socials.length > 0 && (
+      <div class="socials">{socials.map((s) => <a href={s.url} target="_blank" rel="noopener" aria-label={s.icon} set:html={icon(s.icon)} />)}</div>
+    )}
+
+    {th.show_qr !== false && (
+      <button class="qr-main" data-url="" data-label="links"><span set:html={QR_ICON} /> <span data-en="QR code for this page" data-ar="كود QR لهذه الصفحة">{ar ? "كود QR لهذه الصفحة" : "QR code for this page"}</span></button>
+    )}
+    <footer class="foot"><a href="/">jtcl1.com</a> · © {P.handle}</footer>
+  </main>
+  <div class="ground" aria-hidden="true"></div>
+
+  <!-- QR generator -->
+  <div class="qr-modal" id="qr" role="dialog" aria-modal="true" aria-labelledby="qr-t" hidden>
+    <div class="qr-card">
+      <button class="qr-x" aria-label="close">✕</button>
+      <h2 id="qr-t" data-en="QR generator" data-ar="مولّد QR">{ar ? "مولّد QR" : "QR generator"}</h2>
+      <canvas id="qr-canvas" width="1024" height="1024"></canvas>
+      <label class="fld"><span data-en="Link" data-ar="الرابط">{ar ? "الرابط" : "Link"}</span><input id="qr-url" type="url" dir="ltr" /></label>
+      <div class="fld-row">
+        <label class="fld"><span data-en="Colour" data-ar="اللون">{ar ? "اللون" : "Colour"}</span><input id="qr-fg" type="color" /></label>
+        <label class="fld"><span data-en="Background" data-ar="الخلفية">{ar ? "الخلفية" : "Background"}</span><input id="qr-bg" type="color" /></label>
+        <label class="fld chk"><input id="qr-logo" type="checkbox" /> <span data-en="JtcL1 in the centre" data-ar="JtcL1 في المنتصف">{ar ? "JtcL1 في المنتصف" : "JtcL1 in the centre"}</span></label>
+      </div>
+      <div class="qr-act">
+        <button id="qr-png" class="go" data-en="Download PNG" data-ar="تحميل PNG">{ar ? "تحميل PNG" : "Download PNG"}</button>
+        <button id="qr-svg" data-en="Download SVG" data-ar="تحميل SVG">{ar ? "تحميل SVG" : "Download SVG"}</button>
+        <button id="qr-copy" data-en="Copy link" data-ar="نسخ الرابط">{ar ? "نسخ الرابط" : "Copy link"}</button>
+      </div>
+    </div>
+  </div>
+
+  <script define:vars={{ qrCfg }}>window.__QR = JSON.parse(qrCfg);</script>
+  <script>
+    import qrcode from "qrcode-generator";
+    const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    const root = document.documentElement;
+    const setLang = (l) => {
+      root.lang = l; root.dir = l === "ar" ? "rtl" : "ltr";
+      $$("[data-en]").forEach((el) => { el.textContent = el.dataset[l] || el.dataset.en; });
+      try { localStorage.setItem("lang", l); } catch {}
+    };
+    setLang(root.lang === "ar" ? "ar" : "en");
+    // event counts for /admin/insights (no cookies, no personal data)
+    const track = (e) => { try { navigator.sendBeacon?.("/api/track", e); } catch {} };
+    if (new URLSearchParams(location.search).get("src") === "qr") track("qr_scan");
+    $$(".btn").forEach((a) => a.addEventListener("click", () => {
+      const l = a.querySelector(".lbl")?.dataset.en || "link";
+      track(/\.pdf$/i.test(a.getAttribute("href")) ? (/cv/i.test(a.getAttribute("href")) ? "cv_download" : "pdf_download") : "link:" + l.slice(0, 50));
+    }));
+    $("#lang").addEventListener("click", () => setLang(root.lang === "ar" ? "en" : "ar"));
+
+    /* ---------- QR generator ---------- */
+    const cfg = Object.assign({ foreground: "#000000", background: "#ffffff", logo: true }, window.__QR || {});
+    const modal = $("#qr"), cv = $("#qr-canvas"), url = $("#qr-url"), fg = $("#qr-fg"), bg = $("#qr-bg"), logo = $("#qr-logo");
+    fg.value = cfg.foreground; bg.value = cfg.background; logo.checked = !!cfg.logo;
+    let label = "links";
+    const abs = (u) => { try { return new URL(u || location.pathname, location.origin).href; } catch { return u; } };
+    function matrix(text) { const q = qrcode(0, logo.checked ? "H" : "M"); q.addData(text || " "); q.make(); return q; }
+    function draw() {
+      const q = matrix(url.value), n = q.getModuleCount(), quiet = 4, S = cv.width, cell = S / (n + quiet * 2);
+      const c = cv.getContext("2d");
+      c.fillStyle = bg.value; c.fillRect(0, 0, S, S); c.fillStyle = fg.value;
+      for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) c.fillRect(Math.floor((k + quiet) * cell), Math.floor((r + quiet) * cell), Math.ceil(cell), Math.ceil(cell));
+      if (logo.checked) {
+        const R = S * 0.13; c.fillStyle = bg.value; c.beginPath(); c.arc(S / 2, S / 2, R, 0, 7); c.fill();
+        c.strokeStyle = "#ff0000"; c.lineWidth = S * 0.012; c.beginPath(); c.ellipse(S / 2, S / 2, R * 0.92, R * 0.62, -0.08, 0, 7); c.stroke();
+        c.fillStyle = fg.value; c.font = `700 ${Math.round(S * 0.07)}px "Segoe Print", "Marhey", cursive`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("JtcL1", S / 2, S / 2 + S * 0.004);
+      }
+    }
+    function svg() {
+      const q = matrix(url.value), n = q.getModuleCount(), quiet = 4, N = n + quiet * 2; let d = "";
+      for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) d += `M${k + quiet} ${r + quiet}h1v1h-1z`;
+      const m = N / 2, R = N * 0.13;
+      const mark = logo.checked ? `<circle cx="${m}" cy="${m}" r="${R}" fill="${bg.value}"/><ellipse cx="${m}" cy="${m}" rx="${R * 0.92}" ry="${R * 0.62}" fill="none" stroke="#ff0000" stroke-width="${N * 0.012}" transform="rotate(-4 ${m} ${m})"/><text x="${m}" y="${m}" font-family="Segoe Print, cursive" font-weight="700" font-size="${N * 0.07}" text-anchor="middle" dominant-baseline="central" fill="${fg.value}">JtcL1</text>` : "";
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${N} ${N}" shape-rendering="crispEdges"><rect width="${N}" height="${N}" fill="${bg.value}"/><path d="${d}" fill="${fg.value}"/>${mark}</svg>`;
+    }
+    const save = (href, name) => { const a = document.createElement("a"); a.href = href; a.download = name; document.body.append(a); a.click(); a.remove(); };
+    const fname = () => `qr-${(label || "link").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "link"}`;
+    function open(u, l) { url.value = abs(u); label = l || "link"; draw(); modal.hidden = false; $(".qr-card").focus?.(); }
+    function close() { modal.hidden = true; }
+    $$(".qr-mini").forEach((b) => b.addEventListener("click", () => open(b.dataset.url, b.dataset.label)));
+    // the page's own QR carries ?src=qr so scans show up in Insights
+    $$(".qr-main").forEach((b) => b.addEventListener("click", () => open(location.pathname + "?src=qr", "links")));
+    [url, fg, bg, logo].forEach((el) => el.addEventListener("input", draw));
+    $(".qr-x").addEventListener("click", close);
+    modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) close(); });
+    $("#qr-png").addEventListener("click", () => save(cv.toDataURL("image/png"), fname() + ".png"));
+    $("#qr-svg").addEventListener("click", () => save(URL.createObjectURL(new Blob([svg()], { type: "image/svg+xml" })), fname() + ".svg"));
+    $("#qr-copy").addEventListener("click", async (e) => { try { await navigator.clipboard.writeText(url.value); const b = e.currentTarget, t = b.textContent; b.textContent = "✓"; setTimeout(() => (b.textContent = t), 1200); } catch {} });
+    // /links?qr=<url> opens the generator straight away (handy bookmark for making QR codes for anything)
+    const qp = new URLSearchParams(location.search).get("qr");
+    if (qp !== null) open(qp || location.pathname, "custom");
+  </script>
+
+  <style is:global>
+    @font-face { font-family: "DG Forsha Scribble"; src: url(/fonts/dg-forsha-scribble.woff2) format("woff2"); font-display: swap; }
+    @font-face { font-family: "DG Forsha"; src: url(/fonts/dg-forsha.woff2) format("woff2"); font-display: swap; }
+    @font-face { font-family: "Segoe Print JtcL1"; src: url(/fonts/segoe-print.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Segoe Print JtcL1"; src: url(/fonts/segoe-print-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+    :root { --bg: #fff; --text: #000; --accent: #ff0000; --btn-bg: #fff; --btn-text: #000; --muted: color-mix(in srgb, var(--text) 60%, transparent); --bg-img: none;
+      --f-display: "DG Forsha Scribble", "Marhey", sans-serif; --f-body: "Segoe Print JtcL1", "Segoe Print", cursive; }
+    html[lang="ar"] { --f-body: "DG Forsha", "Marhey", sans-serif; }
+    /* presets (custom colours from the dashboard override these through inline vars) */
+    body.p-dark  { --bg: #0e0e0e; --text: #f5f5f5; --accent: #ff2b2b; --btn-bg: #1b1b1b; --btn-text: #f5f5f5; }
+    body.p-paper { --bg: #f6f1e7; --text: #1b1b1b; --accent: #d62828; --btn-bg: #fffdf8; --btn-text: #1b1b1b; }
+    body.p-red   { --bg: #ff0000; --text: #ffffff; --accent: #000000; --btn-bg: #ffffff; --btn-text: #000000; }
+    body.f-display { --f-body: var(--f-display); }
+    body.f-sans { --f-body: "Segoe UI", Tahoma, system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; overflow-x: clip; }
+    body { min-height: 100svh; background: var(--bg) var(--bg-img) center / cover fixed; color: var(--text); font-family: var(--f-body); font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; position: relative; }
+    body.p-dark .sky img, body.p-red .sky img { filter: invert(1); opacity: .5; }
+    a { color: inherit; }
+    .sky { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .sky img { position: absolute; opacity: .85; }
+    .sky .c1 { width: 130px; top: 6%; inset-inline-start: 4%; animation: drift 14s ease-in-out infinite alternate; }
+    .sky .c2 { width: 110px; top: 18%; inset-inline-end: 3%; animation: drift 18s ease-in-out infinite alternate-reverse; }
+    .sky .sun { width: 70px; top: 3%; inset-inline-end: 22%; animation: spin 40s linear infinite; }
+    .sky .bird { position: absolute; width: 26px; fill: none; stroke: var(--text); stroke-width: 2.4; stroke-linecap: round; opacity: .6; }
+    .sky .b1 { top: 12%; left: -40px; animation: fly 26s linear infinite; } .sky .b2 { top: 26%; left: -40px; width: 18px; animation: fly 34s linear infinite -12s; }
+    @keyframes drift { to { transform: translateX(26px); } } @keyframes spin { to { transform: rotate(360deg); } } @keyframes fly { to { transform: translateX(calc(100vw + 80px)); } }
+    .lang { position: fixed; top: 14px; inset-inline-end: 14px; z-index: 5; min-width: 44px; height: 44px; border-radius: 999px; border: 2px solid var(--text); background: var(--bg); color: var(--text); font: 700 14px var(--f-body); cursor: pointer; }
+    .wrap { position: relative; z-index: 1; width: min(520px, 100% - 32px); margin: 0 auto; padding: 72px 0 140px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+    .head { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .avatar { position: relative; width: 132px; height: 132px; margin-bottom: 10px; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 3px solid var(--text); background: #fff; }
+    .avatar .ring { position: absolute; inset: -16px -26px; width: calc(100% + 52px); height: calc(100% + 32px); overflow: visible; pointer-events: none; }
+    .avatar .ring path { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: draw 1.4s .3s ease forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .name { margin: 0; font: 400 clamp(30px, 8vw, 40px)/1.1 var(--f-display); }
+    .name .handle { font-size: .62em; opacity: .8; }
+    .title { background: var(--accent); color: var(--bg); padding: 2px 16px; border-radius: 999px; transform: rotate(-2deg); font-family: var(--f-display); font-size: 18px; }
+    body.p-red .title { color: #fff; }
+    .bio { margin: 6px 0 0; color: var(--muted); max-width: 36ch; }
+    .links { width: 100%; display: flex; flex-direction: column; gap: 16px; }
+    .row { display: flex; align-items: stretch; gap: 10px; animation: in .5s calc(.15s + var(--i) * .07s) ease backwards; }
+    @keyframes in { from { opacity: 0; transform: translateY(14px); } }
+    .btn { flex: 1; min-height: 56px; display: flex; align-items: center; gap: 12px; padding: 10px 18px; text-decoration: none; background: var(--btn-bg); color: var(--btn-text); font-weight: 700; transition: transform .25s, box-shadow .25s, background .25s; }
+    .btn .ic { width: 24px; height: 24px; flex: none; color: var(--accent); } .btn .ic svg { width: 100%; height: 100%; display: block; }
+    .btn .lbl { flex: 1; text-align: center; }
+    .row.hi .btn { background: var(--accent); color: #fff; } .row.hi .btn .ic { color: #fff; }
+    body.p-red .row.hi .btn { background: #000; }
+    .qr-mini { flex: none; width: 56px; display: grid; place-items: center; background: var(--btn-bg); color: var(--btn-text); cursor: pointer; padding: 0; }
+    .qr-mini svg { width: 22px; height: 22px; }
+    /* button styles */
+    .b-sketch .btn, .b-sketch .qr-mini { border: 3px solid var(--text); border-radius: 14px; box-shadow: 5px 5px 0 var(--accent); }
+    .b-sketch .row:nth-child(odd) .btn { transform: rotate(-.6deg); } .b-sketch .row:nth-child(even) .btn { transform: rotate(.6deg); }
+    .b-sketch .btn:hover { transform: rotate(0) translateY(-3px); box-shadow: 7px 8px 0 var(--accent); }
+    .b-pill .btn, .b-pill .qr-mini { border: 2px solid var(--text); border-radius: 999px; }
+    .b-pill .btn:hover { transform: translateY(-2px) scale(1.01); }
+    .b-square .btn, .b-square .qr-mini { border: 0; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+    .b-square .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.18); }
+    .b-outline .btn, .b-outline .qr-mini { background: transparent; border: 2px solid var(--text); border-radius: 12px; color: var(--text); }
+    .b-outline .btn:hover { background: var(--text); color: var(--bg); }
+    .socials { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .socials a { width: 48px; height: 48px; display: grid; place-items: center; border: 2px solid var(--text); border-radius: 50%; transition: transform .25s, background .25s; }
+    .socials a:hover { transform: translateY(-3px) rotate(-6deg); background: var(--accent); color: #fff; border-color: var(--accent); }
+    .socials svg { width: 22px; height: 22px; }
+    .qr-main { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 18px; border-radius: 999px; border: 2px dashed var(--text); background: transparent; color: var(--text); font: inherit; font-size: 15px; cursor: pointer; }
+    .qr-main svg { width: 20px; height: 20px; display: block; color: var(--accent); }
+    .qr-main:hover { border-style: solid; }
+    .foot { font-size: 13px; color: var(--muted); } .foot a { text-decoration: none; border-bottom: 1px solid var(--accent); }
+    .ground { position: fixed; left: 0; right: 0; bottom: 0; height: 60px; background: url(/doodles/ground-seamless.png) repeat-x bottom / auto 60px; pointer-events: none; z-index: 0; }
+    body:not(.doodles) .ground { display: none; }
+    body.p-dark .ground, body.p-red .ground { filter: invert(1); }
+    /* QR modal */
+    .qr-modal { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.45); display: grid; place-items: center; padding: 16px; }
+    .qr-modal[hidden] { display: none; }
+    .qr-card { position: relative; width: min(420px, 100%); max-height: calc(100svh - 32px); overflow: auto; background: #fff; color: #000; border: 3px solid #000; border-radius: 18px; box-shadow: 8px 8px 0 #ff0000; padding: 22px; display: flex; flex-direction: column; gap: 12px; font-family: var(--f-body); }
+    .qr-card h2 { margin: 0; font: 400 28px var(--f-display); }
+    .qr-card canvas { width: 100%; height: auto; aspect-ratio: 1; border: 2px solid #000; border-radius: 10px; image-rendering: pixelated; }
+    .qr-x { position: absolute; top: 8px; inset-inline-end: 8px; width: 44px; height: 44px; border: 0; background: none; font-size: 18px; cursor: pointer; color: #000; }
+    .fld { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+    .fld input[type="url"] { min-height: 44px; border: 2px solid #000; border-radius: 10px; padding: 8px 10px; font: 14px system-ui, sans-serif; }
+    .fld input[type="color"] { width: 56px; height: 40px; border: 2px solid #000; border-radius: 8px; padding: 2px; background: #fff; }
+    .fld-row { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; }
+    .fld.chk { flex-direction: row; align-items: center; min-height: 44px; }
+    .qr-act { display: flex; gap: 8px; flex-wrap: wrap; }
+    .qr-act button { flex: 1; min-height: 44px; border: 2px solid #000; border-radius: 999px; background: #fff; font: 700 14px var(--f-body); cursor: pointer; white-space: nowrap; padding: 0 14px; }
+    .qr-act .go { background: #ff0000; color: #fff; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .row { opacity: 1; transform: none; } .avatar .ring path { stroke-dashoffset: 0; } }
+  </style>
+</body>
+</html>

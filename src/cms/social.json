@@ -1,0 +1,1202 @@
+{
+  "categories": [
+    {
+      "key": "agencies",
+      "name": "Agencies & Platforms",
+      "nameAr": "وكالات ومنصات",
+      "clients": [
+        {
+          "slug": "code-time",
+          "name": "Code Time",
+          "nameAr": "كود تايم",
+          "tag": "Agency content",
+          "tagAr": "محتوى وكالة تسويق",
+          "brand_en": "Code Time is a Saudi digital agency that builds websites, online stores and marketing for growing businesses.",
+          "brand_ar": "كود تايم وكالة رقمية سعودية متخصصة في المواقع والمتاجر الإلكترونية والتسويق للأعمال النامية.",
+          "project_en": "Content for the agency's own channels: a black-and-neon-green visual system and concept-led key visuals that turn web and marketing services into ideas people stop for.",
+          "project_ar": "محتوى لقنوات الوكالة نفسها: نظام بصري بالأسود والأخضر النيون، وأفكار بصرية تحوّل خدمات المواقع والتسويق إلى صور تستوقف الجمهور.",
+          "carousels": [],
+          "stories": [],
+          "feed": [
+            {
+              "src": "/work/social/code-time/01.webp"
+            },
+            {
+              "src": "/work/social/code-time/02.webp"
+            },
+            {
+              "src": "/work/social/code-time/03.webp"
+            },
+            {
+              "src": "/work/social/code-time/04.webp"
+            },
+            {
+              "src": "/work/social/code-time/05.webp"
+            },
+            {
+              "src": "/work/social/code-time/06.webp"
+            },
+            {
+              "src": "/work/social/code-time/07.webp"
+            },
+            {
+              "src": "/work/social/code-time/08.webp"
+            },
+            {
+              "src": "/work/social/code-time/09.webp"
+            },
+            {
+              "src": "/work/social/code-time/10.webp"
+            }
+          ]
+        },
+        {
+          "slug": "stride",
+          "name": "Stride Media Group",
+          "nameAr": "سترايد",
+          "tag": "Agency · KSA",
+          "tagAr": "وكالة · السعودية",
+          "brand_en": "Stride Media Group is a marketing agency with roots in the Middle East, built on a mission to empower brands through stories that connect.",
+          "brand_ar": "سترايد ميديا جروب وكالة تسويق تمتد جذورها في الشرق الأوسط، ومهمتها تمكين العلامات التجارية عبر قصص تصل إلى الناس.",
+          "project_en": "Campaign and content design as Senior Graphic Designer & Team Leader, including culture-driven carousels for the Saudi audience.",
+          "project_ar": "تصميم الحملات والمحتوى بصفتي سينيور ديزاينر وقائد فريق، ومنها كاروسيلات مستوحاة من الثقافة السعودية.",
+          "carousels": [
+            {
+              "en": "Arab marketing heritage (Founding Day)",
+              "ar": "أقوى تسويق في تاريخ العرب (يوم التأسيس)",
+              "slides": [
+                {
+                  "src": "/work/social/stride/c1-01.webp"
+                },
+                {
+                  "src": "/work/social/stride/c1-02.webp"
+                },
+                {
+                  "src": "/work/social/stride/c1-03.webp"
+                },
+                {
+                  "src": "/work/social/stride/c1-04.webp"
+                },
+                {
+                  "src": "/work/social/stride/c1-05.webp"
+                },
+                {
+                  "src": "/work/social/stride/c1-06.webp"
+                },
+                {
+                  "src": "/work/social/stride/c1-07.webp"
+                }
+              ]
+            },
+            {
+              "en": "Missed Ramadan? Eid offers",
+              "ar": "فاتك رمضان؟ عروض العيد",
+              "slides": [
+                {
+                  "src": "/work/social/stride/c2-01.webp"
+                },
+                {
+                  "src": "/work/social/stride/c2-02.webp"
+                },
+                {
+                  "src": "/work/social/stride/c2-03.webp"
+                },
+                {
+                  "src": "/work/social/stride/c2-04.webp"
+                },
+                {
+                  "src": "/work/social/stride/c2-05.webp"
+                },
+                {
+                  "src": "/work/social/stride/c2-06.webp"
+                },
+                {
+                  "src": "/work/social/stride/c2-07.webp"
+                }
+              ]
+            }
+          ],
+          "stories": [
+            {
+              "src": "/work/social/stride/s-01.webp"
+            },
+            {
+              "src": "/work/social/stride/s-02.webp"
+            },
+            {
+              "src": "/work/social/stride/s-03.webp"
+            },
+            {
+              "src": "/work/social/stride/s-04.webp"
+            },
+            {
+              "src": "/work/social/stride/s-05.webp"
+            },
+            {
+              "src": "/work/social/stride/s-06.webp"
+            },
+            {
+              "src": "/work/social/stride/s-07.webp"
+            },
+            {
+              "src": "/work/social/stride/s-08.webp"
+            },
+            {
+              "src": "/work/social/stride/s-09.webp"
+            },
+            {
+              "src": "/work/social/stride/s-10.webp"
+            },
+            {
+              "src": "/work/social/stride/s-11.webp"
+            },
+            {
+              "src": "/work/social/stride/s-12.webp"
+            },
+            {
+              "src": "/work/social/stride/s-13.webp"
+            }
+          ],
+          "feed": [
+            {
+              "src": "/work/social/stride/p-01.webp"
+            },
+            {
+              "src": "/work/social/stride/p-02.webp"
+            },
+            {
+              "src": "/work/social/stride/p-03.webp"
+            },
+            {
+              "src": "/work/social/stride/p-04.webp"
+            },
+            {
+              "src": "/work/social/stride/p-05.webp"
+            },
+            {
+              "src": "/work/social/stride/p-06.webp"
+            },
+            {
+              "src": "/work/social/stride/p-07.webp"
+            },
+            {
+              "src": "/work/social/stride/p-08.webp"
+            }
+          ]
+        },
+        {
+          "slug": "tjartii",
+          "name": "Tjartii",
+          "nameAr": "تجارتي",
+          "tag": "E-commerce platform · KSA",
+          "tagAr": "منصة تجارة إلكترونية · السعودية",
+          "brand_en": "Tjartii is a Saudi platform that helps entrepreneurs launch online stores: store development, design, content, ads and SEO.",
+          "brand_ar": "تجارتي منصة سعودية تساعد روّاد الأعمال على إطلاق متاجرهم الإلكترونية: تطوير المتجر والتصميم والمحتوى والإعلانات وتحسين محركات البحث.",
+          "project_en": "Social campaigns that explain the platform's services to Saudi business owners in a direct, local voice, plus seasonal posts.",
+          "project_ar": "حملات سوشيال ميديا تشرح خدمات المنصة لأصحاب الأعمال السعوديين بأسلوب محلي مباشر، إلى جانب منشورات المواسم.",
+          "carousels": [],
+          "stories": [],
+          "feed": [
+            {
+              "src": "/work/social/tjartii/01.webp"
+            },
+            {
+              "src": "/work/social/tjartii/02.webp"
+            },
+            {
+              "src": "/work/social/tjartii/03.webp"
+            },
+            {
+              "src": "/work/social/tjartii/04.webp"
+            },
+            {
+              "src": "/work/social/tjartii/05.webp"
+            },
+            {
+              "src": "/work/social/tjartii/06.webp"
+            },
+            {
+              "src": "/work/social/tjartii/07.webp"
+            }
+          ]
+        },
+        {
+          "slug": "bayn",
+          "name": "Bayn",
+          "nameAr": "بين",
+          "tag": "MSME platform · KSA",
+          "tagAr": "منصة للمشاريع الصغيرة · السعودية",
+          "brand_en": "Bayn is a Saudi platform that helps handicrafts and small businesses sell online and reach more customers.",
+          "brand_ar": "بين منصة سعودية تساعد الحرف اليدوية والمشاريع الصغيرة على البيع إلكترونياً والوصول إلى عملاء أكثر.",
+          "project_en": "Social visuals that make the platform feel approachable to small business owners, built around Saudi characters and everyday scenes.",
+          "project_ar": "تصاميم سوشيال ميديا تقرّب المنصة من أصحاب المشاريع الصغيرة، مبنية على شخصيات ومشاهد سعودية من الحياة اليومية.",
+          "carousels": [],
+          "stories": [],
+          "feed": [
+            {
+              "src": "/work/social/bayn/01.webp"
+            },
+            {
+              "src": "/work/social/bayn/02.webp"
+            },
+            {
+              "src": "/work/social/bayn/03.webp"
+            },
+            {
+              "src": "/work/social/bayn/04.webp"
+            },
+            {
+              "src": "/work/social/bayn/05.webp"
+            },
+            {
+              "src": "/work/social/bayn/06.webp"
+            }
+          ]
+        },
+        {
+          "slug": "hook",
+          "name": "Hook",
+          "nameAr": "هوك",
+          "tag": "Tjartii · Snap & feed",
+          "tagAr": "تجارتي · سناب وفيد",
+          "brand_en": "Hook is an influencer marketing platform that connects brands with content creators.",
+          "brand_ar": "هوك منصة للتسويق عبر المؤثرين تربط العلامات التجارية بصنّاع المحتوى.",
+          "project_en": "Snapchat stories and feed posts in the brand's black-and-yellow system, designed to feel native to social media.",
+          "project_ar": "ستوري سناب شات ومنشورات بنظام العلامة الأسود والأصفر، مصمّمة لتبدو جزءاً طبيعياً من السوشيال ميديا.",
+          "carousels": [],
+          "stories": [
+            {
+              "src": "/work/social/hook/01.webp"
+            },
+            {
+              "src": "/work/social/hook/02.webp"
+            },
+            {
+              "src": "/work/social/hook/03.webp"
+            },
+            {
+              "src": "/work/social/hook/04.webp"
+            },
+            {
+              "src": "/work/social/hook/05.webp"
+            },
+            {
+              "src": "/work/social/hook/06.webp"
+            },
+            {
+              "src": "/work/social/hook/07.webp"
+            }
+          ],
+          "feed": [
+            {
+              "src": "/work/social/hook/08.webp"
+            },
+            {
+              "src": "/work/social/hook/09.webp"
+            },
+            {
+              "src": "/work/social/hook/10.webp"
+            },
+            {
+              "src": "/work/social/hook/11.webp"
+            },
+            {
+              "src": "/work/social/hook/12.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "food",
+      "name": "Restaurants & Cafés",
+      "nameAr": "مطاعم وكافيهات",
+      "clients": [
+        {
+          "slug": "space-cup",
+          "name": "Space Cup",
+          "nameAr": "سبيس كب",
+          "tag": "Specialty coffee · KSA",
+          "tagAr": "قهوة مختصة · السعودية",
+          "brand_en": "Space Cup is a Saudi specialty coffee brand that mixes celestial inspiration with modern design for a unique takeaway experience.",
+          "brand_ar": "سبيس كب علامة قهوة مختصة سعودية تمزج إلهام الفضاء بالتصميم الحديث لتقديم تجربة مختلفة للطلبات الخارجية.",
+          "project_en": "Monthly social content in the bold yellow, black and dark red palette: lifestyle moments, mood and space-inspired storytelling, plus seasonal campaigns like National Day.",
+          "project_ar": "محتوى سوشيال ميديا شهري بألوان الأصفر والأسود والأحمر الداكن: لحظات من الحياة اليومية وحكايات مستوحاة من الفضاء، وحملات المواسم مثل اليوم الوطني.",
+          "carousels": [],
+          "stories": [],
+          "feed": [
+            {
+              "src": "/work/social/space-cup/01.webp"
+            },
+            {
+              "src": "/work/social/space-cup/02.webp"
+            },
+            {
+              "src": "/work/social/space-cup/03.webp"
+            },
+            {
+              "src": "/work/social/space-cup/04.webp"
+            },
+            {
+              "src": "/work/social/space-cup/05.webp"
+            },
+            {
+              "src": "/work/social/space-cup/06.webp"
+            },
+            {
+              "src": "/work/social/space-cup/07.webp"
+            },
+            {
+              "src": "/work/social/space-cup/08.webp"
+            },
+            {
+              "src": "/work/social/space-cup/09.webp"
+            },
+            {
+              "src": "/work/social/space-cup/10.webp"
+            },
+            {
+              "src": "/work/social/space-cup/11.webp"
+            },
+            {
+              "src": "/work/social/space-cup/12.webp"
+            },
+            {
+              "src": "/work/social/space-cup/13.webp"
+            },
+            {
+              "src": "/work/social/space-cup/14.webp"
+            },
+            {
+              "src": "/work/social/space-cup/15.webp"
+            },
+            {
+              "src": "/work/social/space-cup/16.webp"
+            }
+          ]
+        },
+        {
+          "slug": "la-cabane",
+          "name": "La Cabane",
+          "nameAr": "لا كابان",
+          "tag": "Tunisian restaurant · Qatar",
+          "tagAr": "مطعم تونسي · قطر",
+          "brand_en": "La Cabane is a Tunisian restaurant in Qatar that brings home-style Tunisian food to the Gulf.",
+          "brand_ar": "لا كابان مطعم تونسي في قطر يقدّم المطبخ التونسي المنزلي لجمهور الخليج.",
+          "project_en": "Food campaigns with Arabic calligraphy and rich, cinematic dish compositions, including a winter storefront concept.",
+          "project_ar": "حملات طعام بخط عربي وتكوينات سينمائية للأطباق، ومنها فكرة الواجهة الشتوية.",
+          "carousels": [],
+          "stories": [
+            {
+              "src": "/work/social/la-cabane/08.webp"
+            },
+            {
+              "src": "/work/social/la-cabane/09.webp"
+            },
+            {
+              "src": "/work/social/la-cabane/10.webp"
+            }
+          ],
+          "feed": [
+            {
+              "src": "/work/social/la-cabane/01.webp"
+            },
+            {
+              "src": "/work/social/la-cabane/02.webp"
+            },
+            {
+              "src": "/work/social/la-cabane/03.webp"
+            },
+            {
+              "src": "/work/social/la-cabane/04.webp"
+            },
+            {
+              "src": "/work/social/la-cabane/05.webp"
+            },
+            {
+              "src": "/work/social/la-cabane/06.webp"
+            },
+            {
+              "src": "/work/social/la-cabane/07.webp"
+            },
+            {
+              "src": "/work/social/la-cabane/11.webp"
+            },
+            {
+              "src": "/work/social/la-cabane/12.webp"
+            }
+          ]
+        },
+        {
+          "slug": "shatta-lemon",
+          "name": "Shatta & Lemon",
+          "nameAr": "شطة وليمون",
+          "tag": "Egyptian restaurant",
+          "tagAr": "مطعم مصري",
+          "brand_en": "Shatta & Lemon is an Egyptian restaurant serving breakfast, lunch and dinner: grills, feteer and Egyptian classics.",
+          "brand_ar": "شطة وليمون مطعم مصري يقدّم الفطور والغداء والعشاء: مشاوي وفطير وأطباق مصرية أصيلة.",
+          "project_en": "Offer posts and menu highlights with warm, appetizing food compositions and a playful Egyptian tone.",
+          "project_ar": "منشورات عروض وأطباق مميزة بتكوينات دافئة وشهية وروح مصرية خفيفة.",
+          "carousels": [],
+          "stories": [],
+          "feed": [
+            {
+              "src": "/work/social/shatta-lemon/01.webp"
+            },
+            {
+              "src": "/work/social/shatta-lemon/02.webp"
+            },
+            {
+              "src": "/work/social/shatta-lemon/03.webp"
+            },
+            {
+              "src": "/work/social/shatta-lemon/04.webp"
+            },
+            {
+              "src": "/work/social/shatta-lemon/05.webp"
+            },
+            {
+              "src": "/work/social/shatta-lemon/06.webp"
+            },
+            {
+              "src": "/work/social/shatta-lemon/07.webp"
+            },
+            {
+              "src": "/work/social/shatta-lemon/08.webp"
+            },
+            {
+              "src": "/work/social/shatta-lemon/09.webp"
+            },
+            {
+              "src": "/work/social/shatta-lemon/10.webp"
+            },
+            {
+              "src": "/work/social/shatta-lemon/11.webp"
+            },
+            {
+              "src": "/work/social/shatta-lemon/12.webp"
+            },
+            {
+              "src": "/work/social/shatta-lemon/13.webp"
+            }
+          ]
+        },
+        {
+          "slug": "olive-garden",
+          "name": "Olive Garden",
+          "nameAr": "أوليف جاردن",
+          "tag": "Italian kitchen",
+          "tagAr": "مطبخ إيطالي",
+          "brand_en": "Olive Garden is an Italian kitchen that celebrates sharing meals like family: breadsticks, salads, soups and pasta.",
+          "brand_ar": "أوليف جاردن مطبخ إيطالي يحتفي بمشاركة الطعام مع العائلة: الخبز والسلطات والشوربات والمعكرونة.",
+          "project_en": "Social visuals that adapt the brand's warmth for the region: earthy tones, clean iconography and layouts that feel authentic.",
+          "project_ar": "تصاميم سوشيال ميديا تنقل دفء العلامة إلى المنطقة: ألوان ترابية وأيقونات بسيطة وتنسيق أصيل.",
+          "carousels": [],
+          "stories": [],
+          "feed": [
+            {
+              "src": "/work/social/olive-garden/01.webp"
+            },
+            {
+              "src": "/work/social/olive-garden/02.webp"
+            },
+            {
+              "src": "/work/social/olive-garden/03.webp"
+            },
+            {
+              "src": "/work/social/olive-garden/04.webp"
+            },
+            {
+              "src": "/work/social/olive-garden/05.webp"
+            },
+            {
+              "src": "/work/social/olive-garden/06.webp"
+            },
+            {
+              "src": "/work/social/olive-garden/07.webp"
+            },
+            {
+              "src": "/work/social/olive-garden/08.webp"
+            },
+            {
+              "src": "/work/social/olive-garden/09.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "fmcg",
+      "name": "Food Products",
+      "nameAr": "منتجات غذائية",
+      "clients": [
+        {
+          "slug": "zahrat-al-yusr",
+          "name": "Zahrat Al-Yusr",
+          "nameAr": "مناحل زهرة اليسر",
+          "tag": "Honey & olive oil",
+          "tagAr": "عسل وزيت زيتون",
+          "brand_en": "Zahrat Al-Yusr is a Saudi apiary brand offering natural honey, olive oil and bee products.",
+          "brand_ar": "مناحل زهرة اليسر علامة سعودية تقدّم العسل الطبيعي وزيت الزيتون ومنتجات النحل.",
+          "project_en": "Product content that sells purity and origin: golden light, natural settings and clear product hero shots, alongside the brand's online store.",
+          "project_ar": "محتوى للمنتجات يبرز النقاء والأصالة: إضاءة ذهبية وأجواء طبيعية وصور واضحة للمنتج، إلى جانب متجر العلامة الإلكتروني.",
+          "carousels": [],
+          "stories": [],
+          "feed": [
+            {
+              "src": "/work/social/zahrat-al-yusr/01.webp"
+            },
+            {
+              "src": "/work/social/zahrat-al-yusr/02.webp"
+            },
+            {
+              "src": "/work/social/zahrat-al-yusr/03.webp"
+            },
+            {
+              "src": "/work/social/zahrat-al-yusr/04.webp"
+            },
+            {
+              "src": "/work/social/zahrat-al-yusr/05.webp"
+            },
+            {
+              "src": "/work/social/zahrat-al-yusr/06.webp"
+            },
+            {
+              "src": "/work/social/zahrat-al-yusr/07.webp"
+            },
+            {
+              "src": "/work/social/zahrat-al-yusr/08.webp"
+            },
+            {
+              "src": "/work/social/zahrat-al-yusr/09.webp"
+            },
+            {
+              "src": "/work/social/zahrat-al-yusr/10.webp"
+            },
+            {
+              "src": "/work/social/zahrat-al-yusr/11.webp"
+            },
+            {
+              "src": "/work/social/zahrat-al-yusr/12.webp"
+            },
+            {
+              "src": "/work/social/zahrat-al-yusr/13.webp"
+            }
+          ]
+        },
+        {
+          "slug": "tanour",
+          "name": "Khobz Tanour Al-Sehi",
+          "nameAr": "خبز تنور الصحي",
+          "tag": "Healthy bakery",
+          "tagAr": "مخبوزات صحية",
+          "brand_en": "Khobz Tanour Al-Sehi is a healthy bread brand found on supermarket shelves.",
+          "brand_ar": "خبز تنور الصحي علامة خبز صحي متوفرة في المتاجر الكبرى.",
+          "project_en": "Social content positioning healthy bread as an everyday essential, from the shelf to the family table.",
+          "project_ar": "محتوى سوشيال ميديا يقدّم الخبز الصحي كعنصر أساسي يومي، من الرف إلى مائدة العائلة.",
+          "carousels": [],
+          "stories": [],
+          "feed": [
+            {
+              "src": "/work/social/tanour/01.webp"
+            },
+            {
+              "src": "/work/social/tanour/02.webp"
+            },
+            {
+              "src": "/work/social/tanour/03.webp"
+            },
+            {
+              "src": "/work/social/tanour/04.webp"
+            },
+            {
+              "src": "/work/social/tanour/05.webp"
+            },
+            {
+              "src": "/work/social/tanour/06.webp"
+            },
+            {
+              "src": "/work/social/tanour/07.webp"
+            }
+          ]
+        },
+        {
+          "slug": "bafak",
+          "name": "Bafak",
+          "nameAr": "بفك",
+          "tag": "Snacks",
+          "tagAr": "سناكس",
+          "brand_en": "Bafak is a snack brand made for every moment of the day.",
+          "brand_ar": "بفك علامة سناكس لكل أوقات اليوم.",
+          "project_en": "Campaign visuals with strong Arabic headlines and humour that connect the snack to everyday moments.",
+          "project_ar": "تصاميم حملات بعناوين عربية قوية وروح مرحة تربط المنتج بلحظات اليوم.",
+          "carousels": [],
+          "stories": [],
+          "feed": [
+            {
+              "src": "/work/social/bafak/01.webp"
+            },
+            {
+              "src": "/work/social/bafak/02.webp"
+            },
+            {
+              "src": "/work/social/bafak/03.webp"
+            },
+            {
+              "src": "/work/social/bafak/04.webp"
+            },
+            {
+              "src": "/work/social/bafak/05.webp"
+            },
+            {
+              "src": "/work/social/bafak/06.webp"
+            },
+            {
+              "src": "/work/social/bafak/07.webp"
+            },
+            {
+              "src": "/work/social/bafak/08.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ac",
+      "name": "AC & Home Appliances",
+      "nameAr": "تكييف وأجهزة منزلية",
+      "clients": [
+        {
+          "slug": "alassly",
+          "name": "Alassly",
+          "nameAr": "الأصلي",
+          "tag": "AC & home appliances · KSA",
+          "tagAr": "تكييف وأجهزة منزلية · السعودية",
+          "brand_en": "Alassly is a Saudi store for air conditioners and home appliances.",
+          "brand_ar": "الأصلي متجر سعودي للمكيفات والأجهزة المنزلية.",
+          "project_en": "Educational and product posts that help customers choose the right appliance, in a clean orange-and-blue system.",
+          "project_ar": "منشورات توعوية ومنتجات تساعد العميل على اختيار الجهاز المناسب، بنظام بصري نظيف بالبرتقالي والأزرق.",
+          "carousels": [],
+          "stories": [],
+          "feed": [
+            {
+              "src": "/work/social/alassly/01.webp"
+            },
+            {
+              "src": "/work/social/alassly/02.webp"
+            },
+            {
+              "src": "/work/social/alassly/03.webp"
+            },
+            {
+              "src": "/work/social/alassly/04.webp"
+            },
+            {
+              "src": "/work/social/alassly/05.webp"
+            },
+            {
+              "src": "/work/social/alassly/06.webp"
+            },
+            {
+              "src": "/work/social/alassly/07.webp"
+            },
+            {
+              "src": "/work/social/alassly/08.webp"
+            },
+            {
+              "src": "/work/social/alassly/09.webp"
+            },
+            {
+              "src": "/work/social/alassly/10.webp"
+            },
+            {
+              "src": "/work/social/alassly/11.webp"
+            },
+            {
+              "src": "/work/social/alassly/12.webp"
+            }
+          ]
+        },
+        {
+          "slug": "takief",
+          "name": "Takief",
+          "nameAr": "تكييف",
+          "tag": "Air conditioning · KSA",
+          "tagAr": "تكييف · السعودية",
+          "brand_en": "Takief is a Saudi air-conditioning brand.",
+          "brand_ar": "تكييف علامة سعودية للمكيفات.",
+          "project_en": "Offer campaigns and stories built on a bold blue world with a signature orange line that ties every post together.",
+          "project_ar": "حملات عروض وستوري مبنية على عالم أزرق قوي وخط برتقالي مميز يربط جميع المنشورات.",
+          "carousels": [],
+          "stories": [
+            {
+              "src": "/work/social/takief/01.webp"
+            },
+            {
+              "src": "/work/social/takief/02.webp"
+            },
+            {
+              "src": "/work/social/takief/03.webp"
+            },
+            {
+              "src": "/work/social/takief/04.webp"
+            },
+            {
+              "src": "/work/social/takief/05.webp"
+            }
+          ],
+          "feed": [
+            {
+              "src": "/work/social/takief/06.webp"
+            },
+            {
+              "src": "/work/social/takief/07.webp"
+            },
+            {
+              "src": "/work/social/takief/08.webp"
+            },
+            {
+              "src": "/work/social/takief/09.webp"
+            },
+            {
+              "src": "/work/social/takief/10.webp"
+            },
+            {
+              "src": "/work/social/takief/11.webp"
+            }
+          ]
+        },
+        {
+          "slug": "bait-al-mukayef",
+          "name": "Bait Al-Mukayef",
+          "nameAr": "بيت المكيف",
+          "tag": "AC store · KSA",
+          "tagAr": "متجر تكييف · السعودية",
+          "brand_en": "Bait Al-Mukayef is a Saudi AC store.",
+          "brand_ar": "بيت المكيف متجر سعودي للمكيفات.",
+          "project_en": "Lifestyle and tips content showing comfort at home, with clear AC care and installation advice.",
+          "project_ar": "محتوى لايف ستايل ونصائح يبرز الراحة في المنزل، مع إرشادات واضحة للعناية بالمكيف وتركيبه.",
+          "carousels": [],
+          "stories": [],
+          "feed": [
+            {
+              "src": "/work/social/bait-al-mukayef/01.webp"
+            },
+            {
+              "src": "/work/social/bait-al-mukayef/02.webp"
+            },
+            {
+              "src": "/work/social/bait-al-mukayef/03.webp"
+            },
+            {
+              "src": "/work/social/bait-al-mukayef/04.webp"
+            },
+            {
+              "src": "/work/social/bait-al-mukayef/05.webp"
+            },
+            {
+              "src": "/work/social/bait-al-mukayef/06.webp"
+            },
+            {
+              "src": "/work/social/bait-al-mukayef/07.webp"
+            },
+            {
+              "src": "/work/social/bait-al-mukayef/08.webp"
+            },
+            {
+              "src": "/work/social/bait-al-mukayef/09.webp"
+            },
+            {
+              "src": "/work/social/bait-al-mukayef/10.webp"
+            },
+            {
+              "src": "/work/social/bait-al-mukayef/11.webp"
+            },
+            {
+              "src": "/work/social/bait-al-mukayef/12.webp"
+            }
+          ]
+        },
+        {
+          "slug": "built-in",
+          "name": "BUILT IN",
+          "nameAr": "بلت إن",
+          "tag": "Kitchen appliances",
+          "tagAr": "أجهزة مطابخ",
+          "brand_en": "BUILT IN offers built-in kitchen appliances for modern homes.",
+          "brand_ar": "بلت إن تقدّم أجهزة مطابخ مدمجة للمنازل الحديثة.",
+          "project_en": "Luxury-feel product visuals that sell the finish and elegance of a complete kitchen.",
+          "project_ar": "تصاميم منتجات بطابع فاخر تبرز أناقة المطبخ المتكامل وجودة تشطيبه.",
+          "carousels": [],
+          "stories": [],
+          "feed": [
+            {
+              "src": "/work/social/built-in/01.webp"
+            },
+            {
+              "src": "/work/social/built-in/02.webp"
+            },
+            {
+              "src": "/work/social/built-in/03.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "care",
+      "name": "Beauty & Care",
+      "nameAr": "عناية وجمال",
+      "clients": [
+        {
+          "slug": "laura-simeone",
+          "name": "Laura Simeone",
+          "nameAr": "لورا سيمون",
+          "tag": "Luxury perfume · KSA",
+          "tagAr": "عطور فاخرة · السعودية",
+          "brand_en": "Laura Simeone is a luxury perfume brand that blends French elegance with artistic precision for the Saudi market.",
+          "brand_ar": "لورا سيمون علامة عطور فاخرة تمزج الأناقة الفرنسية بالدقة الفنية للسوق السعودي.",
+          "project_en": "I set the visual direction to match Saudi customers who love niche fragrances: cinematic product scenes, rich textures and Arabic headlines.",
+          "project_ar": "وضعت الاتجاه البصري المناسب للعميل السعودي محب عطور النيش: مشاهد سينمائية للمنتج وخامات غنية وعناوين عربية.",
+          "carousels": [],
+          "stories": [],
+          "feed": [
+            {
+              "src": "/work/social/laura-simeone/01.webp"
+            },
+            {
+              "src": "/work/social/laura-simeone/02.webp"
+            },
+            {
+              "src": "/work/social/laura-simeone/03.webp"
+            },
+            {
+              "src": "/work/social/laura-simeone/04.webp"
+            },
+            {
+              "src": "/work/social/laura-simeone/05.webp"
+            },
+            {
+              "src": "/work/social/laura-simeone/06.webp"
+            },
+            {
+              "src": "/work/social/laura-simeone/07.webp"
+            },
+            {
+              "src": "/work/social/laura-simeone/08.webp"
+            },
+            {
+              "src": "/work/social/laura-simeone/09.webp"
+            }
+          ]
+        },
+        {
+          "slug": "al-jowie",
+          "name": "Al Jowie",
+          "nameAr": "الجويعي",
+          "tag": "Oud & perfume",
+          "tagAr": "عود وعطور",
+          "brand_en": "Al Jowie is a store for oud, perfumes and incense.",
+          "brand_ar": "الجويعي متجر متخصص في العود والعطور والبخور.",
+          "project_en": "A warm, dark visual direction for Ramadan and Eid: cinematic product shots, ornamental Arabic headlines and 1+1 offers.",
+          "project_ar": "اتجاه بصري دافئ وداكن لموسمي رمضان والعيد: لقطات منتجات سينمائية، وعناوين عربية بزخارف، وعروض ١+١.",
+          "carousels": [],
+          "stories": [],
+          "feed": [
+            {
+              "src": "/work/social/al-jowie/01.webp"
+            },
+            {
+              "src": "/work/social/al-jowie/02.webp"
+            },
+            {
+              "src": "/work/social/al-jowie/03.webp"
+            },
+            {
+              "src": "/work/social/al-jowie/04.webp"
+            },
+            {
+              "src": "/work/social/al-jowie/05.webp"
+            },
+            {
+              "src": "/work/social/al-jowie/06.webp"
+            },
+            {
+              "src": "/work/social/al-jowie/07.webp"
+            },
+            {
+              "src": "/work/social/al-jowie/08.webp"
+            },
+            {
+              "src": "/work/social/al-jowie/09.webp"
+            },
+            {
+              "src": "/work/social/al-jowie/10.webp"
+            }
+          ]
+        },
+        {
+          "slug": "malsa",
+          "name": "Malsa",
+          "nameAr": "ملسا",
+          "tag": "Skincare store",
+          "tagAr": "متجر عناية وتجميل",
+          "brand_en": "Malsa is a Saudi online store for skincare, cosmetics and personal care products.",
+          "brand_ar": "ملسا متجر إلكتروني سعودي لمنتجات العناية بالبشرة ومستحضرات التجميل والعناية الشخصية.",
+          "project_en": "Social content on a lilac-and-teal color system: offers and giveaways, a unified podium layout for product price posts, delivery, branches and seasonal greetings.",
+          "project_ar": "محتوى سوشيال ميديا مبني على نظام لوني من البنفسجي الفاتح والتركواز: عروض ومسابقات، وقالب منصّة موحّد لمنشورات أسعار المنتجات، والتوصيل، والفروع، وتهاني المواسم.",
+          "carousels": [],
+          "stories": [],
+          "feed": [
+            {
+              "src": "/work/social/malsa/01.webp"
+            },
+            {
+              "src": "/work/social/malsa/02.webp"
+            },
+            {
+              "src": "/work/social/malsa/03.webp"
+            },
+            {
+              "src": "/work/social/malsa/04.webp"
+            },
+            {
+              "src": "/work/social/malsa/05.webp"
+            },
+            {
+              "src": "/work/social/malsa/06.webp"
+            },
+            {
+              "src": "/work/social/malsa/07.webp"
+            },
+            {
+              "src": "/work/social/malsa/08.webp"
+            },
+            {
+              "src": "/work/social/malsa/09.webp"
+            },
+            {
+              "src": "/work/social/malsa/10.webp"
+            },
+            {
+              "src": "/work/social/malsa/11.webp"
+            },
+            {
+              "src": "/work/social/malsa/12.webp"
+            },
+            {
+              "src": "/work/social/malsa/13.webp"
+            },
+            {
+              "src": "/work/social/malsa/14.webp"
+            },
+            {
+              "src": "/work/social/malsa/15.webp"
+            },
+            {
+              "src": "/work/social/malsa/16.webp"
+            }
+          ]
+        },
+        {
+          "slug": "in2peak",
+          "name": "in2peak",
+          "nameAr": "إن تو بيك",
+          "tag": "Skincare store · KSA",
+          "tagAr": "متجر عناية بالبشرة · السعودية",
+          "brand_en": "in2peak is an online skincare store with a modern identity, flexible payment and clear communication.",
+          "brand_ar": "إن تو بيك متجر إلكتروني للعناية بالبشرة بهوية حديثة ودفع مرن وتواصل واضح.",
+          "project_en": "Social visuals and an icon set that communicate clarity and trust while keeping the shopping experience light.",
+          "project_ar": "تصاميم سوشيال ميديا وأيقونات تعكس الوضوح والثقة وتجعل تجربة الشراء سلسة.",
+          "carousels": [],
+          "stories": [
+            {
+              "src": "/work/social/in2peak/01.webp"
+            },
+            {
+              "src": "/work/social/in2peak/02.webp"
+            },
+            {
+              "src": "/work/social/in2peak/04.webp"
+            },
+            {
+              "src": "/work/social/in2peak/05.webp"
+            },
+            {
+              "src": "/work/social/in2peak/06.webp"
+            },
+            {
+              "src": "/work/social/in2peak/07.webp"
+            },
+            {
+              "src": "/work/social/in2peak/08.webp"
+            }
+          ],
+          "feed": [
+            {
+              "src": "/work/social/in2peak/03.webp"
+            }
+          ]
+        },
+        {
+          "slug": "dre-sho",
+          "name": "Dre-Sho",
+          "nameAr": "دري شو",
+          "tag": "Medical care product",
+          "tagAr": "منتج عناية طبية",
+          "brand_en": "Dre-Sho is a medical care product: a gentle wash mitt designed for patients and families.",
+          "brand_ar": "دري شو منتج عناية طبية: قفاز استحمام لطيف مصمّم للمرضى والعائلة.",
+          "project_en": "A warm, caring campaign in the brand's teal palette with real family moments and seasonal hooks like winter routines.",
+          "project_ar": "حملة دافئة تعكس الاهتمام بألوان العلامة، بلحظات عائلية حقيقية وأفكار موسمية مثل روتين الشتاء.",
+          "carousels": [],
+          "stories": [
+            {
+              "src": "/work/social/dre-sho/06.webp"
+            },
+            {
+              "src": "/work/social/dre-sho/07.webp"
+            },
+            {
+              "src": "/work/social/dre-sho/08.webp"
+            },
+            {
+              "src": "/work/social/dre-sho/09.webp"
+            },
+            {
+              "src": "/work/social/dre-sho/10.webp"
+            },
+            {
+              "src": "/work/social/dre-sho/12.webp"
+            }
+          ],
+          "feed": [
+            {
+              "src": "/work/social/dre-sho/01.webp"
+            },
+            {
+              "src": "/work/social/dre-sho/02.webp"
+            },
+            {
+              "src": "/work/social/dre-sho/03.webp"
+            },
+            {
+              "src": "/work/social/dre-sho/04.webp"
+            },
+            {
+              "src": "/work/social/dre-sho/05.webp"
+            },
+            {
+              "src": "/work/social/dre-sho/11.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "more",
+      "name": "Kids & Automotive",
+      "nameAr": "أطفال وسيارات",
+      "clients": [
+        {
+          "slug": "qurratayn",
+          "name": "Qurratayn",
+          "nameAr": "قرة أعين",
+          "tag": "Nursery · KSA",
+          "tagAr": "حضانة · السعودية",
+          "brand_en": "Qurratayn is a Saudi early-childhood center that blends nurturing care with playful learning in a warm, modern experience for families.",
+          "brand_ar": "قرة أعين مركز سعودي للطفولة المبكرة يجمع بين الرعاية والتعلّم باللعب في تجربة دافئة وحديثة للعائلات.",
+          "project_en": "Social and website visuals in a friendly violet-and-pink palette, reusable templates and a consistent, parent-friendly story.",
+          "project_ar": "تصاميم سوشيال ميديا وموقع إلكتروني بألوان البنفسجي والوردي، مع قوالب قابلة لإعادة الاستخدام وقصة متسقة قريبة من الأهالي.",
+          "carousels": [],
+          "stories": [],
+          "feed": [
+            {
+              "src": "/work/social/qurratayn/01.webp"
+            },
+            {
+              "src": "/work/social/qurratayn/02.webp"
+            },
+            {
+              "src": "/work/social/qurratayn/03.webp"
+            },
+            {
+              "src": "/work/social/qurratayn/04.webp"
+            },
+            {
+              "src": "/work/social/qurratayn/05.webp"
+            },
+            {
+              "src": "/work/social/qurratayn/06.webp"
+            },
+            {
+              "src": "/work/social/qurratayn/07.webp"
+            },
+            {
+              "src": "/work/social/qurratayn/08.webp"
+            }
+          ]
+        },
+        {
+          "slug": "al-muthallath",
+          "name": "Al-Muthallath Al-Dhahaby",
+          "nameAr": "المثلث الذهبي",
+          "tag": "Auto parts · KSA",
+          "tagAr": "قطع غيار سيارات · السعودية",
+          "brand_en": "Al-Muthallath Al-Dhahaby is a Saudi auto-parts retailer offering original spare parts with official dealer warranties.",
+          "brand_ar": "المثلث الذهبي متجر سعودي لقطع الغيار يقدّم قطعاً أصلية بضمان الوكيل.",
+          "project_en": "A bold, confident look that feels as solid as the parts they sell, with scroll-stopping posts that deliver one promise: trusted quality, delivered fast.",
+          "project_ar": "حضور جريء وواثق بقوة القطع التي يبيعها، ومنشورات تستوقف المتابع وتوصل وعداً واحداً: جودة موثوقة وتوصيل سريع.",
+          "carousels": [],
+          "stories": [],
+          "feed": [
+            {
+              "src": "/work/social/al-muthallath/01.webp"
+            },
+            {
+              "src": "/work/social/al-muthallath/02.webp"
+            },
+            {
+              "src": "/work/social/al-muthallath/03.webp"
+            },
+            {
+              "src": "/work/social/al-muthallath/04.webp"
+            },
+            {
+              "src": "/work/social/al-muthallath/05.webp"
+            },
+            {
+              "src": "/work/social/al-muthallath/06.webp"
+            }
+          ]
+        },
+        {
+          "slug": "al-rakib",
+          "name": "Al Rakeb Al Motamayez",
+          "nameAr": "الراكب المتميز",
+          "tag": "Car rental",
+          "tagAr": "تأجير سيارات",
+          "brand_en": "Al Rakeb Al Motamayez is a Saudi car rental company with branches in Riyadh, Jeddah and Al Khobar.",
+          "brand_ar": "الراكب المتميز شركة سعودية لتأجير السيارات لها فروع في الرياض وجدة والخبر.",
+          "project_en": "A city-by-city campaign, \"Close to you wherever you are\": each car stands in front of a line drawing of its city's landmarks, plus a post on full insurance cover.",
+          "project_ar": "حملة «قريبين لك وين ما كنت» مدينةً بعد مدينة: كل سيارة أمام رسم خطي لمعالم مدينتها، مع منشور عن التأمين الشامل.",
+          "carousels": [],
+          "stories": [],
+          "feed": [
+            {
+              "src": "/work/social/al-rakib/01.webp"
+            },
+            {
+              "src": "/work/social/al-rakib/02.webp"
+            },
+            {
+              "src": "/work/social/al-rakib/03.webp"
+            },
+            {
+              "src": "/work/social/al-rakib/04.webp"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

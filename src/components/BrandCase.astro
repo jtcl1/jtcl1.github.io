@@ -1,0 +1,113 @@
+---
+// Interactive brand case study: hero → idea (doodle notes on the logo) → palette → versions → applications strip → role.
+const { c, role, about, slug } = Astro.props;
+const light = (h) => { const n = parseInt(h.slice(1), 16); return ((n >> 16) * 0.299 + ((n >> 8) & 255) * 0.587 + (n & 255) * 0.114) > 160; };
+// hero stripes: the two brand colours that differ from the hero background
+const [stripeA, stripeB] = c.colors.map((x) => x.hex).filter((h) => h.toLowerCase() !== c.hero.toLowerCase() && !(light(h) && light(c.hero))).concat(["#ffffff", "#ffffff"]);
+const RING = "M6,52 C2,22 70,4 150,6 C232,8 296,22 294,48 C292,76 220,94 146,92 C70,90 8,78 10,50 C12,26 90,12 160,12";
+---
+<article class="bx" data-bx={slug} style={`--c1:${stripeA};--c2:${stripeB};--hero:${c.hero};--hero-ink:${c.ink || "#fff"};--icf:${light(c.hero) ? "none" : "invert(1)"}`}>
+  <!-- 1. hero -->
+  <div class="bx-hero">
+    <div class="bx-stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="bx-hero-in">
+      <div class="bx-client"><img src="/doodles/icon-shop.png" alt="" /><span data-i18n="client">Client:</span></div>
+      <img class="bx-logo" src={c.heroLogo || c.logo} alt={c.name.en} />
+      <p class="bx-tag" data-en={c.tag.en} data-ar={c.tag.ar}>{c.tag.en}</p>
+    </div>
+    <div class="bx-scroll" aria-hidden="true">↓</div>
+  </div>
+
+  <!-- 2. the idea: notes pinned on the logo -->
+  <div class="bx-idea">
+    <h3 class="bx-h"><span data-i18n="bx.idea">The idea</span></h3>
+    <p class="bx-lead" data-en={c.idea.en} data-ar={c.idea.ar}>{c.idea.en}</p>
+    <div class="bx-anatomy"><div class="stage">
+      <img src={c.logo} alt="" />
+      <svg class="bx-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {c.notes.map((n, i) => {
+          const mx = (n.x + n.lx) / 2, my = Math.min(n.y, n.ly) - 6;
+          return <path style={`--i:${i}`} d={`M${n.x},${n.y} Q${mx},${my} ${n.lx},${n.ly}`} />;
+        })}
+      </svg>
+      {c.notes.map((n, i) => (
+        <>
+          <i class="bx-dot" style={`left:${n.x}%;top:${n.y}%;--i:${i}`} data-n={i + 1}></i>
+          <span class={`bx-label ${n.align || "left"}`} style={`left:${n.lx}%;top:${n.ly}%;--i:${i}`} data-en={n.en} data-ar={n.ar}>{n.en}</span>
+        </>
+      ))}    </div>
+      <ol class="bx-legend">{c.notes.map((n) => <li data-en={n.en} data-ar={n.ar}>{n.en}</li>)}</ol>
+    </div>
+  </div>
+
+  <!-- 3. palette -->
+  <div class="bx-palette">
+    <h3 class="bx-h"><span data-i18n="bx.colors">Colors</span> <small data-i18n="bx.copy">click to copy</small></h3>
+    <div class="bx-swatches">
+      {c.colors.map((col) => (
+        <button class="bx-sw" style={`--sw:${col.hex}`} data-hex={col.hex} data-light={light(col.hex) ? "1" : undefined} data-sfx="pop">
+          <span class="nm" data-en={col.en} data-ar={col.ar}>{col.en}</span>
+          <span class="hx">{col.hex}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <!-- 4. versions -->
+  <div class="bx-versions">
+    <h3 class="bx-h"><span data-i18n="bx.versions">Logo versions</span></h3>
+    <div class="bx-vgrid">
+      {c.versions.map((v) => <div class="protect" data-lb={`bx-${slug}`} data-src={v}><img loading="lazy" src={v} alt="" /></div>)}
+    </div>
+  </div>
+
+  <!-- 5. applications: drag strip -->
+  <div class="bx-apps">
+    <h3 class="bx-h"><span data-i18n="bx.apps">In the real world</span> <small data-i18n="bx.drag">drag →</small></h3>
+    <div class="bx-strip" tabindex="0">
+      {c.apps.map((a, i) => (
+        <figure class="bx-app" data-lb={`bx-${slug}`} data-src={a}>
+          <div class="protect"><img loading="lazy" src={a} alt="" draggable="false" /></div>
+          <figcaption><b>{String(i + 1).padStart(2, "0")}</b> <span data-en={c.appNames.en[i]} data-ar={c.appNames.ar[i]}>{c.appNames.en[i]}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+
+  {/* 5b. the identity live in the real world */}
+  {c.live && (
+    <div class="bx-live">
+      <h3 class="bx-h"><span data-en={c.live.title.en} data-ar={c.live.title.ar}>{c.live.title.en}</span></h3>
+      <div class="bx-live-top">
+        <p data-en={c.live.text.en} data-ar={c.live.text.ar}>{c.live.text.en}</p>
+        <div class="bx-stats">
+          {c.live.stats.map((s) => <div class="st"><b>{s.n}</b><span data-en={s.en} data-ar={s.ar}>{s.en}</span></div>)}
+        </div>
+      </div>
+      <div class="bx-live-grid">
+        {c.live.photos.map((p, i) => (
+          <figure class={`lv lv-${i + 1}`} data-lb={`live-${slug}`} data-src={p}>
+            <div class="protect"><img loading="lazy" src={p} alt="" /></div>
+            <figcaption data-en={c.live.captions.en[i]} data-ar={c.live.captions.ar[i]}>{c.live.captions.en[i]}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="bx-live-links">
+        {c.live.links.map((l) => <a class="chip" href={l.href} target="_blank" rel="noopener" data-sfx="tick"><span data-en={l.en} data-ar={l.ar}>{l.en}</span> ↗</a>)}
+      </div>
+      <small class="bx-credit" data-en={c.live.credit.en} data-ar={c.live.credit.ar}>{c.live.credit.en}</small>
+    </div>
+  )}
+
+  <!-- 6. role -->
+  <div class="bx-role">
+    <div>
+      <h3 class="bx-h"><span data-i18n="brand.role">My role</span></h3>
+      <p data-b={`${slug}.role`}>{role}</p>
+    </div>
+    <div>
+      <h3 class="bx-h"><span data-i18n="bx.brief">The brief</span></h3>
+      <p data-b={`${slug}.about`}>{about}</p>
+    </div>
+  </div>
+</article>

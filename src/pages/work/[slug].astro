@@ -1,0 +1,99 @@
+---
+// One page per social client: intro (brand + project) and EVERY design, feed and stories shown separately.
+import Base from "../../layouts/Base.astro";
+import work from "../../data/work.js";
+import { t } from "../../data/content.js";
+import { clients } from "../../data/clients.js";
+
+export function getStaticPaths() {
+  const flat = work.socialCats.flatMap((cat) => cat.clients.map((c) => ({ c, cat })));
+  return flat.map(({ c, cat }, i) => ({
+    params: { slug: c.slug },
+    props: { c, cat, prev: flat[(i - 1 + flat.length) % flat.length].c, next: flat[(i + 1) % flat.length].c },
+  }));
+}
+const { c, cat, prev, next } = Astro.props;
+const en = t.en;
+const info = clients[c.slug] || { brand: { en: c.tag, ar: c.tagAr }, project: { en: "", ar: "" } };
+const rot = (i) => [-2.2, 1.6, -1, 2.4, -1.8, 1.1][i % 6];
+const RING = "M6,52 C2,22 70,4 150,6 C232,8 296,22 294,48 C292,76 220,94 146,92 C70,90 8,78 10,50 C12,26 90,12 160,12";
+---
+<Base title={`${c.name} — Social media · Yousef Ahmad (JtcL1)`} description={info.brand.en}>
+  <section class="pj-head">
+    <a class="chip back" href="/#social" data-sfx="tick"><span class="arr">←</span> <span data-i18n="p.back">{en["p.back"]}</span></a>
+    <div class="pj-cat" data-en={cat.name} data-ar={cat.nameAr}>{cat.name}</div>
+    <div class="client-head pj-title">
+      <img src="/doodles/icon-shop.png" alt="" />
+      <span data-i18n="client">{en.client}</span>
+      <h1 class="marker name display"><span data-en={c.name} data-ar={c.nameAr}>{c.name}</span><svg class="ring" viewBox="0 0 300 100" preserveAspectRatio="none"><path d={RING} /></svg></h1>
+    </div>
+    <div class="tag" data-en={c.tag} data-ar={c.tagAr}>{c.tag}</div>
+    <div class="pj-intro">
+      <div class="reveal">
+        <h2 class="bx-h" data-i18n="p.brand">{en["p.brand"]}</h2>
+        <p data-en={info.brand.en} data-ar={info.brand.ar}>{info.brand.en}</p>
+      </div>
+      <div class="reveal">
+        <h2 class="bx-h" data-i18n="p.project">{en["p.project"]}</h2>
+        <p data-en={info.project.en} data-ar={info.project.ar}>{info.project.en}</p>
+        <div class="pj-count">
+          <span><b>{c.feed.length}</b> <span data-i18n="p.feed">{en["p.feed"]}</span></span>
+          {c.stories.length > 0 && <span><b>{c.stories.length}</b> <span data-i18n="p.stories">{en["p.stories"]}</span></span>}
+        </div>
+      </div>
+    </div>
+    <div class="ground"></div>
+  </section>
+
+  {(c.carousels || []).length > 0 && (
+    <section class="pj-sec">
+      <h2 class="bx-h" data-i18n="p.carousels">{en["p.carousels"]}</h2>
+      {c.carousels.map((cr, ck) => (
+        <div class="pj-car reveal" style={`--ar:${cr.slides[0].w}/${cr.slides[0].h}`}>
+          <h3 data-en={cr.en} data-ar={cr.ar}>{cr.en}</h3>
+          <div class="car-view">
+            <div class="car-phone plain">
+              <div class="car-track protect">{cr.slides.map((s) => <div data-lb={`${c.slug}-c${ck}`} data-src={s.src}><img loading="lazy" src={s.src} alt="" /></div>)}</div>
+              <div class="car-ctrl"><button class="prev" aria-label="previous" data-sfx="tick">‹</button><span class="dots">{cr.slides.map((_, i) => <i class={i === 0 ? "on" : ""}></i>)}</span><button class="next" aria-label="next" data-sfx="tick">›</button></div>
+            </div>
+            <div>
+              <div class="car-strip protect">{cr.slides.map((s) => <div data-lb={`${c.slug}-c${ck}`} data-src={s.src}><img loading="lazy" src={s.src} alt="" /></div>)}</div>
+              <p class="car-hint" data-i18n="p.carhint">{en["p.carhint"]}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </section>
+  )}
+  {c.feed.length > 0 && (
+    <section class="pj-sec">
+      <h2 class="bx-h" data-i18n="p.feed">{en["p.feed"]}</h2>
+      <div class="pj-feed">
+        {c.feed.map((p, k) => (
+          <figure class="pj-img reveal" data-lb={c.slug} data-src={p.src}>
+            <div class="media protect"><img loading="lazy" src={p.src} width={p.w} height={p.h} alt={`${c.name} post ${k + 1}`} /></div>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {c.stories.length > 0 && (
+    <section class="pj-sec">
+      <h2 class="bx-h" data-i18n="p.stories">{en["p.stories"]}</h2>
+      <div class="pj-stories">
+        {c.stories.map((p, k) => (
+          <figure class="pj-img story reveal" data-lb={c.slug} data-src={p.src}>
+            <div class="media protect"><img loading="lazy" src={p.src} width={p.w} height={p.h} alt={`${c.name} story ${k + 1}`} /></div>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="pj-nav">
+    <a href={`/work/${prev.slug}/`} class="pj-link" data-sfx="tick"><small data-i18n="p.prev">{en["p.prev"]}</small><span class="display" data-en={prev.name} data-ar={prev.nameAr}>{prev.name}</span></a>
+    <a href={`/work/${next.slug}/`} class="pj-link next" data-sfx="tick"><small data-i18n="p.next">{en["p.next"]}</small><span class="display" data-en={next.name} data-ar={next.nameAr}>{next.name}</span></a>
+    <div class="ground"></div>
+  </section>
+</Base>

@@ -1,0 +1,132 @@
+---
+// Shared page shell: head, fonts, chrome (top bar, birds, cursor, lightbox), i18n data and the main script.
+import "../styles/global.css";
+import { t, journey, brands, settings } from "../data/content.js";
+const { title = "Yousef Ahmad (JtcL1) — Senior Graphic Designer", description = "Portfolio of Yousef Ahmad (JtcL1): brand identities, social media campaigns, print and UI for Saudi & GCC brands.", home = false } = Astro.props;
+const en = t.en;
+const D = (n) => `/doodles/${n}`;
+const H = (id) => (home ? `#${id}` : `/#${id}`);
+const CV = settings.downloads?.cv || "";
+const PDF = settings.downloads?.portfolio || "";
+const WA = settings.contact?.whatsapp || "";
+const popupJSON = JSON.stringify(settings.popup || {});
+const cfToken = settings.analytics?.cloudflare_token || "";
+const RING = "M6,52 C2,22 70,4 150,6 C232,8 296,22 294,48 C292,76 220,94 146,92 C70,90 8,78 10,50 C12,26 90,12 160,12";
+const i18nJSON = JSON.stringify(t);
+const journeyJSON = JSON.stringify(journey);
+const brandsJSON = JSON.stringify(brands);
+---
+<!doctype html>
+<html lang="en" dir="ltr" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#ffffff" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+  <meta property="og:image" content={new URL("/og.jpg", Astro.site)} />
+  <meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <link rel="icon" href="/doodles/heart.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Marhey:wght@400;700&display=swap" rel="stylesheet" />
+  <script is:inline>
+    document.documentElement.classList.remove("no-js");
+    // set the saved language before first paint so Arabic pages don't flash in English direction
+    try { if (localStorage.getItem("lang") === "ar") { document.documentElement.lang = "ar"; document.documentElement.dir = "rtl"; } } catch (e) {}
+  </script>
+</head>
+<body data-protect={en.protect} class={home ? "is-home" : "is-sub"}>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" /><feDisplacementMap in="SourceGraphic" scale="3" /></filter>
+  </svg>
+
+  {home && (
+    <div class="loader" aria-hidden="true">
+      <svg viewBox="0 0 300 100"><path class="ring" d={RING} /><text class="word" x="150" y="72" text-anchor="middle">JtcL1</text></svg>
+    </div>
+  )}
+  <div class="progress"></div>
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="flock" aria-hidden="true">
+    {[
+      { top: 9, s: 30, d: 34, dl: 0 }, { top: 14, s: 22, d: 40, dl: -12 }, { top: 22, s: 36, d: 29, dl: -20 },
+      { top: 31, s: 18, d: 46, dl: -6 }, { top: 12, s: 26, d: 38, dl: -27 }, { top: 40, s: 20, d: 52, dl: -33 },
+    ].map((b) => (
+      <div class="bird" style={`top:${b.top}vh;--s:${b.s}px;--d:${b.d}s;--dl:${b.dl}s`}>
+        <svg viewBox="0 0 60 24"><path d="M2,14 Q14,2 30,16 Q44,2 58,12" /></svg>
+      </div>
+    ))}
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href={home ? "#top" : "/"} aria-label="Home"><img src={D("header-portfolio.svg")} alt="Portfolio" /></a>
+    <nav>
+      <a href={H("work")} data-i18n="nav.work">{en["nav.work"]}</a>
+      <a href={H("journey")} class="hide-m" data-i18n="nav.journey">{en["nav.journey"]}</a>
+      <a href={H("about")} class="hide-m" data-i18n="nav.about">{en["nav.about"]}</a>
+      <a href={H("contact")} data-i18n="nav.contact">{en["nav.contact"]}</a>
+      <a href={CV} download class="dl-tab hide-m" data-sfx="pop"><span data-i18n="nav.cv">{en["nav.cv"]}</span><i class="dl-ic" aria-hidden="true">↓</i></a>
+      <a href={PDF} download class="dl-tab hide-m" data-sfx="pop"><span data-i18n="nav.pdf">{en["nav.pdf"]}</span><i class="dl-ic" aria-hidden="true">↓</i></a>
+      <div class="dl-m">
+        <button class="chip" id="dl-btn" aria-expanded="false" aria-haspopup="true" data-i18n-title="nav.dl" title={en["nav.dl"]}>↓</button>
+        <div class="dl-menu" role="menu">
+          <a href={CV} download role="menuitem" data-sfx="pop"><i aria-hidden="true">↓</i><span data-i18n="dl.cv">{en["dl.cv"]}</span></a>
+          <a href={PDF} download role="menuitem" data-sfx="pop"><i aria-hidden="true">↓</i><span data-i18n="dl.pdf">{en["dl.pdf"]}</span></a>
+        </div>
+      </div>
+      <button class="chip" id="lang" data-i18n="lang">{en.lang}</button>
+      <button class="chip" id="sound" aria-pressed="true" title="sound">🔊</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <slot />
+  </main>
+
+  <footer>
+    <img src={D("header-signature.svg")} alt="Yousef Ahmad (JtcL1)" style="height:28px;width:auto;margin:0 auto 8px" />
+    <div data-i18n="protect">{en.protect}</div>
+  </footer>
+
+  <aside class="collab" role="dialog" aria-labelledby="collab-t" aria-hidden="true">
+    <button class="collab-x" aria-label="close" data-sfx="tick">✕</button>
+    <img class="collab-fig" src={D("stickman-wave.svg")} alt="" />
+    <div class="collab-body">
+      <small data-i18n="collab.kicker">{en["collab.kicker"]}</small>
+      <h3 id="collab-t" class="display"><span data-i18n="collab.title">{en["collab.title"]}</span><svg class="ring" viewBox="0 0 300 100" preserveAspectRatio="none"><path d={RING} /></svg></h3>
+      <p data-i18n="collab.p">{en["collab.p"]}</p>
+      <div class="collab-act">
+        <a class="cta" href={H("contact")} data-sfx="pop"><span data-i18n="collab.cta">{en["collab.cta"]}</span> <span class="arr">→</span></a>
+        {WA && <a class="collab-cv collab-wa" href={WA} target="_blank" rel="noopener" data-sfx="pop">WhatsApp</a>}
+        <a class="collab-cv" href={CV} download data-sfx="pop"><span data-i18n="nav.cv">{en["nav.cv"]}</span> ↓</a>
+      </div>
+      <button class="collab-later" data-sfx="tick" data-i18n="collab.later">{en["collab.later"]}</button>
+    </div>
+  </aside>
+
+  <div class="lb" role="dialog" aria-modal="true">
+    <button class="close" aria-label="close">✕</button>
+    <button class="nav prev" aria-label="previous">‹</button>
+    <div class="frame protect"><img alt="" /></div>
+    <button class="nav next" aria-label="next">›</button>
+  </div>
+
+  {cfToken && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })}></script>}
+  <script define:vars={{ i18nJSON, journeyJSON, brandsJSON, popupJSON }}>
+    window.__POPUP = JSON.parse(popupJSON);
+    window.__I18N = JSON.parse(i18nJSON);
+    window.__JOURNEY = JSON.parse(journeyJSON);
+    window.__BRANDS = JSON.parse(brandsJSON);
+  </script>
+  <script>
+    import "../scripts/main.js";
+  </script>
+</body>
+</html>

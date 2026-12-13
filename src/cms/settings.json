@@ -1,0 +1,22 @@
+{
+  "contact": {
+    "linkedin": "https://www.linkedin.com/in/jtcl1/",
+    "whatsapp": "https://wa.me/201098762300?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%8A%D9%88%D8%B3%D9%81%D8%8C%20%D8%A7%D8%B7%D9%91%D9%84%D8%B9%D8%AA%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D9%88%D8%A3%D9%88%D8%AF%D9%91%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%B9%D9%85%D9%84.",
+    "email": "",
+    "behance": "https://www.behance.net/jtcl1"
+  },
+  "downloads": {
+    "cv": "/downloads/Yousef-Ahmad-JtcL1-CV.pdf",
+    "portfolio": "/downloads/Yousef-Ahmad-JtcL1-Portfolio.pdf"
+  },
+  "popup": {
+    "enabled": true,
+    "first_seconds": 25,
+    "again_minutes": 3,
+    "later_minutes": 5,
+    "max_per_visit": 3
+  },
+  "analytics": {
+    "cloudflare_token": ""
+  }
+}

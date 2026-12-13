@@ -1,0 +1,5 @@
+# Cloudflare Pages redirects
+/admin    /admin/   301
+/link     /links    301
+/qr       /links?qr=   302
+/cv       /downloads/Yousef-Ahmad-JtcL1-CV.pdf   302

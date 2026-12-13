@@ -1,0 +1,322 @@
+---
+import Base from "../layouts/Base.astro";
+import work from "../data/work.js";
+import { t, journey, brands, links, settings } from "../data/content.js";
+import Walker from "../components/Walker.astro";
+import BrandCase from "../components/BrandCase.astro";
+import { brandCases } from "../data/brandcases.js";
+import { clients } from "../data/clients.js";
+
+const en = t.en;
+const D = (n) => `/doodles/${n}`;
+const rot = (i) => [-2.2, 1.6, -1, 2.4, -1.8, 1.1][i % 6];
+// a hand-drawn ellipse path (two loose loops, like a marker circle)
+const RING = "M6,52 C2,22 70,4 150,6 C232,8 296,22 294,48 C292,76 220,94 146,92 C70,90 8,78 10,50 C12,26 90,12 160,12";
+
+---
+<Base home>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="sky">
+        <img class="sun" src={D("sun.png")} alt="" />
+        <img class="c1" src={D("cloud-a.svg")} alt="" />
+        <img class="c2" src={D("cloud-c.svg")} alt="" />
+        <img class="c3" src={D("cloud-d.svg")} alt="" />
+        <img class="birds" src={D("birds.svg")} alt="" />
+      </div>
+      <div class="hero-stage">
+        <div class="hero-title" data-anim="title">
+          <img src={D("title-portfolio.svg")} alt="Portfolio" />
+        </div>
+        <div class="hero-name">
+          <img src={D("name-yousef-jtcl1.svg")} alt="Yousef Ahmad (JtcL1)" style="height:1.3em;width:auto" />
+          <span class="pill" data-i18n="hero.role">{en["hero.role"]}</span>
+        </div>
+        <p class="hero-tag" data-i18n="hero.tag">{en["hero.tag"]}</p>
+        <div class="hero-scene">
+          <img class="tree t1" src={D("tree-1.svg")} alt="" />
+          <img class="tree t2" src={D("tree-2.svg")} alt="" />
+          <img class="stick" src={D("stickman-wave.svg")} alt="" />
+          <div class="ground"></div>
+        </div>
+      </div>
+      <div class="scroll-hint" style="position:absolute;bottom:56px;left:0;right:0;z-index:3"><span data-i18n="hero.scroll">{en["hero.scroll"]}</span><i></i></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="about">
+        <div>
+          <h2 class="display marker reveal"><span data-i18n="about.title">{en["about.title"]}</span><svg class="ring" viewBox="0 0 300 100" preserveAspectRatio="none"><path d={RING} /></svg></h2>
+          <div style="height:26px"></div>
+          <p class="reveal" data-i18n-html="about.p1" set:html={en["about.p1"]} />
+          <p class="reveal" data-i18n-html="about.p2" set:html={en["about.p2"]} />
+          <p class="reveal" data-i18n-html="about.p3" set:html={en["about.p3"]} />
+          <div class="now reveal" data-i18n="about.now">{en["about.now"]}</div>
+          <div class="skills reveal">
+            <h3 data-i18n="skills.title">{en["skills.title"]}</h3>
+            <div class="tools">
+              {[["ps", "Photoshop"], ["ai", "Illustrator"], ["id", "InDesign"], ["pr", "Premiere"]].map(([x, n]) => <div class="tool" data-sfx="pop"><img src={D(`tool-${x}.svg`)} alt={n} /><span>{n}</span></div>)}
+            </div>
+            <h3 class="ai-h" data-i18n="skills.ai">{en["skills.ai"]}</h3>
+            <p class="ai-p" data-i18n="skills.aip">{en["skills.aip"]}</p>
+            <div class="tools ai">
+              {[["claude", "Claude"], ["magnific", "Magnific"], ["chatgpt", "ChatGPT"], ["gemini", "Gemini"], ["banana", "Nano Banana"], ["flask", "Gen-AI"]].map(([x, n]) => <div class={`tool${x === "claude" || x === "magnific" ? " star" : ""}`} data-sfx="pop"><img src={D(`tool-${x}.svg`)} alt={n} /><span>{n}</span></div>)}
+            </div>
+
+          </div>
+        </div>
+        <div class="photo protect reveal">
+          <img src={D("photo-yousef-doodled.png")} alt="Yousef Ahmad" />
+          <img class="stamp" src={D("stamp-creative.svg")} alt="" />
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section class="walk journey" id="journey" data-walk>
+      <div class="sec-head">
+        <h2 class="display" data-i18n="journey.title">{en["journey.title"]}</h2>
+      </div>
+      <div class="track">
+        <div class="lane"></div>
+        {journey.map((j, i) => (
+          <div class={`stop${j.en.now ? " now" : ""}`} style={`--r:${rot(i)}deg`}>
+            <div class="year">{j.year}</div>
+            <div class="board">
+              <h4 data-j={`${i}.co`}>{j.en.co}</h4>
+              <div class="role" data-j={`${i}.role`}>{j.en.role}</div>
+              <p data-j={`${i}.note`}>{j.en.note}</p>
+            </div>
+            <div class="legs"><i></i><i></i></div>
+          </div>
+        ))}
+        <div class="stop" style="width:58vw"></div>
+      </div>
+      <Walker />
+      <div class="walk-bar">
+        <div class="hint" data-i18n="journey.hint">{en["journey.hint"]}</div>
+        <div class="jump-ctrl">
+          <button class="skip" data-sfx="tick"><span class="long" data-i18n="skip.next">{en["skip.next"]}</span><span class="short" data-i18n="skip.short">{en["skip.short"]}</span> <span class="down">↓</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIAL -->
+    <section class="divider" id="work">
+      <div class="sky"><img class="c1" src={D("cloud-b.svg")} alt="" /><img class="moon" src={D("moon.svg")} alt="" /><img class="c2" src={D("cloud-c.svg")} alt="" /><img class="birds" src={D("birds.svg")} alt="" /></div>
+      <h2 class="display reveal" data-i18n="social.title">{en["social.title"]}</h2>
+      <div class="ground"></div>
+    </section>
+    <section class="walk social-walk" id="social" data-walk>
+      <p class="walk-note" data-i18n="social.note">{en["social.note"]}</p>
+      <div class="track">
+        <div class="lane"></div>
+        {work.socialCats.map((cat, ci) => (
+          <>
+            <div class="cat-stop">
+              <div class="cat-board" style={`--r:${rot(ci)}deg`}>
+                <small>{String(ci + 1).padStart(2, "0")}</small>
+                <h3 data-en={cat.name} data-ar={cat.nameAr}>{cat.name}</h3>
+                <span class="count">{cat.clients.length} <span data-i18n="social.clients">{en["social.clients"]}</span></span>
+              </div>
+              <div class="legs"><i></i><i></i></div>
+            </div>
+            {cat.clients.map((c) => (
+              <div class="client-stop">
+                <div class="client-head">
+                  <img src={D("icon-shop.png")} alt="" />
+                  <span data-i18n="client">{en.client}</span>
+                  <span class="marker name"><span data-en={c.name} data-ar={c.nameAr}>{c.name}</span><svg class="ring" viewBox="0 0 300 100" preserveAspectRatio="none"><path d={RING} /></svg></span>
+                </div>
+                <div class="tag" data-en={c.tag} data-ar={c.tagAr}>{c.tag}</div>
+                {clients[c.slug] && <p class="blurb" data-en={clients[c.slug].project.en} data-ar={clients[c.slug].project.ar}>{clients[c.slug].project.en}</p>}
+                <a class="see-all chip" href={`/work/${c.slug}/`} data-sfx="tick"><span data-i18n="social.open">{en["social.open"]}</span> ({c.feed.length + c.stories.length}) <span class="arr">→</span></a>
+                <div class="wall">
+                  {(c.carousels || []).map((cr, ck) => (
+                    <figure class="hang carousel" style={`--r:${rot(ck)}deg;--ar:${cr.slides[0].w}/${cr.slides[0].h};--dl:${ck * 0.4}s`}>
+                      <svg class="string" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M8,30 L50,2 L92,30" /></svg>
+                      <i class="nail" aria-hidden="true"></i>
+                      <div class="car-row">
+                        <div class="frame-in protect" data-lb={`${c.slug}-c${ck}`} data-src={cr.slides[0].src}><img data-lazy={cr.slides[0].src} alt={`${c.name} carousel ${ck + 1}`} /><span class="car-badge">1/{cr.slides.length}</span></div>
+                        <div class="car-tail">{cr.slides.slice(1).map((s) => <div class="protect" data-lb={`${c.slug}-c${ck}`} data-src={s.src}><img data-lazy={s.src} alt="" /></div>)}</div>
+                      </div>
+                      <div class="car-dots" aria-hidden="true">{cr.slides.map((_, i) => <i class={i === 0 ? "on" : ""}></i>)}</div>
+                    </figure>
+                  ))}
+                  {[...c.stories.map((p) => ({ ...p, story: true })), ...c.feed].map((p, k) => (
+                    <figure class={`hang${p.story ? " story" : ""}`} style={`--r:${rot(k + ci)}deg;--ar:${p.w}/${p.h};--dl:${(k % 5) * 0.4}s`} data-lb={c.slug} data-src={p.src}>
+                      <svg class="string" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M8,30 L50,2 L92,30" /></svg>
+                      <i class="nail" aria-hidden="true"></i>
+                      <div class="frame-in protect"><img data-lazy={p.src} width={p.w} height={p.h} alt={`${c.name} ${p.story ? "story" : "post"} ${k + 1}`} /></div>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </>
+        ))}
+        <div class="client-stop" style="width:58vw"></div>
+      </div>
+      <Walker />
+      <div class="walk-bar">
+        <div class="hint" data-i18n="social.hint">{en["social.hint"]}</div>
+        <div class="jump-ctrl">
+          <button class="jump prev" data-step="-1" aria-label="previous client"><span class="arr">←</span> <span data-i18n="p.prev">{en["p.prev"]}</span></button>
+          <button class="jump next" data-step="1" aria-label="next client"><span data-i18n="p.next">{en["p.next"]}</span> <span class="arr">→</span></button>
+          <button class="skip" data-sfx="tick"><span class="long" data-i18n="skip.next">{en["skip.next"]}</span><span class="short" data-i18n="skip.short">{en["skip.short"]}</span> <span class="down">↓</span></button>
+        </div>
+      </div>
+    </section>
+    <!-- BRANDING -->
+    <section class="divider">
+      <div class="sky"><img class="c1" src={D("cloud-a.svg")} alt="" /><img class="c2" src={D("cloud-d.svg")} alt="" /><img class="birds" src={D("birds.svg")} alt="" /></div>
+      <h2 class="display reveal" data-i18n="brand.title">{en["brand.title"]}</h2>
+      <div class="ground"></div>
+    </section>
+    <section id="branding">
+      {work.branding.map((b) => brandCases[b.slug] ? (
+        <BrandCase slug={b.slug} c={brandCases[b.slug]} role={brands[b.slug]?.en.role} about={brands[b.slug]?.en.about} />
+      ) : (
+        <article class="brand-case">
+          <div class="copy reveal">
+            <div class="client-head">
+              <img src={D("icon-shop.png")} alt="" />
+              <span data-i18n="client">{en.client}</span>
+              <span class="marker name"><span data-en={b.name} data-ar={b.nameAr}>{b.name}</span><svg class="ring" viewBox="0 0 300 100" preserveAspectRatio="none"><path d={RING} /></svg></span>
+            </div>
+            <div class="tag" style="color:var(--muted)" data-en={b.tag} data-ar={b.tagAr}>{b.tag}</div>
+            <p style="margin-top:14px" data-b={`${b.slug}.about`}>{brands[b.slug]?.en.about}</p>
+            <h4 data-i18n="brand.role">{en["brand.role"]}</h4>
+            <p data-b={`${b.slug}.role`}>{brands[b.slug]?.en.role}</p>
+          </div>
+          <div>
+            <div class="board protect reveal" data-lb={`brand-${b.slug}`} data-src={b.board.src} style="cursor:zoom-in">
+              <img loading="lazy" src={b.board.src} width={b.board.w} height={b.board.h} alt={`${b.name} identity board`} />
+            </div>
+            {b.gallery && (
+              <div class="gallery">
+                {b.gallery.map((g) => <div class="g protect reveal" data-lb={`brand-${b.slug}`} data-src={g.src}><img loading="lazy" src={g.src} alt="" /></div>)}
+              </div>
+            )}
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <!-- PRINT -->
+    <section class="divider">
+      <div class="sky"><img class="c1" src={D("cloud-b.svg")} alt="" /><img class="c2" src={D("cloud-a.svg")} alt="" /></div>
+      <h2 class="display reveal" data-i18n="print.title">{en["print.title"]}</h2>
+      <div class="ground"></div>
+    </section>
+    <section id="print">
+      <p class="sec-head" style="margin-bottom:26px;color:var(--muted)" data-i18n="print.pick">{en["print.pick"]}</p>
+      <div class="bookshelf" role="tablist">
+        {work.print.map((m, i) => (
+          <button class={`book${i === 0 ? " active" : ""}`} data-book={m.slug} role="tab" data-sfx="flip">
+            <span class="cover" style={`--ar:${m.pages[0].w}/${m.pages[0].h}`}><img loading="lazy" src={m.pages[0].src} alt="" /></span>
+            <span class="t" data-en={m.name} data-ar={m.nameAr}>{m.name}</span>
+            {m.interactive && <span class="badge" data-i18n="print.interactive">{en["print.interactive"]}</span>}
+          </button>
+        ))}
+        <div class="shelf-board" aria-hidden="true"></div>
+      </div>
+      <div class="flip-wrap">
+        <div class="client-head">
+          <span data-i18n="client">{en.client}</span>
+          <span class="marker name"><span class="bk-name" data-en={work.print[0].name} data-ar={work.print[0].nameAr}>{work.print[0].name}</span><svg class="ring" viewBox="0 0 300 100" preserveAspectRatio="none"><path d={RING} /></svg></span>
+          <span class="tag bk-tag" data-en={"· " + work.print[0].tag} data-ar={"· " + work.print[0].tagAr}>· {work.print[0].tag}</span>
+        </div>
+        <div class="flip-stage protect"></div>
+        <div class="flip-ctrl">
+          <button class="chip" data-flip="prev" data-sfx="tick">←</button>
+          <span class="count">1</span>
+          <button class="chip" data-flip="next" data-sfx="tick">→</button>
+        </div>
+        <small style="color:var(--muted)" data-i18n="print.hint">{en["print.hint"]}</small>
+      </div>
+      {work.store && work.store.shatta && (
+        <div class="store reveal">
+          <div class="client-head">
+            <span data-i18n="client">{en.client}</span>
+            <span class="marker name"><span data-en="Shatta & Lemon — in-store print" data-ar="شطة وليمون — مطبوعات المحل">Shatta & Lemon — in-store print</span><svg class="ring" viewBox="0 0 300 100" preserveAspectRatio="none"><path d={RING} /></svg></span>
+          </div>
+          <p class="store-note" data-i18n="store.note">{en["store.note"]}</p>
+          <div class="store-scene">
+            <figure class="st-wall protect" data-lb="shatta-store" data-src={work.store.shatta.wall.src}><img loading="lazy" src={work.store.shatta.wall.src} alt="Wall graphic" /><figcaption data-i18n="store.wall">{en["store.wall"]}</figcaption></figure>
+            <div class="st-floor">
+              <figure class="st-rollup" data-lb="shatta-store" data-src={work.store.shatta.rollup.src}><div class="bar"></div><div class="protect"><img loading="lazy" src={work.store.shatta.rollup.src} alt="Roll-up" /></div><div class="base"></div><figcaption data-i18n="store.rollup">{en["store.rollup"]}</figcaption></figure>
+              <figure class="st-column" data-lb="shatta-store" data-src={work.store.shatta.column.src}><div class="protect"><img loading="lazy" src={work.store.shatta.column.src} alt="Column wrap" /></div><figcaption data-i18n="store.column">{en["store.column"]}</figcaption></figure>
+              <figure class="st-easel" data-lb="shatta-store" data-src={work.store.shatta.outdoor.src}><div class="protect"><img loading="lazy" src={work.store.shatta.outdoor.src} alt="Outdoor menu" /></div><div class="legs"><i></i><i></i></div><figcaption data-i18n="store.outdoor">{en["store.outdoor"]}</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      )}      <script type="application/json" id="books-data" set:html={JSON.stringify(work.print)} />
+    </section>
+
+    <!-- UI -->
+    <section class="divider">
+      <div class="sky"><img class="c1" src={D("cloud-c.svg")} alt="" /><img class="moon" src={D("moon.svg")} alt="" /></div>
+      <h2 class="display reveal" data-i18n="ui.title">{en["ui.title"]}</h2>
+      <div class="ground"></div>
+    </section>
+    <section id="ui">
+      <p class="sec-head" style="margin-bottom:28px;color:var(--muted)" data-i18n="ui.hint">{en["ui.hint"]}</p>
+      <div class="ui-list">
+        {work.ui.map((u) => (
+          <article class="ui-case reveal">
+            <div class="client-head">
+              <span data-i18n="client">{en.client}</span>
+              <span class="marker name"><span data-en={u.name} data-ar={u.nameAr}>{u.name}</span><svg class="ring" viewBox="0 0 300 100" preserveAspectRatio="none"><path d={RING} /></svg></span>
+              <span class="tag" data-en={"· " + u.tag} data-ar={"· " + u.tagAr}>· {u.tag}</span>
+            </div>
+            <div class="ui-devices">
+              <div class="browser" data-lb={`ui-${u.slug}`} data-src={u.src}>
+                <div class="chrome"><i></i><i></i><i></i><span>{u.url}</span></div>
+                <div class="screen protect"><img loading="lazy" src={u.src} width={u.w} height={u.h} alt={`${u.name} website, desktop`} /></div>
+              </div>
+              <div class="browser phone-ui" data-lb={`ui-${u.slug}`} data-src={u.mobile.src}>
+                <div class="notch"></div>
+                <div class="screen protect"><img loading="lazy" src={u.mobile.src} width={u.mobile.w} height={u.mobile.h} alt={`${u.name} website, mobile`} /></div>
+              </div>
+            </div>
+            <a class="chip visit" href={`https://${u.url}`} target="_blank" rel="noopener" data-sfx="tick"><span data-i18n="ui.visit">{en["ui.visit"]}</span> ↗</a>
+          </article>
+        ))}
+      </div>    </section>
+
+    <!-- WORKSHOP -->
+    <section>
+      <div class="workshop">
+        <div class="reveal">
+          <h2 class="display" data-i18n="workshop.title">{en["workshop.title"]}</h2>
+          <p data-i18n="workshop.p">{en["workshop.p"]}</p>
+        </div>
+        <div class="protect reveal"><img loading="lazy" src={D("workshop-scene.png")} alt="Workshop" /></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <img class="balloon" src={D("hot-air-balloon.png")} alt="" />
+      <div>
+        <h2 class="display reveal" data-i18n="contact.title">{en["contact.title"]}</h2>
+        <p class="reveal" data-i18n="contact.p">{en["contact.p"]}</p>
+        <div class="links reveal">
+          {links.whatsapp
+            ? <a class="cta wa" href={links.whatsapp} target="_blank" rel="noopener" data-sfx="pop"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.5 19z" /><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z" /></svg><span data-i18n="contact.wa">{en["contact.wa"]}</span></a>
+            : <a class="cta" href={links.linkedin} target="_blank" rel="noopener" data-sfx="pop"><span data-i18n="contact.cta">{en["contact.cta"]}</span> <span class="arr">→</span></a>}
+        </div>
+        <div class="links reveal">
+          <a class="chip" href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+          {links.whatsapp && <a class="chip" href={links.whatsapp} target="_blank" rel="noopener">WhatsApp</a>}
+          {links.email && <a class="chip" href={`mailto:${links.email}`}>Email</a>}
+          {links.behance && <a class="chip" href={links.behance} target="_blank" rel="noopener">Behance</a>}
+          <a class="chip" href={settings.downloads.cv} download data-sfx="pop"><span data-i18n="dl.cv">{en["dl.cv"]}</span>&nbsp;<b style="color:var(--red)">↓</b></a>
+          <a class="chip" href={settings.downloads.portfolio} download data-sfx="pop"><span data-i18n="dl.pdf">{en["dl.pdf"]}</span>&nbsp;<b style="color:var(--red)">↓</b></a>
+        </div>
+      </div>
+      <div class="ground"></div>
+    </section>
+  </Base>

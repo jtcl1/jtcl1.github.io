@@ -1,0 +1,61 @@
+{
+ "slug": "al-funei",
+ "logo": "/work/branding/al-funei/logo.png",
+ "versions": [
+  {
+   "src": "/work/branding/al-funei/version-4-1.webp",
+   "w": 1000,
+   "h": 405
+  },
+  {
+   "src": "/work/branding/al-funei/version-5-1.webp",
+   "w": 1000,
+   "h": 406
+  }
+ ],
+ "palette_raw": [
+  "#E79526"
+ ],
+ "apps": [
+  {
+   "src": "/work/branding/al-funei/app-9.webp",
+   "w": 1600,
+   "h": 649
+  },
+  {
+   "src": "/work/branding/al-funei/app-10.webp",
+   "w": 1600,
+   "h": 651
+  },
+  {
+   "src": "/work/branding/al-funei/app-11.webp",
+   "w": 897,
+   "h": 1302
+  },
+  {
+   "src": "/work/branding/al-funei/app-12.webp",
+   "w": 1600,
+   "h": 861
+  },
+  {
+   "src": "/work/branding/al-funei/app-13.webp",
+   "w": 1600,
+   "h": 1010
+  },
+  {
+   "src": "/work/branding/al-funei/app-14.webp",
+   "w": 1600,
+   "h": 733
+  },
+  {
+   "src": "/work/branding/al-funei/app-15.webp",
+   "w": 1600,
+   "h": 759
+  },
+  {
+   "src": "/work/branding/al-funei/app-16.webp",
+   "w": 1600,
+   "h": 892
+  }
+ ]
+}

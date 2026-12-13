@@ -1,0 +1,24 @@
+{
+  "sites": [
+    {
+      "slug": "moringa",
+      "name": "Zahrat Al-Yusr Store",
+      "nameAr": "متجر مناحل زهرة اليسر",
+      "tag": "E-commerce website · KSA",
+      "tagAr": "متجر إلكتروني · السعودية",
+      "url": "moringa-ksa.com",
+      "desktop": "/work/ui/moringa-desktop.webp",
+      "mobile": "/work/ui/moringa-mobile.webp"
+    },
+    {
+      "slug": "salasil",
+      "name": "Salasil",
+      "nameAr": "سلاسل",
+      "tag": "Corporate website · KSA",
+      "tagAr": "موقع شركة · السعودية",
+      "url": "salasilco.com",
+      "desktop": "/work/ui/salasil-desktop.webp",
+      "mobile": "/work/ui/salasil-mobile.webp"
+    }
+  ]
+}

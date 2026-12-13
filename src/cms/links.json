@@ -1,0 +1,98 @@
+{
+  "default_lang": "ar",
+  "profile": {
+    "name": "Yousef Ahmad",
+    "handle": "JtcL1",
+    "title_en": "Senior Graphic Designer",
+    "title_ar": "سينيور جرافيك ديزاينر",
+    "bio_en": "Create designs that speak, and strategies that sell.",
+    "bio_ar": "تصاميم تتحدث، واستراتيجيات تبيع.",
+    "avatar": "/doodles/photo-yousef-doodled.png"
+  },
+  "links": [
+    {
+      "enabled": true,
+      "highlight": true,
+      "icon": "globe",
+      "label_en": "My portfolio website",
+      "label_ar": "موقع البورتفوليو",
+      "url": "/"
+    },
+    {
+      "enabled": true,
+      "highlight": false,
+      "icon": "whatsapp",
+      "label_en": "WhatsApp me",
+      "label_ar": "راسلني على واتساب",
+      "url": "https://wa.me/201098762300?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%8A%D9%88%D8%B3%D9%81%D8%8C%20%D8%A7%D8%B7%D9%91%D9%84%D8%B9%D8%AA%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D9%88%D8%A3%D9%88%D8%AF%D9%91%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%B9%D9%85%D9%84."
+    },
+    {
+      "enabled": true,
+      "highlight": false,
+      "icon": "download",
+      "label_en": "Download my CV",
+      "label_ar": "حمّل سيرتي الذاتية",
+      "url": "/downloads/Yousef-Ahmad-JtcL1-CV.pdf"
+    },
+    {
+      "enabled": true,
+      "highlight": false,
+      "icon": "file",
+      "label_en": "Offline portfolio (PDF)",
+      "label_ar": "البورتفوليو بصيغة PDF",
+      "url": "/downloads/Yousef-Ahmad-JtcL1-Portfolio.pdf"
+    },
+    {
+      "enabled": true,
+      "highlight": false,
+      "icon": "linkedin",
+      "label_en": "LinkedIn",
+      "label_ar": "لينكد إن",
+      "url": "https://www.linkedin.com/in/jtcl1/"
+    },
+    {
+      "enabled": true,
+      "highlight": false,
+      "icon": "mail",
+      "label_en": "Email",
+      "label_ar": "البريد الإلكتروني",
+      "url": ""
+    },
+    {
+      "enabled": true,
+      "highlight": false,
+      "icon": "behance",
+      "label_en": "Behance",
+      "label_ar": "بيهانس",
+      "url": "https://www.behance.net/jtcl1"
+    }
+  ],
+  "socials": [
+    {
+      "icon": "linkedin",
+      "url": "https://www.linkedin.com/in/jtcl1/"
+    },
+    {
+      "icon": "whatsapp",
+      "url": "https://wa.me/201098762300?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%8A%D9%88%D8%B3%D9%81%D8%8C%20%D8%A7%D8%B7%D9%91%D9%84%D8%B9%D8%AA%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D9%88%D8%A3%D9%88%D8%AF%D9%91%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%B9%D9%85%D9%84."
+    }
+  ],
+  "theme": {
+    "preset": "sketch",
+    "background": "",
+    "background_image": "",
+    "text": "",
+    "accent": "",
+    "button_bg": "",
+    "button_text": "",
+    "button_style": "sketch",
+    "font": "hand",
+    "doodles": true,
+    "show_qr": true
+  },
+  "qr": {
+    "foreground": "#000000",
+    "background": "#ffffff",
+    "logo": true
+  }
+}

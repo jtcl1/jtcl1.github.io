@@ -1,0 +1,399 @@
+{
+  "texts": [
+    {
+      "key": "nav.work",
+      "en": "Work",
+      "ar": "الأعمال"
+    },
+    {
+      "key": "nav.journey",
+      "en": "Journey",
+      "ar": "المسيرة"
+    },
+    {
+      "key": "nav.about",
+      "en": "About",
+      "ar": "نبذة"
+    },
+    {
+      "key": "nav.contact",
+      "en": "Contact",
+      "ar": "تواصل"
+    },
+    {
+      "key": "hero.role",
+      "en": "Senior Graphic Designer",
+      "ar": "سينيور جرافيك ديزاينر"
+    },
+    {
+      "key": "hero.tag",
+      "en": "Create designs that speak, and strategies that sell.",
+      "ar": "تصاميم تتحدث، واستراتيجيات تبيع."
+    },
+    {
+      "key": "hero.scroll",
+      "en": "scroll & explore",
+      "ar": "مرّر للاستكشاف"
+    },
+    {
+      "key": "about.title",
+      "en": "About Me",
+      "ar": "نبذة عني"
+    },
+    {
+      "key": "about.p1",
+      "en": "I'm <u>Yousef Ahmad</u>, also known as <o>JtcL1</o> — a <u>Senior Graphic Designer & Creative Team Lead</u> with <o>5+</o> years in design and marketing.",
+      "ar": "أنا <u>يوسف أحمد</u>، المعروف بـ <o>JtcL1</o>، <u>سينيور جرافيك ديزاينر وقائد فريق إبداعي</u> بخبرة تتجاوز <o>+5</o> سنوات في التصميم والتسويق."
+    },
+    {
+      "key": "about.p2",
+      "en": "I build <u>brand identities</u> and <u>social media campaigns</u> for Saudi & GCC brands. Raised in Saudi Arabia, I design with the culture, not just for it.",
+      "ar": "أصمّم <u>الهويات البصرية</u> و<u>حملات السوشيال ميديا</u> للعلامات التجارية السعودية والخليجية. نشأت في المملكة العربية السعودية، لذلك أصمّم من داخل الثقافة لا من خارجها."
+    },
+    {
+      "key": "about.p3",
+      "en": "I've led teams of <o>20+</o> designers, mentored <o>200+</o>, and I mix strong concepts with <u>AI: Claude, and generative tools like Magnific</u> to move from idea to final faster.",
+      "ar": "قدت فرقاً تضم أكثر من <o>+20</o> مصمماً، ودرّبت أكثر من <o>+200</o>، وأجمع بين الأفكار القوية و<u>الذكاء الاصطناعي: Claude وأدوات التوليد مثل Magnific</u> للوصول من الفكرة إلى التنفيذ النهائي بسرعة."
+    },
+    {
+      "key": "about.now",
+      "en": "Now: Senior Graphic Designer @ Smart Media Company (remote)",
+      "ar": "حالياً: سينيور جرافيك ديزاينر في سمارت ميديا (عن بُعد)"
+    },
+    {
+      "key": "skills.title",
+      "en": "Skills",
+      "ar": "المهارات"
+    },
+    {
+      "key": "skills.ai",
+      "en": "AI toolkit",
+      "ar": "أدوات الذكاء الاصطناعي"
+    },
+    {
+      "key": "skills.aip",
+      "en": "Advanced daily use of Claude AI for ideas, copy and workflow, plus generative AI for visuals, especially Magnific for high-end image generation and upscaling, alongside ChatGPT, Gemini and Nano Banana.",
+      "ar": "استخدام يومي متقدّم لـ Claude AI في توليد الأفكار والكتابة وتنظيم العمل، وللذكاء الاصطناعي التوليدي في الصور، وخاصة Magnific لتوليد الصور ورفع دقتها باحترافية، إلى جانب ChatGPT وGemini وNano Banana."
+    },
+    {
+      "key": "journey.title",
+      "en": "My Journey",
+      "ar": "مسيرتي"
+    },
+    {
+      "key": "journey.hint",
+      "en": "keep scrolling — I'll walk you through it",
+      "ar": "واصل التمرير للتعرّف على المسيرة"
+    },
+    {
+      "key": "social.title",
+      "en": "Social Media",
+      "ar": "سوشيال ميديا"
+    },
+    {
+      "key": "social.note",
+      "en": "Campaigns & content systems for Saudi and GCC brands.",
+      "ar": "حملات ومحتوى للعلامات التجارية السعودية والخليجية."
+    },
+    {
+      "key": "social.clients",
+      "en": "clients",
+      "ar": "عملاء"
+    },
+    {
+      "key": "social.all",
+      "en": "see all",
+      "ar": "عرض الكل"
+    },
+    {
+      "key": "social.open",
+      "en": "open the project",
+      "ar": "عرض المشروع"
+    },
+    {
+      "key": "p.back",
+      "en": "back to all work",
+      "ar": "العودة إلى الأعمال"
+    },
+    {
+      "key": "p.brand",
+      "en": "About the brand",
+      "ar": "عن العلامة"
+    },
+    {
+      "key": "p.project",
+      "en": "The project",
+      "ar": "عن المشروع"
+    },
+    {
+      "key": "p.feed",
+      "en": "Feed posts",
+      "ar": "منشورات"
+    },
+    {
+      "key": "p.stories",
+      "en": "Stories",
+      "ar": "ستوري"
+    },
+    {
+      "key": "p.next",
+      "en": "next client",
+      "ar": "العميل التالي"
+    },
+    {
+      "key": "p.prev",
+      "en": "previous client",
+      "ar": "العميل السابق"
+    },
+    {
+      "key": "p.designs",
+      "en": "designs",
+      "ar": "تصميم"
+    },
+    {
+      "key": "p.carousels",
+      "en": "Carousels",
+      "ar": "كاروسيل"
+    },
+    {
+      "key": "p.carhint",
+      "en": "the full carousel as one strip: scroll sideways, click any slide to open it",
+      "ar": "الكاروسيل كاملاً في شريط واحد: مرّر للجانب واضغط على أي شريحة لعرضها"
+    },
+    {
+      "key": "social.hint",
+      "en": "keep scrolling — I'll walk you from client to client",
+      "ar": "واصل التمرير للتنقّل بين العملاء"
+    },
+    {
+      "key": "brand.title",
+      "en": "Visual Identities",
+      "ar": "هويات بصرية"
+    },
+    {
+      "key": "brand.role",
+      "en": "My role",
+      "ar": "دوري في المشروع"
+    },
+    {
+      "key": "bx.idea",
+      "en": "The idea",
+      "ar": "الفكرة"
+    },
+    {
+      "key": "bx.colors",
+      "en": "Colors",
+      "ar": "الألوان"
+    },
+    {
+      "key": "bx.copy",
+      "en": "click to copy",
+      "ar": "اضغط للنسخ"
+    },
+    {
+      "key": "bx.copied",
+      "en": "copied",
+      "ar": "تم النسخ"
+    },
+    {
+      "key": "bx.versions",
+      "en": "Logo versions",
+      "ar": "نسخ الشعار"
+    },
+    {
+      "key": "bx.apps",
+      "en": "In the real world",
+      "ar": "على أرض الواقع"
+    },
+    {
+      "key": "bx.drag",
+      "en": "drag →",
+      "ar": "← اسحب"
+    },
+    {
+      "key": "bx.brief",
+      "en": "The brief",
+      "ar": "المطلوب"
+    },
+    {
+      "key": "brand.details",
+      "en": "Some Details",
+      "ar": "تفاصيل"
+    },
+    {
+      "key": "print.title",
+      "en": "Print & Interactive Files",
+      "ar": "مطبوعات وملفات تفاعلية"
+    },
+    {
+      "key": "print.hint",
+      "en": "drag the corner or click to flip · links inside interactive files work",
+      "ar": "اسحب طرف الصفحة أو اضغط للتقليب · الروابط داخل الملفات التفاعلية تعمل"
+    },
+    {
+      "key": "print.pick",
+      "en": "pick a file from the shelf",
+      "ar": "اختر ملفاً من الرف"
+    },
+    {
+      "key": "print.interactive",
+      "en": "interactive",
+      "ar": "تفاعلي"
+    },
+    {
+      "key": "store.note",
+      "en": "Everything the guest sees inside the restaurant: the wall artwork, the offers roll-up, the column wrap and the outdoor menu board.",
+      "ar": "كل ما يراه الضيف داخل المطعم: جدارية الحائط، ورول أب العروض، وتغليف العمود، ولوحة المنيو الخارجية."
+    },
+    {
+      "key": "store.wall",
+      "en": "Wall graphic · 580 × 280 cm",
+      "ar": "جدارية الحائط · 580 × 280 سم"
+    },
+    {
+      "key": "store.rollup",
+      "en": "Offers roll-up",
+      "ar": "رول أب العروض"
+    },
+    {
+      "key": "store.column",
+      "en": "Column wrap · 115 × 280 cm",
+      "ar": "تغليف العمود · 115 × 280 سم"
+    },
+    {
+      "key": "store.outdoor",
+      "en": "Outdoor menu board",
+      "ar": "لوحة المنيو الخارجية"
+    },
+    {
+      "key": "ui.title",
+      "en": "Web & UI",
+      "ar": "مواقع وواجهات"
+    },
+    {
+      "key": "ui.hint",
+      "en": "hover (or swipe inside) the page to scroll it",
+      "ar": "مرّر المؤشر فوق الصفحة (أو اسحب داخلها) لاستعراضها"
+    },
+    {
+      "key": "ui.visit",
+      "en": "visit the live site",
+      "ar": "زيارة الموقع"
+    },
+    {
+      "key": "workshop.title",
+      "en": "The Saudi Culture Workshop",
+      "ar": "ورشة فهم الثقافة السعودية"
+    },
+    {
+      "key": "workshop.p",
+      "en": "I created a workshop series — \"Al Drous Al Wafeiyah li Fahm Al Dawla Al Saudia\" — that teaches Egyptian marketing teams Saudi culture, traditions and social norms, so they can manage and market Saudi projects from Egypt with real understanding.",
+      "ar": "أعددت سلسلة ورش عمل بعنوان \"الدروس الوافية لفهم الدولة السعودية\" لتعريف فرق التسويق المصرية بالثقافة والعادات السعودية، ليتمكّنوا من إدارة المشاريع السعودية وتسويقها بفهم حقيقي."
+    },
+    {
+      "key": "contact.title",
+      "en": "Thank You",
+      "ar": "شكراً لك"
+    },
+    {
+      "key": "contact.p",
+      "en": "Got a brand, a campaign, or a team that needs a creative lead? Let's talk.",
+      "ar": "لديك علامة تجارية أو حملة أو فريق يحتاج إلى قائد إبداعي؟ لنتحدث."
+    },
+    {
+      "key": "contact.cta",
+      "en": "connect with me",
+      "ar": "تواصل معي"
+    },
+    {
+      "key": "contact.wa",
+      "en": "Chat with me on WhatsApp",
+      "ar": "تواصل معي عبر واتساب"
+    },
+    {
+      "key": "skip.next",
+      "en": "Skip to next section",
+      "ar": "انتقل إلى القسم التالي"
+    },
+    {
+      "key": "skip.short",
+      "en": "Next section",
+      "ar": "القسم التالي"
+    },
+    {
+      "key": "nav.cv",
+      "en": "CV",
+      "ar": "السيرة الذاتية"
+    },
+    {
+      "key": "nav.pdf",
+      "en": "Portfolio PDF",
+      "ar": "البورتفوليو PDF"
+    },
+    {
+      "key": "nav.dl",
+      "en": "Downloads",
+      "ar": "التحميلات"
+    },
+    {
+      "key": "dl.cv",
+      "en": "Download my CV",
+      "ar": "حمّل سيرتي الذاتية"
+    },
+    {
+      "key": "dl.pdf",
+      "en": "Download the offline portfolio (PDF)",
+      "ar": "حمّل البورتفوليو بصيغة PDF"
+    },
+    {
+      "key": "collab.kicker",
+      "en": "Open to collaboration",
+      "ar": "فرصة للتعاون"
+    },
+    {
+      "key": "collab.title",
+      "en": "Let's work together",
+      "ar": "لنعمل معاً"
+    },
+    {
+      "key": "collab.p",
+      "en": "Got a brand, a campaign or a team that needs a creative lead? I'm open to new projects and long-term collaborations.",
+      "ar": "لديك علامة تجارية أو حملة أو فريق يحتاج إلى قائد إبداعي؟ أنا متاح لمشاريع جديدة وشراكات طويلة المدى."
+    },
+    {
+      "key": "collab.cta",
+      "en": "Let's talk",
+      "ar": "لنتحدث"
+    },
+    {
+      "key": "collab.later",
+      "en": "Maybe later",
+      "ar": "لاحقاً"
+    },
+    {
+      "key": "client",
+      "en": "Client:",
+      "ar": "العميل:"
+    },
+    {
+      "key": "sound.on",
+      "en": "sound on",
+      "ar": "الصوت مفعّل"
+    },
+    {
+      "key": "sound.off",
+      "en": "sound off",
+      "ar": "الصوت متوقف"
+    },
+    {
+      "key": "lang",
+      "en": "عربي",
+      "ar": "EN"
+    },
+    {
+      "key": "protect",
+      "en": "© Yousef Ahmad (JtcL1) — work shown for portfolio purposes only.",
+      "ar": "© يوسف أحمد (JtcL1) — الأعمال معروضة لأغراض البورتفوليو فقط."
+    }
+  ]
+}
