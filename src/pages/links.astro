@@ -2,10 +2,12 @@
 // Link-in-bio page (jtcl1.com/links). Everything here comes from src/cms/links.json, edited in /admin → "Links page".
 import L from "../cms/links.json";
 import { settings } from "../data/content.js";
+import cmsCss from "../data/styles.js";
+import { T, I, IMG } from "../data/cms-attr.js";
 
 const P = L.profile;
 const th = L.theme || {};
-const links = (L.links || []).filter((l) => l.enabled !== false && l.url);
+const links = (L.links || []).map((l, idx) => ({ ...l, idx })).filter((l) => l.enabled !== false && l.url);
 const socials = (L.socials || []).filter((s) => s.url);
 const ar = (L.default_lang || "ar") === "ar";
 
@@ -55,6 +57,7 @@ const cfToken = settings.analytics?.cloudflare_token || "";
   <link href="https://fonts.googleapis.com/css2?family=Marhey:wght@400;700&display=swap" rel="stylesheet" />
   <script is:inline>try { const l = localStorage.getItem("lang"); if (l) { document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr"; } } catch (e) {}</script>
   {cfToken && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })}></script>}
+  <style is:inline id="cms-styles" set:html={cmsCss}></style>
 </head>
 <body class={`p-${th.preset || "sketch"} b-${th.button_style || "sketch"} f-${th.font || "hand"}${th.doodles === false ? "" : " doodles"}`} style={vars}>
   {th.doodles !== false && (
@@ -68,18 +71,18 @@ const cfToken = settings.analytics?.cloudflare_token || "";
 
   <main class="wrap">
     <header class="head">
-      <div class="avatar"><img src={P.avatar} alt={P.name} /><svg class="ring" viewBox="0 0 300 100" preserveAspectRatio="none"><path d={RING} /></svg></div>
-      <h1 class="name">{P.name} <span class="handle">({P.handle})</span></h1>
-      <div class="title" data-en={P.title_en} data-ar={P.title_ar}>{ar ? P.title_ar : P.title_en}</div>
-      <p class="bio" data-en={P.bio_en} data-ar={P.bio_ar}>{ar ? P.bio_ar : P.bio_en}</p>
+      <div class="avatar"><img src={P.avatar} alt={P.name} {...IMG("links", "profile", "avatar")} /><svg class="ring" viewBox="0 0 300 100" preserveAspectRatio="none"><path d={RING} /></svg></div>
+      <h1 class="name"><span {...T("links", "profile", "name")}>{P.name}</span> <span class="handle">(<span {...T("links", "profile", "handle")}>{P.handle}</span>)</span></h1>
+      <div class="title" data-en={P.title_en} data-ar={P.title_ar} {...T("links", "profile", "title_en", "title_ar")}>{ar ? P.title_ar : P.title_en}</div>
+      <p class="bio" data-en={P.bio_en} data-ar={P.bio_ar} {...T("links", "profile", "bio_en", "bio_ar")}>{ar ? P.bio_ar : P.bio_en}</p>
     </header>
 
     <nav class="links">
       {links.map((l, i) => (
-        <div class={`row${l.highlight ? " hi" : ""}`} style={`--i:${i}`}>
+        <div class={`row${l.highlight ? " hi" : ""}`} style={`--i:${i}`} {...I("links", `links.${l.idx}`, "link")}>
           <a class="btn" href={l.url} target={/^https?:/.test(l.url) ? "_blank" : undefined} rel="noopener" {...(/\.pdf$/i.test(l.url) ? { download: "" } : {})}>
             <span class="ic" set:html={icon(l.icon)} />
-            <span class="lbl" data-en={l.label_en} data-ar={l.label_ar || l.label_en}>{ar ? (l.label_ar || l.label_en) : l.label_en}</span>
+            <span class="lbl" data-en={l.label_en} data-ar={l.label_ar || l.label_en} {...T("links", `links.${l.idx}`, "label_en", "label_ar")}>{ar ? (l.label_ar || l.label_en) : l.label_en}</span>
           </a>
           {th.show_qr !== false && <button class="qr-mini" data-url={l.url} data-label={l.label_en} aria-label="QR code" set:html={QR_ICON} />}
         </div>
@@ -136,6 +139,8 @@ const cfToken = settings.analytics?.cloudflare_token || "";
       track(/\.pdf$/i.test(a.getAttribute("href")) ? (/cv/i.test(a.getAttribute("href")) ? "cv_download" : "pdf_download") : "link:" + l.slice(0, 50));
     }));
     $("#lang").addEventListener("click", () => setLang(root.lang === "ar" ? "en" : "ar"));
+    // hooks for the visual editor (/admin)
+    (window as any).__site = { applyLang: setLang, get lang() { return root.lang; }, relayout() {} };
 
     /* ---------- QR generator ---------- */
     const cfg = Object.assign({ foreground: "#000000", background: "#ffffff", logo: true }, window.__QR || {});

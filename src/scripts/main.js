@@ -6,6 +6,8 @@ import { PageFlip } from "page-flip";
 gsap.registerPlugin(ScrollTrigger);
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+// opened inside the visual editor (/admin): no popup, no copy protection, no analytics
+const EDIT = /[?&]jt-edit=1/.test(location.search);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (reduced) document.documentElement.classList.add("reduced");
 
@@ -50,7 +52,7 @@ document.addEventListener("click", (e) => { const el = e.target.closest("[data-s
 document.addEventListener("mouseover", (e) => { if (e.target.closest(".post, .browser, .tool, .client-btn, .cta")) Sfx.on && !e.target.closest(".post, .browser, .tool, .client-btn, .cta").dataset.h && (Sfx.tick()); }, { passive: true });
 
 /* ================= PROTECTION (deterrents) ================= */
-document.addEventListener("contextmenu", (e) => { if (e.target.closest("img, .protect, .flipbook, .lb")) e.preventDefault(); });
+if (!EDIT) document.addEventListener("contextmenu", (e) => { if (e.target.closest("img, .protect, .flipbook, .lb")) e.preventDefault(); });
 document.addEventListener("dragstart", (e) => { if (e.target.closest("img, .protect")) e.preventDefault(); });
 document.addEventListener("keydown", (e) => {
   const k = e.key.toLowerCase();
@@ -80,6 +82,8 @@ function applyLang(l) {
 }
 let walkReady = false;
 $("#lang").addEventListener("click", () => { Sfx.flip(); applyLang(lang === "en" ? "ar" : "en"); });
+// hooks for the visual editor: switch language and re-measure the walking sections after edits
+window.__site = { applyLang: (l) => applyLang(l), get lang() { return lang; }, relayout: () => (walkReady ? setupJourney() : ScrollTrigger.refresh()) };
 
 /* ================= SMOOTH SCROLL + PROGRESS ================= */
 let lenis;
@@ -452,7 +456,7 @@ lb.addEventListener("click", (e) => { if (e.target === lb) closeLB(); });
 addEventListener("keydown", (e) => { if (!lb.classList.contains("open")) return; if (e.key === "Escape") closeLB(); if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
 
 /* ================= EVENT COUNTS for /admin/insights (no cookies, no personal data) ================= */
-const track = (e) => { try { navigator.sendBeacon?.("/api/track", e); } catch {} };
+const track = (e) => { if (EDIT) return; try { navigator.sendBeacon?.("/api/track", e); } catch {} };
 document.addEventListener("click", (ev) => {
   const a = ev.target.closest("a[download], .jump.next, .collab-act .cta, .see-all, a[href*='wa.me']");
   if (!a) return;
@@ -475,7 +479,7 @@ document.addEventListener("click", (ev) => {
 /* ================= "Let's work together" pop-up =================
    first after 25s, then again 3 min after each close; max 3 times per visit; never again once they click "let's talk" */
 (() => {
-  const pop = $(".collab"); if (!pop) return;
+  const pop = $(".collab"); if (!pop || EDIT) return;
   const P = window.__POPUP || {}; // timings come from the dashboard (Settings → Popup)
   if (P.enabled === false) return;
   const FIRST = (P.first_seconds ?? 25) * 1000, AGAIN = (P.again_minutes ?? 3) * 60000, LATER = (P.later_minutes ?? 5) * 60000, MAX = P.max_per_visit ?? 3;
@@ -500,5 +504,5 @@ document.addEventListener("click", (ev) => {
 })();
 
 /* ================= NAV active state ================= */
-$$("section[id]").forEach((s) => ScrollTrigger.create({ trigger: s, start: "top 50%", end: "bottom 50%", onToggle: (st) => { if (st.isActive) $$(".topbar nav a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + s.id)); } }));
+$$("section[id]").forEach((s) => ScrollTrigger.create({ trigger: s, start: "top 50%", end: "bottom 50%", onToggle: (st) => { if (st.isActive) $$(".topbar nav a, .catbar a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + s.id)); } }));
 ScrollTrigger.refresh();

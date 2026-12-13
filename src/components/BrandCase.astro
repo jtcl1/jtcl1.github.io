@@ -1,19 +1,23 @@
 ---
 // Interactive brand case study: hero → idea (doodle notes on the logo) → palette → versions → applications strip → role.
-const { c, role, about, slug } = Astro.props;
+// data-cms* attributes let the visual editor (/admin) edit each piece in src/cms/brands.json (brands.<bi>).
+import brandsFile from "../cms/brands.json";
+import { T, I, IMG } from "../data/cms-attr.js";
+const { c, slug, bi } = Astro.props;
+const raw = brandsFile.brands[bi] || {};
+const bp = `brands.${bi}`;
 const light = (h) => { const n = parseInt(h.slice(1), 16); return ((n >> 16) * 0.299 + ((n >> 8) & 255) * 0.587 + (n & 255) * 0.114) > 160; };
 // hero stripes: the two brand colours that differ from the hero background
 const [stripeA, stripeB] = c.colors.map((x) => x.hex).filter((h) => h.toLowerCase() !== c.hero.toLowerCase() && !(light(h) && light(c.hero))).concat(["#ffffff", "#ffffff"]);
 const RING = "M6,52 C2,22 70,4 150,6 C232,8 296,22 294,48 C292,76 220,94 146,92 C70,90 8,78 10,50 C12,26 90,12 160,12";
 ---
-<article class="bx" data-bx={slug} style={`--c1:${stripeA};--c2:${stripeB};--hero:${c.hero};--hero-ink:${c.ink || "#fff"};--icf:${light(c.hero) ? "none" : "invert(1)"}`}>
+<article class="bx" data-bx={slug} style={`--c1:${stripeA};--c2:${stripeB};--hero:${c.hero};--hero-ink:${c.ink || "#fff"};--icf:${light(c.hero) ? "none" : "invert(1)"}`} {...I("brands", bp, "brand")}>
   <!-- 1. hero -->
   <div class="bx-hero">
-    <div class="bx-stripes" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="bx-hero-in">
       <div class="bx-client"><img src="/doodles/icon-shop.png" alt="" /><span data-i18n="client">Client:</span></div>
-      <img class="bx-logo" src={c.heroLogo || c.logo} alt={c.name.en} />
-      <p class="bx-tag" data-en={c.tag.en} data-ar={c.tag.ar}>{c.tag.en}</p>
+      <img class="bx-logo" src={c.heroLogo || c.logo} alt={c.name.en} {...IMG("brands", bp, c.heroLogo ? "heroLogo" : "logo")} />
+      <p class="bx-tag" data-en={c.tag.en} data-ar={c.tag.ar} {...T("brands", bp, "tag_en", "tag_ar")}>{c.tag.en}</p>
     </div>
     <div class="bx-scroll" aria-hidden="true">↓</div>
   </div>
@@ -21,9 +25,9 @@ const RING = "M6,52 C2,22 70,4 150,6 C232,8 296,22 294,48 C292,76 220,94 146,92 
   <!-- 2. the idea: notes pinned on the logo -->
   <div class="bx-idea">
     <h3 class="bx-h"><span data-i18n="bx.idea">The idea</span></h3>
-    <p class="bx-lead" data-en={c.idea.en} data-ar={c.idea.ar}>{c.idea.en}</p>
+    <p class="bx-lead" data-en={c.idea.en} data-ar={c.idea.ar} {...T("brands", bp, "idea_en", "idea_ar")}>{c.idea.en}</p>
     <div class="bx-anatomy"><div class="stage">
-      <img src={c.logo} alt="" />
+      <img src={c.logo} alt="" {...IMG("brands", bp, "logo")} />
       <svg class="bx-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         {c.notes.map((n, i) => {
           const mx = (n.x + n.lx) / 2, my = Math.min(n.y, n.ly) - 6;
@@ -33,10 +37,10 @@ const RING = "M6,52 C2,22 70,4 150,6 C232,8 296,22 294,48 C292,76 220,94 146,92 
       {c.notes.map((n, i) => (
         <>
           <i class="bx-dot" style={`left:${n.x}%;top:${n.y}%;--i:${i}`} data-n={i + 1}></i>
-          <span class={`bx-label ${n.align || "left"}`} style={`left:${n.lx}%;top:${n.ly}%;--i:${i}`} data-en={n.en} data-ar={n.ar}>{n.en}</span>
+          <span class={`bx-label ${n.align || "left"}`} style={`left:${n.lx}%;top:${n.ly}%;--i:${i}`} data-en={n.en} data-ar={n.ar} {...I("brands", `${bp}.notes.${i}`, "note")} {...T("brands", `${bp}.notes.${i}`, "en", "ar")}>{n.en}</span>
         </>
       ))}    </div>
-      <ol class="bx-legend">{c.notes.map((n) => <li data-en={n.en} data-ar={n.ar}>{n.en}</li>)}</ol>
+      <ol class="bx-legend">{c.notes.map((n, i) => <li data-en={n.en} data-ar={n.ar} {...T("brands", `${bp}.notes.${i}`, "en", "ar")}>{n.en}</li>)}</ol>
     </div>
   </div>
 
@@ -44,10 +48,10 @@ const RING = "M6,52 C2,22 70,4 150,6 C232,8 296,22 294,48 C292,76 220,94 146,92 
   <div class="bx-palette">
     <h3 class="bx-h"><span data-i18n="bx.colors">Colors</span> <small data-i18n="bx.copy">click to copy</small></h3>
     <div class="bx-swatches">
-      {c.colors.map((col) => (
-        <button class="bx-sw" style={`--sw:${col.hex}`} data-hex={col.hex} data-light={light(col.hex) ? "1" : undefined} data-sfx="pop">
-          <span class="nm" data-en={col.en} data-ar={col.ar}>{col.en}</span>
-          <span class="hx">{col.hex}</span>
+      {c.colors.map((col, i) => (
+        <button class="bx-sw" style={`--sw:${col.hex}`} data-hex={col.hex} data-light={light(col.hex) ? "1" : undefined} data-sfx="pop" {...I("brands", `${bp}.colors.${i}`, "color")}>
+          <span class="nm" data-en={col.en} data-ar={col.ar} {...T("brands", `${bp}.colors.${i}`, "en", "ar")}>{col.en}</span>
+          <span class="hx" {...T("brands", `${bp}.colors.${i}`, "hex")}>{col.hex}</span>
         </button>
       ))}
     </div>
@@ -57,7 +61,7 @@ const RING = "M6,52 C2,22 70,4 150,6 C232,8 296,22 294,48 C292,76 220,94 146,92 
   <div class="bx-versions">
     <h3 class="bx-h"><span data-i18n="bx.versions">Logo versions</span></h3>
     <div class="bx-vgrid">
-      {c.versions.map((v) => <div class="protect" data-lb={`bx-${slug}`} data-src={v}><img loading="lazy" src={v} alt="" /></div>)}
+      {c.versions.map((v, i) => <div class="protect" data-lb={`bx-${slug}`} data-src={v} {...I("brands", `${bp}.versions.${i}`, "version")} {...IMG("brands", `${bp}.versions.${i}`)}><img loading="lazy" src={v} alt="" /></div>)}
     </div>
   </div>
 
@@ -66,9 +70,9 @@ const RING = "M6,52 C2,22 70,4 150,6 C232,8 296,22 294,48 C292,76 220,94 146,92 
     <h3 class="bx-h"><span data-i18n="bx.apps">In the real world</span> <small data-i18n="bx.drag">drag →</small></h3>
     <div class="bx-strip" tabindex="0">
       {c.apps.map((a, i) => (
-        <figure class="bx-app" data-lb={`bx-${slug}`} data-src={a}>
+        <figure class="bx-app" data-lb={`bx-${slug}`} data-src={a} {...I("brands", `${bp}.apps.${i}`, "app")} {...IMG("brands", `${bp}.apps.${i}`)}>
           <div class="protect"><img loading="lazy" src={a} alt="" draggable="false" /></div>
-          <figcaption><b>{String(i + 1).padStart(2, "0")}</b> <span data-en={c.appNames.en[i]} data-ar={c.appNames.ar[i]}>{c.appNames.en[i]}</span></figcaption>
+          <figcaption><b>{String(i + 1).padStart(2, "0")}</b> <span data-en={c.appNames.en[i]} data-ar={c.appNames.ar[i]} {...T("brands", `${bp}.apps.${i}`, "en", "ar")}>{c.appNames.en[i]}</span></figcaption>
         </figure>
       ))}
     </div>
@@ -77,25 +81,25 @@ const RING = "M6,52 C2,22 70,4 150,6 C232,8 296,22 294,48 C292,76 220,94 146,92 
   {/* 5b. the identity live in the real world */}
   {c.live && (
     <div class="bx-live">
-      <h3 class="bx-h"><span data-en={c.live.title.en} data-ar={c.live.title.ar}>{c.live.title.en}</span></h3>
+      <h3 class="bx-h"><span data-en={c.live.title.en} data-ar={c.live.title.ar} {...T("brands", `${bp}.live`, "title_en", "title_ar")}>{c.live.title.en}</span></h3>
       <div class="bx-live-top">
-        <p data-en={c.live.text.en} data-ar={c.live.text.ar}>{c.live.text.en}</p>
+        <p data-en={c.live.text.en} data-ar={c.live.text.ar} {...T("brands", `${bp}.live`, "text_en", "text_ar")}>{c.live.text.en}</p>
         <div class="bx-stats">
-          {c.live.stats.map((s) => <div class="st"><b>{s.n}</b><span data-en={s.en} data-ar={s.ar}>{s.en}</span></div>)}
+          {c.live.stats.map((s, i) => <div class="st" {...I("brands", `${bp}.live.stats.${i}`, "stat")}><b {...T("brands", `${bp}.live.stats.${i}`, "n")}>{s.n}</b><span data-en={s.en} data-ar={s.ar} {...T("brands", `${bp}.live.stats.${i}`, "en", "ar")}>{s.en}</span></div>)}
         </div>
       </div>
       <div class="bx-live-grid">
         {c.live.photos.map((p, i) => (
-          <figure class={`lv lv-${i + 1}`} data-lb={`live-${slug}`} data-src={p}>
+          <figure class={`lv lv-${i + 1}`} data-lb={`live-${slug}`} data-src={p} {...I("brands", `${bp}.live.photos.${i}`, "photo")} {...IMG("brands", `${bp}.live.photos.${i}`)}>
             <div class="protect"><img loading="lazy" src={p} alt="" /></div>
-            <figcaption data-en={c.live.captions.en[i]} data-ar={c.live.captions.ar[i]}>{c.live.captions.en[i]}</figcaption>
+            <figcaption data-en={c.live.captions.en[i]} data-ar={c.live.captions.ar[i]} {...T("brands", `${bp}.live.photos.${i}`, "en", "ar")}>{c.live.captions.en[i]}</figcaption>
           </figure>
         ))}
       </div>
       <div class="bx-live-links">
-        {c.live.links.map((l) => <a class="chip" href={l.href} target="_blank" rel="noopener" data-sfx="tick"><span data-en={l.en} data-ar={l.ar}>{l.en}</span> ↗</a>)}
+        {c.live.links.map((l, i) => <a class="chip" href={l.href} target="_blank" rel="noopener" data-sfx="tick" {...I("brands", `${bp}.live.links.${i}`, "link")}><span data-en={l.en} data-ar={l.ar} {...T("brands", `${bp}.live.links.${i}`, "en", "ar")}>{l.en}</span> ↗</a>)}
       </div>
-      <small class="bx-credit" data-en={c.live.credit.en} data-ar={c.live.credit.ar}>{c.live.credit.en}</small>
+      <small class="bx-credit" data-en={c.live.credit.en} data-ar={c.live.credit.ar} {...T("brands", `${bp}.live`, "credit_en", "credit_ar")}>{c.live.credit.en}</small>
     </div>
   )}
 
@@ -103,11 +107,11 @@ const RING = "M6,52 C2,22 70,4 150,6 C232,8 296,22 294,48 C292,76 220,94 146,92 
   <div class="bx-role">
     <div>
       <h3 class="bx-h"><span data-i18n="brand.role">My role</span></h3>
-      <p data-b={`${slug}.role`}>{role}</p>
+      <p data-en={raw.role_en} data-ar={raw.role_ar || raw.role_en} {...T("brands", bp, "role_en", "role_ar")}>{raw.role_en}</p>
     </div>
     <div>
       <h3 class="bx-h"><span data-i18n="bx.brief">The brief</span></h3>
-      <p data-b={`${slug}.about`}>{about}</p>
+      <p data-en={raw.about_en} data-ar={raw.about_ar || raw.about_en} {...T("brands", bp, "about_en", "about_ar")}>{raw.about_en}</p>
     </div>
   </div>
 </article>

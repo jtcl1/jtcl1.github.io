@@ -6,6 +6,7 @@ import Walker from "../components/Walker.astro";
 import BrandCase from "../components/BrandCase.astro";
 import { brandCases } from "../data/brandcases.js";
 import { clients } from "../data/clients.js";
+import { T, I, IMG } from "../data/cms-attr.js";
 
 const en = t.en;
 const D = (n) => `/doodles/${n}`;
@@ -81,12 +82,12 @@ const RING = "M6,52 C2,22 70,4 150,6 C232,8 296,22 294,48 C292,76 220,94 146,92 
       <div class="track">
         <div class="lane"></div>
         {journey.map((j, i) => (
-          <div class={`stop${j.en.now ? " now" : ""}`} style={`--r:${rot(i)}deg`}>
-            <div class="year">{j.year}</div>
+          <div class={`stop${j.en.now ? " now" : ""}`} style={`--r:${rot(i)}deg`} {...I("journey", `stops.${i}`, "stop")}>
+            <div class="year" {...T("journey", `stops.${i}`, "year")}>{j.year}</div>
             <div class="board">
-              <h4 data-j={`${i}.co`}>{j.en.co}</h4>
-              <div class="role" data-j={`${i}.role`}>{j.en.role}</div>
-              <p data-j={`${i}.note`}>{j.en.note}</p>
+              <h4 data-en={j.en.co} data-ar={j.ar.co} {...T("journey", `stops.${i}`, "co_en", "co_ar")}>{j.en.co}</h4>
+              <div class="role" data-en={j.en.role} data-ar={j.ar.role} {...T("journey", `stops.${i}`, "role_en", "role_ar")}>{j.en.role}</div>
+              <p data-en={j.en.note} data-ar={j.ar.note} {...T("journey", `stops.${i}`, "note_en", "note_ar")}>{j.en.note}</p>
             </div>
             <div class="legs"><i></i><i></i></div>
           </div>
@@ -114,27 +115,27 @@ const RING = "M6,52 C2,22 70,4 150,6 C232,8 296,22 294,48 C292,76 220,94 146,92 
         <div class="lane"></div>
         {work.socialCats.map((cat, ci) => (
           <>
-            <div class="cat-stop">
+            <div class="cat-stop" {...I("social", `categories.${ci}`, "cat")}>
               <div class="cat-board" style={`--r:${rot(ci)}deg`}>
                 <small>{String(ci + 1).padStart(2, "0")}</small>
-                <h3 data-en={cat.name} data-ar={cat.nameAr}>{cat.name}</h3>
+                <h3 data-en={cat.name} data-ar={cat.nameAr} {...T("social", `categories.${ci}`, "name", "nameAr")}>{cat.name}</h3>
                 <span class="count">{cat.clients.length} <span data-i18n="social.clients">{en["social.clients"]}</span></span>
               </div>
               <div class="legs"><i></i><i></i></div>
             </div>
-            {cat.clients.map((c) => (
-              <div class="client-stop">
+            {cat.clients.map((c, k) => { const cp = `categories.${ci}.clients.${k}`; return (
+              <div class="client-stop" {...I("social", cp, "client")}>
                 <div class="client-head">
                   <img src={D("icon-shop.png")} alt="" />
                   <span data-i18n="client">{en.client}</span>
-                  <span class="marker name"><span data-en={c.name} data-ar={c.nameAr}>{c.name}</span><svg class="ring" viewBox="0 0 300 100" preserveAspectRatio="none"><path d={RING} /></svg></span>
+                  <span class="marker name"><span data-en={c.name} data-ar={c.nameAr} {...T("social", cp, "name", "nameAr")}>{c.name}</span><svg class="ring" viewBox="0 0 300 100" preserveAspectRatio="none"><path d={RING} /></svg></span>
                 </div>
-                <div class="tag" data-en={c.tag} data-ar={c.tagAr}>{c.tag}</div>
-                {clients[c.slug] && <p class="blurb" data-en={clients[c.slug].project.en} data-ar={clients[c.slug].project.ar}>{clients[c.slug].project.en}</p>}
+                <div class="tag" data-en={c.tag} data-ar={c.tagAr} {...T("social", cp, "tag", "tagAr")}>{c.tag}</div>
+                {clients[c.slug] && <p class="blurb" data-en={clients[c.slug].project.en} data-ar={clients[c.slug].project.ar} {...T("social", cp, "project_en", "project_ar")}>{clients[c.slug].project.en}</p>}
                 <a class="see-all chip" href={`/work/${c.slug}/`} data-sfx="tick"><span data-i18n="social.open">{en["social.open"]}</span> ({c.feed.length + c.stories.length}) <span class="arr">→</span></a>
                 <div class="wall">
                   {(c.carousels || []).map((cr, ck) => (
-                    <figure class="hang carousel" style={`--r:${rot(ck)}deg;--ar:${cr.slides[0].w}/${cr.slides[0].h};--dl:${ck * 0.4}s`}>
+                    <figure class="hang carousel" style={`--r:${rot(ck)}deg;--ar:${cr.slides[0].w}/${cr.slides[0].h};--dl:${ck * 0.4}s`} {...I("social", `${cp}.carousels.${ck}`, "carousel")}>
                       <svg class="string" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M8,30 L50,2 L92,30" /></svg>
                       <i class="nail" aria-hidden="true"></i>
                       <div class="car-row">
@@ -144,8 +145,8 @@ const RING = "M6,52 C2,22 70,4 150,6 C232,8 296,22 294,48 C292,76 220,94 146,92 
                       <div class="car-dots" aria-hidden="true">{cr.slides.map((_, i) => <i class={i === 0 ? "on" : ""}></i>)}</div>
                     </figure>
                   ))}
-                  {[...c.stories.map((p) => ({ ...p, story: true })), ...c.feed].map((p, k) => (
-                    <figure class={`hang${p.story ? " story" : ""}`} style={`--r:${rot(k + ci)}deg;--ar:${p.w}/${p.h};--dl:${(k % 5) * 0.4}s`} data-lb={c.slug} data-src={p.src}>
+                  {[...c.stories.map((p, n) => ({ ...p, story: true, at: `${cp}.stories.${n}` })), ...c.feed.map((p, n) => ({ ...p, at: `${cp}.feed.${n}` }))].map((p, k) => (
+                    <figure class={`hang${p.story ? " story" : ""}`} style={`--r:${rot(k + ci)}deg;--ar:${p.w}/${p.h};--dl:${(k % 5) * 0.4}s`} data-lb={c.slug} data-src={p.src} {...I("social", p.at, p.story ? "story" : "post")} {...IMG("social", p.at)}>
                       <svg class="string" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M8,30 L50,2 L92,30" /></svg>
                       <i class="nail" aria-hidden="true"></i>
                       <div class="frame-in protect"><img data-lazy={p.src} width={p.w} height={p.h} alt={`${c.name} ${p.story ? "story" : "post"} ${k + 1}`} /></div>
@@ -153,7 +154,7 @@ const RING = "M6,52 C2,22 70,4 150,6 C232,8 296,22 294,48 C292,76 220,94 146,92 
                   ))}
                 </div>
               </div>
-            ))}
+            ); })}
           </>
         ))}
         <div class="client-stop" style="width:58vw"></div>
@@ -175,8 +176,8 @@ const RING = "M6,52 C2,22 70,4 150,6 C232,8 296,22 294,48 C292,76 220,94 146,92 
       <div class="ground"></div>
     </section>
     <section id="branding">
-      {work.branding.map((b) => brandCases[b.slug] ? (
-        <BrandCase slug={b.slug} c={brandCases[b.slug]} role={brands[b.slug]?.en.role} about={brands[b.slug]?.en.about} />
+      {work.branding.map((b, bi) => brandCases[b.slug] ? (
+        <BrandCase slug={b.slug} bi={bi} c={brandCases[b.slug]} role={brands[b.slug]?.en.role} about={brands[b.slug]?.en.about} />
       ) : (
         <article class="brand-case">
           <div class="copy reveal">
@@ -214,9 +215,9 @@ const RING = "M6,52 C2,22 70,4 150,6 C232,8 296,22 294,48 C292,76 220,94 146,92 
       <p class="sec-head" style="margin-bottom:26px;color:var(--muted)" data-i18n="print.pick">{en["print.pick"]}</p>
       <div class="bookshelf" role="tablist">
         {work.print.map((m, i) => (
-          <button class={`book${i === 0 ? " active" : ""}`} data-book={m.slug} role="tab" data-sfx="flip">
+          <button class={`book${i === 0 ? " active" : ""}`} data-book={m.slug} role="tab" data-sfx="flip" {...I("print", `books.${i}`, "book")}>
             <span class="cover" style={`--ar:${m.pages[0].w}/${m.pages[0].h}`}><img loading="lazy" src={m.pages[0].src} alt="" /></span>
-            <span class="t" data-en={m.name} data-ar={m.nameAr}>{m.name}</span>
+            <span class="t" data-en={m.name} data-ar={m.nameAr} {...T("print", `books.${i}`, "name", "nameAr")}>{m.name}</span>
             {m.interactive && <span class="badge" data-i18n="print.interactive">{en["print.interactive"]}</span>}
           </button>
         ))}
@@ -244,11 +245,11 @@ const RING = "M6,52 C2,22 70,4 150,6 C232,8 296,22 294,48 C292,76 220,94 146,92 
           </div>
           <p class="store-note" data-i18n="store.note">{en["store.note"]}</p>
           <div class="store-scene">
-            <figure class="st-wall protect" data-lb="shatta-store" data-src={work.store.shatta.wall.src}><img loading="lazy" src={work.store.shatta.wall.src} alt="Wall graphic" /><figcaption data-i18n="store.wall">{en["store.wall"]}</figcaption></figure>
+            <figure class="st-wall protect" data-lb="shatta-store" data-src={work.store.shatta.wall.src} {...IMG("print", "store", "wall")}><img loading="lazy" src={work.store.shatta.wall.src} alt="Wall graphic" /><figcaption data-i18n="store.wall">{en["store.wall"]}</figcaption></figure>
             <div class="st-floor">
-              <figure class="st-rollup" data-lb="shatta-store" data-src={work.store.shatta.rollup.src}><div class="bar"></div><div class="protect"><img loading="lazy" src={work.store.shatta.rollup.src} alt="Roll-up" /></div><div class="base"></div><figcaption data-i18n="store.rollup">{en["store.rollup"]}</figcaption></figure>
-              <figure class="st-column" data-lb="shatta-store" data-src={work.store.shatta.column.src}><div class="protect"><img loading="lazy" src={work.store.shatta.column.src} alt="Column wrap" /></div><figcaption data-i18n="store.column">{en["store.column"]}</figcaption></figure>
-              <figure class="st-easel" data-lb="shatta-store" data-src={work.store.shatta.outdoor.src}><div class="protect"><img loading="lazy" src={work.store.shatta.outdoor.src} alt="Outdoor menu" /></div><div class="legs"><i></i><i></i></div><figcaption data-i18n="store.outdoor">{en["store.outdoor"]}</figcaption></figure>
+              <figure class="st-rollup" data-lb="shatta-store" data-src={work.store.shatta.rollup.src} {...IMG("print", "store", "rollup")}><div class="bar"></div><div class="protect"><img loading="lazy" src={work.store.shatta.rollup.src} alt="Roll-up" /></div><div class="base"></div><figcaption data-i18n="store.rollup">{en["store.rollup"]}</figcaption></figure>
+              <figure class="st-column" data-lb="shatta-store" data-src={work.store.shatta.column.src} {...IMG("print", "store", "column")}><div class="protect"><img loading="lazy" src={work.store.shatta.column.src} alt="Column wrap" /></div><figcaption data-i18n="store.column">{en["store.column"]}</figcaption></figure>
+              <figure class="st-easel" data-lb="shatta-store" data-src={work.store.shatta.outdoor.src} {...IMG("print", "store", "outdoor")}><div class="protect"><img loading="lazy" src={work.store.shatta.outdoor.src} alt="Outdoor menu" /></div><div class="legs"><i></i><i></i></div><figcaption data-i18n="store.outdoor">{en["store.outdoor"]}</figcaption></figure>
             </div>
           </div>
         </div>
@@ -264,19 +265,19 @@ const RING = "M6,52 C2,22 70,4 150,6 C232,8 296,22 294,48 C292,76 220,94 146,92 
     <section id="ui">
       <p class="sec-head" style="margin-bottom:28px;color:var(--muted)" data-i18n="ui.hint">{en["ui.hint"]}</p>
       <div class="ui-list">
-        {work.ui.map((u) => (
-          <article class="ui-case reveal">
+        {work.ui.map((u, ui) => (
+          <article class="ui-case reveal" {...I("ui", `sites.${ui}`, "site")}>
             <div class="client-head">
               <span data-i18n="client">{en.client}</span>
-              <span class="marker name"><span data-en={u.name} data-ar={u.nameAr}>{u.name}</span><svg class="ring" viewBox="0 0 300 100" preserveAspectRatio="none"><path d={RING} /></svg></span>
-              <span class="tag" data-en={"· " + u.tag} data-ar={"· " + u.tagAr}>· {u.tag}</span>
+              <span class="marker name"><span data-en={u.name} data-ar={u.nameAr} {...T("ui", `sites.${ui}`, "name", "nameAr")}>{u.name}</span><svg class="ring" viewBox="0 0 300 100" preserveAspectRatio="none"><path d={RING} /></svg></span>
+              <span class="tag">· <span data-en={u.tag} data-ar={u.tagAr} {...T("ui", `sites.${ui}`, "tag", "tagAr")}>{u.tag}</span></span>
             </div>
             <div class="ui-devices">
-              <div class="browser" data-lb={`ui-${u.slug}`} data-src={u.src}>
+              <div class="browser" data-lb={`ui-${u.slug}`} data-src={u.src} {...IMG("ui", `sites.${ui}`, "desktop")}>
                 <div class="chrome"><i></i><i></i><i></i><span>{u.url}</span></div>
                 <div class="screen protect"><img loading="lazy" src={u.src} width={u.w} height={u.h} alt={`${u.name} website, desktop`} /></div>
               </div>
-              <div class="browser phone-ui" data-lb={`ui-${u.slug}`} data-src={u.mobile.src}>
+              <div class="browser phone-ui" data-lb={`ui-${u.slug}`} data-src={u.mobile.src} {...IMG("ui", `sites.${ui}`, "mobile")}>
                 <div class="notch"></div>
                 <div class="screen protect"><img loading="lazy" src={u.mobile.src} width={u.mobile.w} height={u.mobile.h} alt={`${u.name} website, mobile`} /></div>
               </div>

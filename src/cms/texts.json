@@ -21,6 +21,26 @@
       "ar": "تواصل"
     },
     {
+      "key": "cat.social",
+      "en": "Social media",
+      "ar": "سوشيال ميديا"
+    },
+    {
+      "key": "cat.branding",
+      "en": "Branding",
+      "ar": "براندنج"
+    },
+    {
+      "key": "cat.print",
+      "en": "Print",
+      "ar": "مطبوعات"
+    },
+    {
+      "key": "cat.ui",
+      "en": "UI / Web",
+      "ar": "واجهات مواقع"
+    },
+    {
       "key": "hero.role",
       "en": "Senior Graphic Designer",
       "ar": "سينيور جرافيك ديزاينر"

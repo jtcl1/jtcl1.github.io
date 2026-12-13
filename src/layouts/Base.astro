@@ -2,6 +2,7 @@
 // Shared page shell: head, fonts, chrome (top bar, birds, cursor, lightbox), i18n data and the main script.
 import "../styles/global.css";
 import { t, journey, brands, settings } from "../data/content.js";
+import cmsCss from "../data/styles.js";
 const { title = "Yousef Ahmad (JtcL1) — Senior Graphic Designer", description = "Portfolio of Yousef Ahmad (JtcL1): brand identities, social media campaigns, print and UI for Saudi & GCC brands.", home = false } = Astro.props;
 const en = t.en;
 const D = (n) => `/doodles/${n}`;
@@ -41,6 +42,8 @@ const brandsJSON = JSON.stringify(brands);
     // set the saved language before first paint so Arabic pages don't flash in English direction
     try { if (localStorage.getItem("lang") === "ar") { document.documentElement.lang = "ar"; document.documentElement.dir = "rtl"; } } catch (e) {}
   </script>
+  <!-- design changes from the visual editor (src/cms/styles.json) -->
+  <style is:inline id="cms-styles" set:html={cmsCss}></style>
 </head>
 <body data-protect={en.protect} class={home ? "is-home" : "is-sub"}>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -67,11 +70,18 @@ const brandsJSON = JSON.stringify(brands);
 
   <header class="topbar">
     <a class="brand" href={home ? "#top" : "/"} aria-label="Home"><img src={D("header-portfolio.svg")} alt="Portfolio" /></a>
+    <!-- work categories: jump straight to a type of work -->
+    <div class="catbar" aria-label="categories">
+      <a href={H("social")} data-i18n="cat.social">{en["cat.social"]}</a>
+      <a href={H("branding")} data-i18n="cat.branding">{en["cat.branding"]}</a>
+      <a href={H("print")} data-i18n="cat.print">{en["cat.print"]}</a>
+      <a href={H("ui")} data-i18n="cat.ui">{en["cat.ui"]}</a>
+    </div>
     <nav>
       <a href={H("work")} data-i18n="nav.work">{en["nav.work"]}</a>
       <a href={H("journey")} class="hide-m" data-i18n="nav.journey">{en["nav.journey"]}</a>
       <a href={H("about")} class="hide-m" data-i18n="nav.about">{en["nav.about"]}</a>
-      <a href={H("contact")} data-i18n="nav.contact">{en["nav.contact"]}</a>
+      <a href="/links/" data-i18n="nav.contact">{en["nav.contact"]}</a>
       <a href={CV} download class="dl-tab hide-m" data-sfx="pop"><span data-i18n="nav.cv">{en["nav.cv"]}</span><i class="dl-ic" aria-hidden="true">↓</i></a>
       <a href={PDF} download class="dl-tab hide-m" data-sfx="pop"><span data-i18n="nav.pdf">{en["nav.pdf"]}</span><i class="dl-ic" aria-hidden="true">↓</i></a>
       <div class="dl-m">
