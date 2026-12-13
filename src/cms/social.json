@@ -1195,6 +1195,58 @@
               "src": "/work/social/al-rakib/04.webp"
             }
           ]
+        },
+        {
+          "slug": "devil-store",
+          "name": "Devil Store",
+          "nameAr": "ديفل ستور",
+          "tag": "Car & bike accessories · KSA",
+          "tagAr": "إكسسوارات سيارات ودراجات · السعودية",
+          "brand_en": "Devil Store is a Saudi online store for car and motorbike accessories, parts and UV printing.",
+          "brand_ar": "ديفل ستور متجر إلكتروني سعودي لإكسسوارات وقطع السيارات والدراجات النارية وطباعة UV.",
+          "project_en": "Bold black-and-red social content: hero product shots, the online store experience, seasonal greetings and matching stories.",
+          "project_ar": "محتوى سوشيال جريء بالأسود والأحمر: لقطات منتجات قوية، وتجربة المتجر الإلكتروني، وتهاني المواسم، مع ستوريز بنفس الهوية.",
+          "carousels": [],
+          "stories": [
+            {
+              "src": "/work/social/devil-store/s01.webp"
+            },
+            {
+              "src": "/work/social/devil-store/s02.webp"
+            },
+            {
+              "src": "/work/social/devil-store/s03.webp"
+            },
+            {
+              "src": "/work/social/devil-store/s04.webp"
+            },
+            {
+              "src": "/work/social/devil-store/s05.webp"
+            },
+            {
+              "src": "/work/social/devil-store/s06.webp"
+            }
+          ],
+          "feed": [
+            {
+              "src": "/work/social/devil-store/01.webp"
+            },
+            {
+              "src": "/work/social/devil-store/02.webp"
+            },
+            {
+              "src": "/work/social/devil-store/03.webp"
+            },
+            {
+              "src": "/work/social/devil-store/04.webp"
+            },
+            {
+              "src": "/work/social/devil-store/05.webp"
+            },
+            {
+              "src": "/work/social/devil-store/06.webp"
+            }
+          ]
         }
       ]
     }

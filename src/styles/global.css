@@ -538,6 +538,31 @@ html[dir="rtl"] .bx-label { direction: rtl; }
 
 /* print / flipbook */
 .flip-wrap { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+
+/* ===== company profiles library: bookcase + the open profile beside it ===== */
+.library { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: clamp(24px, 4vw, 60px); align-items: start; max-width: 1400px; margin: 0 auto; }
+.library .flip-wrap { width: 100%; min-width: 0; margin: 0; }
+.library .client-head { flex-wrap: wrap; justify-content: center; text-align: center; }
+.lib-case { border: 3px solid var(--ink); border-radius: 10px 10px 4px 4px; background: var(--paper-2); box-shadow: 6px 7px 0 var(--ink); padding: 0 14px 10px; position: relative; }
+.lib-case::before, .lib-case::after { content: ""; position: absolute; bottom: -16px; width: 14px; height: 14px; border: 3px solid var(--ink); border-top: 0; background: var(--paper-2); }
+.lib-case::before { left: 18px; } .lib-case::after { right: 18px; }
+.lib-top { text-align: center; font-family: var(--f-display); font-size: 1.5em; padding: 10px 0 6px; border-bottom: 3px solid var(--ink); margin: 0 -14px 6px; background: #fff; border-radius: 7px 7px 0 0; }
+.lib-shelf { position: relative; display: flex; justify-content: space-around; align-items: flex-end; gap: 10px; padding: 26px 6px 16px; min-height: 150px; }
+.lib-board { position: absolute; left: -14px; right: -14px; bottom: 0; height: 12px; border-block: 3px solid var(--ink); background: #fff; }
+.lib-shelf .book { max-width: 48%; }
+.lib-shelf .book .cover { height: auto; width: clamp(110px, 12vw, 140px); }
+.lib-shelf .book .t { font-size: .95em; text-align: center; line-height: 1.15; }
+.lib-shelf .book.active .cover { transform: perspective(600px) rotateY(0) translateY(-10px) scale(1.04); box-shadow: -6px 0 0 var(--ink) inset, 0 0 0 4px var(--red), 6px 8px 0 rgba(0,0,0,.15); }
+@media (max-width: 900px) {
+  .library { grid-template-columns: minmax(0, 1fr); }
+  .library .client-head .name { font-size: 1.25em; }
+  .lib-case { display: flex; overflow-x: auto; padding: 0 0 6px; border-radius: 10px; scrollbar-width: none; }
+  .lib-case::-webkit-scrollbar { display: none; }
+  .lib-case::before, .lib-case::after, .lib-top { display: none; }
+  .lib-shelf { padding: 18px 10px 14px; min-height: 0; flex: none; }
+  .lib-shelf .book { max-width: none; }
+  .lib-board { left: 0; right: 0; }
+}
 .flipbook { width: 100%; filter: drop-shadow(0 20px 30px rgba(0,0,0,.18)); }
 .flip-ctrl { display: flex; gap: 12px; align-items: center; }
 .flip-ctrl .count { min-width: 90px; text-align: center; }

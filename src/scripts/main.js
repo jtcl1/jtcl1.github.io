@@ -371,10 +371,11 @@ $$(".browser").forEach((b) => {
   screen.setAttribute("data-lenis-prevent", ""); // touch: the screen scrolls on its own (no hover on phones)
 });
 
-/* ================= PRINT: bookshelf + interactive flipbook ================= */
-(() => {
-  const dataEl = $("#books-data"), stage = $(".flip-stage");
-  if (!dataEl || !stage) return;
+/* ================= PRINT + COMPANY PROFILES: shelf + interactive flipbook (one per section) ================= */
+$$(".books-data").forEach((dataEl) => {
+  const root = dataEl.closest("section"), stage = $(".flip-stage", root);
+  if (!stage) return;
+  const inLibrary = root.classList.contains("lib-sec"); // the library shows the preview beside the shelves
   const books = JSON.parse(dataEl.textContent);
   const wrap = stage.closest(".flip-wrap"), count = $(".count", wrap), ctrl = $(".flip-ctrl", wrap);
   const [prevBtn, nextBtn] = $$("[data-flip]", wrap);
@@ -430,14 +431,18 @@ $$(".browser").forEach((b) => {
     const nm = $(".bk-name", wrap), tg = $(".bk-tag", wrap);
     nm.dataset.en = b.name; nm.dataset.ar = b.nameAr; nm.textContent = lang === "ar" ? b.nameAr : b.name;
     tg.dataset.en = "· " + b.tag; tg.dataset.ar = "· " + b.tagAr; tg.textContent = lang === "ar" ? tg.dataset.ar : tg.dataset.en;
-    $$(".book").forEach((x) => x.classList.toggle("active", x.dataset.book === b.slug));
+    $$(".book", root).forEach((x) => x.classList.toggle("active", x.dataset.book === b.slug));
     ScrollTrigger.refresh();
   }
   prevBtn.addEventListener("click", () => { if (!pf) return; cur.rtl ? pf.flipNext() : pf.flipPrev(); });
   nextBtn.addEventListener("click", () => { if (!pf) return; cur.rtl ? pf.flipPrev() : pf.flipNext(); });
-  $$(".book").forEach((bt) => bt.addEventListener("click", () => { open(bt.dataset.book); wrap.scrollIntoView({ behavior: "smooth", block: "center" }); }));
+  $$(".book", root).forEach((bt) => bt.addEventListener("click", () => {
+    open(bt.dataset.book);
+    // print: the book opens below the shelf; library: beside it (only phones stack them)
+    if (!inLibrary || innerWidth < 900) wrap.scrollIntoView({ behavior: "smooth", block: "center" });
+  }));
   open(books[0].slug);
-})();
+});
 /* ================= LIGHTBOX ================= */
 const lb = $(".lb"), lbImg = $(".lb img");
 let group = [], idx = 0;

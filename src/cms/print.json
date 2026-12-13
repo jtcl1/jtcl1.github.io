@@ -1,313 +1,6 @@
 {
   "books": [
     {
-      "slug": "adms",
-      "name": "ADMS",
-      "nameAr": "ADMS",
-      "tag": "Company profile · interactive · 39 pages",
-      "tagAr": "بروفايل شركة · تفاعلي · 39 صفحة",
-      "rtl": false,
-      "pages": [
-        {
-          "src": "/work/print/adms/01.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/02.webp",
-          "links": [
-            {
-              "x": 84.03,
-              "y": 5.8,
-              "w": 12.11,
-              "h": 18.57,
-              "uri": "",
-              "page": 0
-            },
-            {
-              "x": 63.56,
-              "y": 16.75,
-              "w": 15.57,
-              "h": 19.25,
-              "uri": "",
-              "page": 0
-            },
-            {
-              "x": 40.77,
-              "y": 8.91,
-              "w": 12.63,
-              "h": 18.18,
-              "uri": "",
-              "page": 0
-            },
-            {
-              "x": 11.36,
-              "y": 12.71,
-              "w": 19.18,
-              "h": 22.46,
-              "uri": "",
-              "page": 0
-            },
-            {
-              "x": 5.01,
-              "y": 36.84,
-              "w": 19.45,
-              "h": 11.17,
-              "uri": "",
-              "page": 0
-            },
-            {
-              "x": 22.12,
-              "y": 49.79,
-              "w": 20.85,
-              "h": 10.93,
-              "uri": "",
-              "page": 0
-            },
-            {
-              "x": 51.6,
-              "y": 39.93,
-              "w": 13.23,
-              "h": 17.11,
-              "uri": "",
-              "page": 0
-            },
-            {
-              "x": 77.4,
-              "y": 42.66,
-              "w": 15.51,
-              "h": 17.94,
-              "uri": "",
-              "page": 0
-            },
-            {
-              "x": 68.31,
-              "y": 69.87,
-              "w": 23.59,
-              "h": 19.01,
-              "uri": "",
-              "page": 25
-            },
-            {
-              "x": 37.03,
-              "y": 64.64,
-              "w": 19.25,
-              "h": 17.94,
-              "uri": "",
-              "page": 0
-            },
-            {
-              "x": 8.69,
-              "y": 65.47,
-              "w": 18.72,
-              "h": 18.89,
-              "uri": "",
-              "page": 38
-            },
-            {
-              "x": 2.14,
-              "y": 87.22,
-              "w": 14.1,
-              "h": 11.76,
-              "uri": "https://theadms.com/",
-              "page": null
-            }
-          ]
-        },
-        {
-          "src": "/work/print/adms/03.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/04.webp",
-          "links": [
-            {
-              "x": 1.87,
-              "y": 80.45,
-              "w": 15.91,
-              "h": 18.42,
-              "uri": "https://theadms.com/",
-              "page": null
-            }
-          ]
-        },
-        {
-          "src": "/work/print/adms/05.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/06.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/07.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/08.webp",
-          "links": [
-            {
-              "x": 2.21,
-              "y": 80.56,
-              "w": 11.23,
-              "h": 18.89,
-              "uri": "https://theadms.com/",
-              "page": null
-            }
-          ]
-        },
-        {
-          "src": "/work/print/adms/09.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/10.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/11.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/12.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/13.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/14.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/15.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/16.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/17.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/18.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/19.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/20.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/21.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/22.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/23.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/24.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/25.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/26.webp",
-          "links": [
-            {
-              "x": 1.87,
-              "y": 81.99,
-              "w": 11.83,
-              "h": 17.35,
-              "uri": "https://theadms.com/",
-              "page": null
-            }
-          ]
-        },
-        {
-          "src": "/work/print/adms/27.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/28.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/29.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/30.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/31.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/32.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/33.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/34.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/35.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/36.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/37.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/38.webp",
-          "links": []
-        },
-        {
-          "src": "/work/print/adms/39.webp",
-          "links": [
-            {
-              "x": 87.43,
-              "y": 77.83,
-              "w": 11.23,
-              "h": 20.56,
-              "uri": "https://linktr.ee/theadms1",
-              "page": null
-            },
-            {
-              "x": 1.27,
-              "y": 88.05,
-              "w": 31.01,
-              "h": 4.99,
-              "uri": "https://linktr.ee/theadms1",
-              "page": null
-            }
-          ]
-        }
-      ]
-    },
-    {
       "slug": "wahaj-106",
       "name": "Wahaj 106 · Al-Marwa",
       "nameAr": "مشروع وهج 106 · المروة",
@@ -651,6 +344,441 @@
           "links": []
         }
       ]
+    }
+  ],
+  "store": {
+    "wall": "/work/print/shatta-store/wall.webp",
+    "rollup": "/work/print/shatta-store/rollup.webp",
+    "column": "/work/print/shatta-store/column.webp",
+    "outdoor": "/work/print/shatta-store/outdoor.webp"
+  },
+  "profiles": [
+    {
+      "slug": "al-badr",
+      "name": "Al-Badr Al-Sate' Contracting",
+      "nameAr": "شركة البدر الساطع للمقاولات",
+      "tag": "Company profile · 19 pages",
+      "tagAr": "ملف تعريفي · 19 صفحة",
+      "rtl": true,
+      "pages": [
+        {
+          "src": "/work/profiles/al-badr/01.webp",
+          "links": []
+        },
+        {
+          "src": "/work/profiles/al-badr/02.webp",
+          "links": []
+        },
+        {
+          "src": "/work/profiles/al-badr/03.webp",
+          "links": []
+        },
+        {
+          "src": "/work/profiles/al-badr/04.webp",
+          "links": []
+        },
+        {
+          "src": "/work/profiles/al-badr/05.webp",
+          "links": []
+        },
+        {
+          "src": "/work/profiles/al-badr/06.webp",
+          "links": []
+        },
+        {
+          "src": "/work/profiles/al-badr/07.webp",
+          "links": []
+        },
+        {
+          "src": "/work/profiles/al-badr/08.webp",
+          "links": []
+        },
+        {
+          "src": "/work/profiles/al-badr/09.webp",
+          "links": []
+        },
+        {
+          "src": "/work/profiles/al-badr/10.webp",
+          "links": []
+        },
+        {
+          "src": "/work/profiles/al-badr/11.webp",
+          "links": []
+        },
+        {
+          "src": "/work/profiles/al-badr/12.webp",
+          "links": []
+        },
+        {
+          "src": "/work/profiles/al-badr/13.webp",
+          "links": []
+        },
+        {
+          "src": "/work/profiles/al-badr/14.webp",
+          "links": []
+        },
+        {
+          "src": "/work/profiles/al-badr/15.webp",
+          "links": []
+        },
+        {
+          "src": "/work/profiles/al-badr/16.webp",
+          "links": []
+        },
+        {
+          "src": "/work/profiles/al-badr/17.webp",
+          "links": []
+        },
+        {
+          "src": "/work/profiles/al-badr/18.webp",
+          "links": []
+        },
+        {
+          "src": "/work/profiles/al-badr/19.webp",
+          "links": []
+        }
+      ]
+    },
+    {
+      "slug": "devil-store-profile",
+      "name": "Devil Store",
+      "nameAr": "ديفل ستور",
+      "tag": "Company profile · 6 pages",
+      "tagAr": "ملف تعريفي · 6 صفحة",
+      "rtl": true,
+      "pages": [
+        {
+          "src": "/work/profiles/devil-store-profile/01.webp",
+          "links": []
+        },
+        {
+          "src": "/work/profiles/devil-store-profile/02.webp",
+          "links": []
+        },
+        {
+          "src": "/work/profiles/devil-store-profile/03.webp",
+          "links": []
+        },
+        {
+          "src": "/work/profiles/devil-store-profile/04.webp",
+          "links": []
+        },
+        {
+          "src": "/work/profiles/devil-store-profile/05.webp",
+          "links": []
+        },
+        {
+          "src": "/work/profiles/devil-store-profile/06.webp",
+          "links": []
+        }
+      ]
+    },
+    {
+      "slug": "adms",
+      "name": "ADMS",
+      "nameAr": "ADMS",
+      "tag": "Company profile · interactive · 39 pages",
+      "tagAr": "بروفايل شركة · تفاعلي · 39 صفحة",
+      "rtl": false,
+      "pages": [
+        {
+          "src": "/work/print/adms/01.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/02.webp",
+          "links": [
+            {
+              "x": 84.03,
+              "y": 5.8,
+              "w": 12.11,
+              "h": 18.57,
+              "uri": "",
+              "page": 0
+            },
+            {
+              "x": 63.56,
+              "y": 16.75,
+              "w": 15.57,
+              "h": 19.25,
+              "uri": "",
+              "page": 0
+            },
+            {
+              "x": 40.77,
+              "y": 8.91,
+              "w": 12.63,
+              "h": 18.18,
+              "uri": "",
+              "page": 0
+            },
+            {
+              "x": 11.36,
+              "y": 12.71,
+              "w": 19.18,
+              "h": 22.46,
+              "uri": "",
+              "page": 0
+            },
+            {
+              "x": 5.01,
+              "y": 36.84,
+              "w": 19.45,
+              "h": 11.17,
+              "uri": "",
+              "page": 0
+            },
+            {
+              "x": 22.12,
+              "y": 49.79,
+              "w": 20.85,
+              "h": 10.93,
+              "uri": "",
+              "page": 0
+            },
+            {
+              "x": 51.6,
+              "y": 39.93,
+              "w": 13.23,
+              "h": 17.11,
+              "uri": "",
+              "page": 0
+            },
+            {
+              "x": 77.4,
+              "y": 42.66,
+              "w": 15.51,
+              "h": 17.94,
+              "uri": "",
+              "page": 0
+            },
+            {
+              "x": 68.31,
+              "y": 69.87,
+              "w": 23.59,
+              "h": 19.01,
+              "uri": "",
+              "page": 25
+            },
+            {
+              "x": 37.03,
+              "y": 64.64,
+              "w": 19.25,
+              "h": 17.94,
+              "uri": "",
+              "page": 0
+            },
+            {
+              "x": 8.69,
+              "y": 65.47,
+              "w": 18.72,
+              "h": 18.89,
+              "uri": "",
+              "page": 38
+            },
+            {
+              "x": 2.14,
+              "y": 87.22,
+              "w": 14.1,
+              "h": 11.76,
+              "uri": "https://theadms.com/",
+              "page": null
+            }
+          ]
+        },
+        {
+          "src": "/work/print/adms/03.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/04.webp",
+          "links": [
+            {
+              "x": 1.87,
+              "y": 80.45,
+              "w": 15.91,
+              "h": 18.42,
+              "uri": "https://theadms.com/",
+              "page": null
+            }
+          ]
+        },
+        {
+          "src": "/work/print/adms/05.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/06.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/07.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/08.webp",
+          "links": [
+            {
+              "x": 2.21,
+              "y": 80.56,
+              "w": 11.23,
+              "h": 18.89,
+              "uri": "https://theadms.com/",
+              "page": null
+            }
+          ]
+        },
+        {
+          "src": "/work/print/adms/09.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/10.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/11.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/12.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/13.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/14.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/15.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/16.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/17.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/18.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/19.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/20.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/21.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/22.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/23.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/24.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/25.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/26.webp",
+          "links": [
+            {
+              "x": 1.87,
+              "y": 81.99,
+              "w": 11.83,
+              "h": 17.35,
+              "uri": "https://theadms.com/",
+              "page": null
+            }
+          ]
+        },
+        {
+          "src": "/work/print/adms/27.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/28.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/29.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/30.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/31.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/32.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/33.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/34.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/35.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/36.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/37.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/38.webp",
+          "links": []
+        },
+        {
+          "src": "/work/print/adms/39.webp",
+          "links": [
+            {
+              "x": 87.43,
+              "y": 77.83,
+              "w": 11.23,
+              "h": 20.56,
+              "uri": "https://linktr.ee/theadms1",
+              "page": null
+            },
+            {
+              "x": 1.27,
+              "y": 88.05,
+              "w": 31.01,
+              "h": 4.99,
+              "uri": "https://linktr.ee/theadms1",
+              "page": null
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "majaraa",
@@ -719,10 +847,11 @@
       ]
     }
   ],
-  "store": {
-    "wall": "/work/print/shatta-store/wall.webp",
-    "rollup": "/work/print/shatta-store/rollup.webp",
-    "column": "/work/print/shatta-store/column.webp",
-    "outdoor": "/work/print/shatta-store/outdoor.webp"
-  }
+  "rollups": [
+    {
+      "name": "Devil Store",
+      "nameAr": "ديفل ستور",
+      "src": "/work/print/devil-store-rollup.webp"
+    }
+  ]
 }

@@ -253,8 +253,70 @@ const RING = "M6,52 C2,22 70,4 150,6 C232,8 296,22 294,48 C292,76 220,94 146,92 
             </div>
           </div>
         </div>
-      )}      <script type="application/json" id="books-data" set:html={JSON.stringify(work.print)} />
+      )}
+      {work.rollups.length > 0 && (
+        <div class="store reveal">
+          <div class="client-head"><span class="marker name"><span data-i18n="rollup.title">{en["rollup.title"]}</span><svg class="ring" viewBox="0 0 300 100" preserveAspectRatio="none"><path d={RING} /></svg></span></div>
+          <p class="store-note" data-i18n="rollup.note">{en["rollup.note"]}</p>
+          <div class="store-scene rollups">
+            <div class="st-floor">
+              {work.rollups.map((r, i) => (
+                <figure class="st-rollup" data-lb="rollups" data-src={r.src} {...I("print", `rollups.${i}`, "rollup")} {...IMG("print", `rollups.${i}`)}>
+                  <div class="bar"></div><div class="protect"><img loading="lazy" src={r.src} width={r.w} height={r.h} alt={`${r.name} roll-up`} /></div><div class="base"></div>
+                  <figcaption data-en={r.name} data-ar={r.nameAr} {...T("print", `rollups.${i}`, "name", "nameAr")}>{r.name}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+      <script type="application/json" class="books-data" set:html={JSON.stringify(work.print)} />
     </section>
+
+    <!-- COMPANY PROFILES: a library — pick a profile on the shelves, it opens beside them -->
+    {work.profiles.length > 0 && (
+      <>
+        <section class="divider">
+          <div class="sky"><img class="c1" src={D("cloud-d.svg")} alt="" /><img class="c2" src={D("cloud-b.svg")} alt="" /><img class="birds" src={D("birds.svg")} alt="" /></div>
+          <h2 class="display reveal" data-i18n="profiles.title">{en["profiles.title"]}</h2>
+          <div class="ground"></div>
+        </section>
+        <section id="profiles" class="lib-sec">
+          <p class="sec-head" style="margin-bottom:26px;color:var(--muted)" data-i18n="profiles.pick">{en["profiles.pick"]}</p>
+          <div class="library">
+            <div class="lib-case reveal">
+              <div class="lib-top"><span data-i18n="profiles.lib">{en["profiles.lib"]}</span></div>
+              {Array.from({ length: Math.ceil(work.profiles.length / 2) }, (_, r) => work.profiles.slice(r * 2, r * 2 + 2)).map((row, r) => (
+                <div class="lib-shelf">
+                  {row.map((m, k) => { const i = r * 2 + k; return (
+                    <button class={`book${i === 0 ? " active" : ""}`} data-book={m.slug} data-sfx="flip" {...I("print", `profiles.${i}`, "book")}>
+                      <span class="cover" style={`--ar:${m.pages[0].w}/${m.pages[0].h}`}><img loading="lazy" src={m.pages[0].src} alt="" /></span>
+                      <span class="t" data-en={m.name} data-ar={m.nameAr} {...T("print", `profiles.${i}`, "name", "nameAr")}>{m.name}</span>
+                    </button>
+                  ); })}
+                  <div class="lib-board" aria-hidden="true"></div>
+                </div>
+              ))}
+            </div>
+            <div class="flip-wrap">
+              <div class="client-head">
+                <span data-i18n="client">{en.client}</span>
+                <span class="marker name"><span class="bk-name" data-en={work.profiles[0].name} data-ar={work.profiles[0].nameAr}>{work.profiles[0].name}</span><svg class="ring" viewBox="0 0 300 100" preserveAspectRatio="none"><path d={RING} /></svg></span>
+                <span class="tag bk-tag" data-en={"· " + work.profiles[0].tag} data-ar={"· " + work.profiles[0].tagAr}>· {work.profiles[0].tag}</span>
+              </div>
+              <div class="flip-stage protect"></div>
+              <div class="flip-ctrl">
+                <button class="chip" data-flip="prev" data-sfx="tick">←</button>
+                <span class="count">1</span>
+                <button class="chip" data-flip="next" data-sfx="tick">→</button>
+              </div>
+              <small style="color:var(--muted)" data-i18n="print.hint">{en["print.hint"]}</small>
+            </div>
+          </div>
+          <script type="application/json" class="books-data" set:html={JSON.stringify(work.profiles)} />
+        </section>
+      </>
+    )}
 
     <!-- UI -->
     <section class="divider">

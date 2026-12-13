@@ -414,6 +414,36 @@
       "key": "protect",
       "en": "© Yousef Ahmad (JtcL1) — work shown for portfolio purposes only.",
       "ar": "© يوسف أحمد (JtcL1) — الأعمال معروضة لأغراض البورتفوليو فقط."
+    },
+    {
+      "key": "cat.profiles",
+      "en": "Profiles",
+      "ar": "بروفايلات"
+    },
+    {
+      "key": "profiles.title",
+      "en": "Company profiles",
+      "ar": "بروفايلات الشركات"
+    },
+    {
+      "key": "profiles.lib",
+      "en": "The library",
+      "ar": "المكتبة"
+    },
+    {
+      "key": "profiles.pick",
+      "en": "Pick a profile from the shelves — it opens right next to them.",
+      "ar": "اختر بروفايل من الرفوف، ويفتح بجانبها مباشرة."
+    },
+    {
+      "key": "rollup.title",
+      "en": "Roll-up banners",
+      "ar": "رول أب"
+    },
+    {
+      "key": "rollup.note",
+      "en": "Printed stands, shown at real proportions.",
+      "ar": "ستاندات مطبوعة بمقاساتها الحقيقية."
     }
   ]
 }

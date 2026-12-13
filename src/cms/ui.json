@@ -1,6 +1,16 @@
 {
   "sites": [
     {
+      "slug": "devilstore",
+      "name": "Devil Store",
+      "nameAr": "ديفل ستور",
+      "tag": "E-commerce store · KSA",
+      "tagAr": "متجر إلكتروني · السعودية",
+      "url": "devilstore1.com",
+      "desktop": "/work/ui/devilstore-desktop.webp",
+      "mobile": "/work/ui/devilstore-mobile.webp"
+    },
+    {
       "slug": "moringa",
       "name": "Zahrat Al-Yusr Store",
       "nameAr": "متجر مناحل زهرة اليسر",
