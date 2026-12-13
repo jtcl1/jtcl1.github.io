@@ -160,21 +160,14 @@ window.addEventListener("load", () => {
     tl.to(ring, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" });
   }
   tl.to(".loader", { yPercent: -100, duration: 0.8, ease: "power4.inOut", delay: 0.15 })
-    .from(".hero-title", { y: 80, rotate: -4, opacity: 0, duration: 1, ease: "back.out(1.6)" }, "-=0.3")
-    .from(".hero-name > *", { y: 30, opacity: 0, stagger: 0.12, duration: 0.6 }, "-=0.5")
-    .from(".hero-tag", { opacity: 0, y: 20, duration: 0.6 }, "-=0.3")
-    .from(".hero-scene .tree", { scaleY: 0, transformOrigin: "bottom", stagger: 0.1, duration: 0.7, ease: "back.out(2)" }, "-=0.4")
-    .from(".hero-scene .stick", { x: "-60vw", duration: 1.4, ease: "power2.out", onStart: () => { for (let i = 0; i < 6; i++) setTimeout(Sfx.step, i * 200); } }, "-=0.5")
+    .from(".hero-cover", { y: 40, scale: 0.96, opacity: 0, duration: 1.1, ease: "power3.out" }, "-=0.3")
     .add(() => $(".loader")?.remove());
-  // waving arm wiggle
-  gsap.to(".hero-scene .stick", { rotate: 3, yoyo: true, repeat: -1, duration: 0.6, ease: "sine.inOut", transformOrigin: "bottom center", delay: 3 });
 });
-// mouse parallax on the sky
+// the cover is his Portfolio 2025 first page, shown exactly as designed: only a light mouse drift
 const hero = $(".hero");
 hero?.addEventListener("mousemove", (e) => {
   const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
-  $$(".hero .sky img").forEach((el, i) => gsap.to(el, { x: x * (12 + i * 8), y: y * (8 + i * 5), duration: 1 }));
-  gsap.to(".hero-title", { x: x * -14, y: y * -10, duration: 1 });
+  gsap.to(".hero-cover", { x: x * -10, y: y * -6, duration: 1 });
 });
 if ($(".hero")) gsap.to(".hero-stage", { yPercent: 18, opacity: 0.2, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 

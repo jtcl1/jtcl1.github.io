@@ -34,30 +34,10 @@ const LEAVES = VINES.flatMap((v, vi) => Array.from({ length: NLEAF[vi] }, (_, i)
 <Base home>
     <!-- HERO -->
     <section class="hero">
-      <div class="sky">
-        <img class="sun" src={D("sun.png")} alt="" />
-        <img class="c1" src={D("cloud-a.svg")} alt="" />
-        <img class="c2" src={D("cloud-c.svg")} alt="" />
-        <img class="c3" src={D("cloud-d.svg")} alt="" />
-        <img class="birds" src={D("birds.svg")} alt="" />
-      </div>
       <div class="hero-stage">
-        <div class="hero-title" data-anim="title">
-          <img src={D("title-portfolio.svg")} alt="Portfolio" />
-        </div>
-        <div class="hero-name">
-          <img src={D("name-yousef-jtcl1.svg")} alt="Yousef Ahmad (JtcL1)" style="height:1.3em;width:auto" />
-          <span class="pill" data-i18n="hero.role">{en["hero.role"]}</span>
-        </div>
-        <p class="hero-tag" data-i18n="hero.tag">{en["hero.tag"]}</p>
-        <div class="hero-scene">
-          <img class="tree t1" src={D("tree-1.svg")} alt="" />
-          <img class="tree t2" src={D("tree-2.svg")} alt="" />
-          <img class="stick" src={D("stickman-wave.svg")} alt="" />
-          <div class="ground"></div>
-        </div>
+        <h1 class="sr-only">Portfolio — Yousef Ahmad (JtcL1), Senior Graphic Designer</h1>
+        <img class="hero-cover" src={D("hero-cover-1920.webp")} srcset={`${D("hero-cover-1920.webp")} 1920w, ${D("hero-cover.webp")} 3840w`} sizes="100vw" width="1920" height="1080" alt="Portfolio — Yousef Ahmad (JtcL1), Senior Graphic Designer" fetchpriority="high" />
       </div>
-      <div class="scroll-hint" style="position:absolute;bottom:56px;left:0;right:0;z-index:3"><span data-i18n="hero.scroll">{en["hero.scroll"]}</span><i></i></div>
     </section>
 
     <!-- ABOUT -->
