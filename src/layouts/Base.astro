@@ -56,7 +56,17 @@ const brandsJSON = JSON.stringify(brands);
     </div>
   )}
   <div class="progress"></div>
-  <div class="cursor" aria-hidden="true"></div>
+  <!-- cursor: a little stick figure; the raised hand is the pointer tip -->
+  <div class="cursor" aria-hidden="true">
+    <svg viewBox="0 0 40 52"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle class="head" cx="25" cy="13" r="6" fill="#fff" />
+      <path d="M25 19 L25 34" />
+      <path d="M25 23 L5 5" />
+      <path class="arm2" d="M25 23 L33 31" />
+      <path class="leg l1" d="M25 34 L19 47" />
+      <path class="leg l2" d="M25 34 L31 47" />
+    </g><circle class="tip" cx="4" cy="4" r="2.6" /></svg>
+  </div>
   <div class="flock" aria-hidden="true">
     {[
       { top: 9, s: 30, d: 34, dl: 0 }, { top: 14, s: 22, d: 40, dl: -12 }, { top: 22, s: 36, d: 29, dl: -20 },
@@ -70,16 +80,16 @@ const brandsJSON = JSON.stringify(brands);
 
   <header class="topbar">
     <a class="brand" href={home ? "#top" : "/"} aria-label="Home"><img src={D("header-portfolio.svg")} alt="Portfolio" /></a>
-    <!-- work categories: jump straight to a type of work -->
-    <div class="catbar" aria-label="categories">
-      <a href={H("social")} data-i18n="cat.social">{en["cat.social"]}</a>
-      <a href={H("branding")} data-i18n="cat.branding">{en["cat.branding"]}</a>
-      <a href={H("print")} data-i18n="cat.print">{en["cat.print"]}</a>
-      <a href={H("profiles")} data-i18n="cat.profiles">{en["cat.profiles"]}</a>
-      <a href={H("ui")} data-i18n="cat.ui">{en["cat.ui"]}</a>
-    </div>
     <nav>
-      <a href={H("work")} data-i18n="nav.work">{en["nav.work"]}</a>
+      <!-- "Work" opens the work categories (hover on desktop, tap on phones) -->
+      <div class="nav-work">
+        <a href={H("work")} aria-haspopup="true" aria-expanded="false"><span data-i18n="nav.work">{en["nav.work"]}</span><i class="caret" aria-hidden="true">▾</i></a>
+        <div class="work-menu" role="menu">
+          {[["social", "cat.social"], ["branding", "cat.branding"], ["print", "cat.print"], ["profiles", "cat.profiles"], ["ui", "cat.ui"]].map(([id, k], i) => (
+            <a href={H(id)} role="menuitem" data-sfx="tick"><b>{String(i + 1).padStart(2, "0")}</b><span data-i18n={k}>{en[k]}</span></a>
+          ))}
+        </div>
+      </div>
       <a href={H("journey")} class="hide-m" data-i18n="nav.journey">{en["nav.journey"]}</a>
       <a href={H("about")} class="hide-m" data-i18n="nav.about">{en["nav.about"]}</a>
       <a href="/links/" data-i18n="nav.contact">{en["nav.contact"]}</a>

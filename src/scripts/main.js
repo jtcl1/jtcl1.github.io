@@ -101,11 +101,26 @@ $$('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
 gsap.to(".progress", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: true } });
 
 /* ================= CURSOR ================= */
+// a stick figure replaces the mouse pointer (mouse/trackpad only, not inside the dashboard editor)
 const cur = $(".cursor");
-if (cur && matchMedia("(hover: hover)").matches) {
-  const xTo = gsap.quickTo(cur, "x", { duration: 0.25 }), yTo = gsap.quickTo(cur, "y", { duration: 0.25 });
-  addEventListener("mousemove", (e) => { xTo(e.clientX); yTo(e.clientY); }, { passive: true });
-  document.addEventListener("mouseover", (e) => cur.classList.toggle("big", !!e.target.closest("a, button, .post, .browser, .board, .g, .flipbook")));
+if (cur && !EDIT && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  document.documentElement.classList.add("stick-cursor");
+  const xTo = gsap.quickTo(cur, "x", { duration: 0.06 }), yTo = gsap.quickTo(cur, "y", { duration: 0.06 });
+  let still;
+  addEventListener("mousemove", (e) => {
+    xTo(e.clientX); yTo(e.clientY); cur.classList.add("on", "walking");
+    clearTimeout(still); still = setTimeout(() => cur.classList.remove("walking"), 140);
+  }, { passive: true });
+  document.addEventListener("mouseover", (e) => cur.classList.toggle("big", !!e.target.closest("a, button, [data-lb], .book, .browser, .flipbook, .hang, .bx-sw")));
+  document.documentElement.addEventListener("mouseleave", () => cur.classList.remove("on"));
+} else cur?.remove();
+
+// "Work" dropdown on phones: first tap opens the categories, a tap outside closes them
+const navWork = $(".nav-work");
+if (navWork && matchMedia("(hover: none)").matches) {
+  const link = $("a", navWork);
+  link.addEventListener("click", (e) => { if (!navWork.classList.contains("open")) { e.preventDefault(); e.stopImmediatePropagation(); navWork.classList.add("open"); link.setAttribute("aria-expanded", "true"); } }, true);
+  document.addEventListener("click", (e) => { if (!e.target.closest(".nav-work") || e.target.closest(".work-menu a")) { navWork.classList.remove("open"); link.setAttribute("aria-expanded", "false"); } });
 }
 
 /* ================= MARKER RINGS & UNDERLINES ================= */
@@ -509,5 +524,5 @@ document.addEventListener("click", (ev) => {
 })();
 
 /* ================= NAV active state ================= */
-$$("section[id]").forEach((s) => ScrollTrigger.create({ trigger: s, start: "top 50%", end: "bottom 50%", onToggle: (st) => { if (st.isActive) $$(".topbar nav a, .catbar a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + s.id)); } }));
+$$("section[id]").forEach((s) => ScrollTrigger.create({ trigger: s, start: "top 50%", end: "bottom 50%", onToggle: (st) => { if (st.isActive) $$(".topbar nav a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + s.id)); } }));
 ScrollTrigger.refresh();
