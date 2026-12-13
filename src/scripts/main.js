@@ -188,13 +188,9 @@ $$(".divider .display").forEach((el) => {
 
 /* ================= JOURNEY (stick figure walks through the stops) ================= */
 let walkers = [];
-// phones: the social wall is a plain vertical list (clients stacked, designs in a swipe row), not a pinned sideways walk
-const stackMQ = matchMedia("(max-width: 760px)");
-const STACK = stackMQ.matches;
-stackMQ.addEventListener?.("change", () => location.reload()); // crossing the breakpoint (rotating a tablet) rebuilds the page
 function setupJourney() {
   walkers.forEach((w) => { w.scrollTrigger?.kill(); w.kill(); });
-  walkers = (STACK ? [] : $$("[data-walk]")).map(setupWalk).filter(Boolean); // phones: journey + social are plain stacked lists
+  walkers = $$("[data-walk]").map(setupWalk).filter(Boolean);
   ScrollTrigger.sort(); ScrollTrigger.refresh();
 }
 function setupWalk(sec) {
@@ -207,13 +203,15 @@ function setupWalk(sec) {
   gsap.set([legL, legR], { svgOrigin: "50 100" }); gsap.set([armL, armR], { svgOrigin: "50 52" });
   const body = $(".walker svg", sec);
   let lastStep = 0;
+  const isSocial = sec.classList.contains("social-walk");
   const tween = gsap.to(track, {
     x: () => dir * dist(), ease: "none",
+    // runs on every frame of the (smoothed) slide, so names / images keep up after the finger stops
+    onUpdate: isSocial ? () => { stickHeads(sec); loadNear(); } : undefined,
     scrollTrigger: {
       trigger: sec, start: "top top", end: () => "+=" + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1,
       onUpdate: (st) => {
         loadNear();
-        if (sec.classList.contains("social-walk")) stickHeads(sec);
         if (jumping) return; // the jump animation owns the figure while it is in the air
         const ph = (st.progress * dist()) / 45; // one stride every ~140px of travel, whatever the section length
         const s = Math.sin(ph);
@@ -284,7 +282,6 @@ function loadNear() {
   });
 }
 addEventListener("load", loadNear); addEventListener("resize", loadNear);
-if (STACK) addEventListener("scroll", loadNear, { passive: true }); // stacked list: no walk tween to drive the loader
 // fallback: once the page is idle, quietly fetch the rest so fast jumps never land on empty frames
 if (!navigator.connection?.saveData) {
   const mob = innerWidth < 760;

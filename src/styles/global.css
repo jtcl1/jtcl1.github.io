@@ -783,77 +783,6 @@ footer { text-align: center; padding: 30px var(--gutter) 70px; font-size: .8em; 
 .no-js .reveal, .reduced .reveal { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
 
-/* ===== PHONES: social media as a vertical list (no pinned sideways walk) =====
-   each category is a heading, each client a block (name, line, blurb, link) with its designs in a swipe row.
-   main.js skips the walk tween for .social-walk under 760px (STACK). */
-@media (max-width: 760px) {
-  .walk.social-walk { height: auto; overflow: visible; padding: var(--s-6) 0 var(--s-8); }
-  .social-walk .track, html[dir="rtl"] .social-walk .track { position: static; display: block; width: auto; height: auto; padding: 0; transform: none !important; will-change: auto; }
-  .social-walk .lane, .social-walk .walker, .social-walk .walk-bar, .social-walk .walk-note, .social-walk .cat-stop .legs { display: none !important; }
-  .social-walk .track > .client-stop[style*="width"] { display: none; } /* the end-of-walk spacer */
-  .social-walk .cat-stop { height: auto; display: block; padding: var(--s-8) var(--gutter) var(--s-3); text-align: center; }
-  .social-walk .cat-board { display: inline-block; min-width: 0; padding: 12px 22px; box-shadow: 4px 4px 0 var(--red); }
-  .social-walk .cat-board h3 { font-size: 34px; }
-  .social-walk .client-stop { height: auto; display: flex; flex-direction: column; align-items: stretch; gap: var(--s-2); padding: var(--s-6) var(--gutter) 0; }
-  .social-walk .client-stop > :not(.wall) { transform: none; }
-  .social-walk .client-stop .client-head { justify-content: flex-start; }
-  .social-walk .client-stop .blurb { max-width: none; -webkit-line-clamp: 4; }
-  .social-walk .client-stop .see-all { align-self: flex-start; }
-  /* the designs: one swipe row per client, big frames that snap */
-  .social-walk .wall { --row: min(calc(96vw + 22px), 540px); display: grid; grid-auto-flow: column; grid-auto-columns: max-content; grid-template-rows: var(--row);
-    gap: 18px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
-    margin: var(--s-2) calc(-1 * var(--gutter)) 0; padding: 14px var(--gutter) 22px; scroll-padding-inline: var(--gutter); }
-  .social-walk .wall::-webkit-scrollbar { display: none; }
-  .social-walk .wall .hang { scroll-snap-align: start; animation: none; }
-  .social-walk .wall .hang .frame-in { transform: none; box-shadow: 4px 5px 0 rgba(0,0,0,.12); }
-  .social-walk .client-stop + .client-stop { border-top: 2px dashed #e2e2e2; margin-top: var(--s-4); }
-}
-/* phones: the brand cover is a compact card, not a full empty screen */
-@media (max-width: 760px) {
-  .bx-hero { min-height: 0; padding: calc(var(--topbar) + 18px) 0 46px; }
-  .bx-hero-in { gap: 14px; padding: 10px var(--gutter); }
-  .bx-hero .bx-logo { max-height: 42vh; }
-}
-
-/* ===== PHONES: tighter page — no near-empty screens ===== */
-@media (max-width: 760px) {
-  /* section title screens: a title, not a whole screen */
-  .divider { min-height: 0; padding: 72px var(--gutter) 64px; }
-  .divider .display { font-size: clamp(52px, 15vw, 72px); }
-  .divider .sky img { transform: scale(.7); }
-
-  /* journey: a vertical list of signposts (no pinned walk on phones) */
-  .walk.journey { height: auto; overflow: visible; padding: var(--s-7) 0 var(--s-6); }
-  .journey .sec-head { position: static; margin: 0 0 var(--s-5); }
-  .journey .track, html[dir="rtl"] .journey .track { position: static; display: grid; gap: var(--s-6); width: auto; height: auto; padding: 0 var(--gutter); transform: none !important; }
-  .journey .lane, .journey .walker, .journey .walk-bar, .journey .stop .legs, .journey .track > .stop[style*="width"] { display: none !important; }
-  .journey .stop { width: auto; height: auto; padding: 0; align-items: stretch; justify-content: flex-start; }
-  .journey .stop .year { font-size: 44px; margin-bottom: 4px; }
-  .journey .stop .board { width: auto; text-align: start; padding: 14px 16px; box-shadow: 4px 4px 0 rgba(0,0,0,.1); }
-
-  /* brand case studies: compact blocks */
-  .bx { margin-bottom: var(--s-7); }
-  .bx-idea, .bx-palette, .bx-versions, .bx-apps, .bx-live, .bx-role { padding-top: var(--s-6); }
-  .bx-h { font-size: 30px; margin-bottom: var(--s-3); }
-  .bx-lead { margin-bottom: var(--s-3); font-size: 1em; }
-  .bx-anatomy { margin-top: var(--s-3); }
-  .bx-swatches { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; height: auto; }
-  .bx-sw { min-height: 74px; border-radius: 12px; padding: 10px; }
-  .bx-sw .nm { font-size: 17px; }
-  .bx-sw .hx { font-size: .8em; }
-  .bx-vgrid { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .bx-vgrid > div { border-radius: 10px; }
-  .bx-app { width: 78vw; }
-  .bx-strip { padding-bottom: 14px; }
-  .bx-live-grid { grid-auto-rows: 110px; gap: 8px; }
-  .bx-role { gap: var(--s-4); }
-
-  /* other sections */
-  section { padding-block: var(--s-7); }
-  .sec-head { margin-bottom: var(--s-5); }
-  .contact { min-height: 0; padding-block: var(--s-8) 120px; }
-}
-
 /* ===== PHONES: client project pages ===== */
 @media (max-width: 760px) {
   /* carousel: the phone viewer is enough — the strip under it repeated the same slides */
@@ -872,3 +801,19 @@ footer { text-align: center; padding: 30px var(--gutter) 70px; font-size: .8em; 
 }
 /* Arabic: carousel arrows point the way they move (the "next" button sits on the left) */
 html[dir="rtl"] .car-ctrl button { transform: scaleX(-1); }
+
+/* ===== PHONES: the social walk (same idea) with big designs instead of empty space =====
+   the space above (client text) and below (stick figure + buttons) is packed tight, the designs take the rest */
+@media (max-width: 760px) {
+  .social-walk { --floor: 148px; --head: 166px; --row: clamp(210px, calc(100svh - var(--topbar) - var(--head) - var(--floor) - 6px), 560px); }
+  .social-walk .client-stop { gap: 6px; padding-top: calc(var(--topbar) + 8px); }
+  .social-walk .cat-stop { padding-top: calc(var(--topbar) + 8px); }
+  .social-walk .client-stop .client-head .name { font-size: 1.15em; }
+  .social-walk .client-stop .tag { margin-top: -4px; font-size: .82em; }
+  .social-walk .client-stop .blurb { -webkit-line-clamp: 2; font-size: .8em; line-height: 1.4; }
+  .social-walk .client-stop .see-all { min-height: 32px; padding: 0 12px; font-size: .78em; margin-bottom: 2px; }
+  .social-walk .wall { gap: 10px 16px; }
+  .social-walk .lane { bottom: 58px; }
+  .social-walk .walker { width: 50px; bottom: 62px; }
+  .social-walk .cat-stop .legs i { height: 90px; }
+}
