@@ -313,6 +313,58 @@
       "nameAr": "مطاعم وكافيهات",
       "clients": [
         {
+          "slug": "la-cabane",
+          "name": "La Cabane",
+          "nameAr": "لا كابان",
+          "tag": "Tunisian restaurant · Qatar",
+          "tagAr": "مطعم تونسي · قطر",
+          "brand_en": "La Cabane is a Tunisian restaurant in Qatar that brings home-style Tunisian food to the Gulf.",
+          "brand_ar": "لا كابان مطعم تونسي في قطر يقدّم المطبخ التونسي المنزلي لجمهور الخليج.",
+          "project_en": "Food campaigns with Arabic calligraphy and rich, cinematic dish compositions, including a winter storefront concept.",
+          "project_ar": "حملات طعام بخط عربي وتكوينات سينمائية للأطباق، ومنها فكرة الواجهة الشتوية.",
+          "carousels": [],
+          "stories": [
+            {
+              "src": "/work/social/la-cabane/08.webp"
+            },
+            {
+              "src": "/work/social/la-cabane/09.webp"
+            },
+            {
+              "src": "/work/social/la-cabane/10.webp"
+            }
+          ],
+          "feed": [
+            {
+              "src": "/work/social/la-cabane/01.webp"
+            },
+            {
+              "src": "/work/social/la-cabane/02.webp"
+            },
+            {
+              "src": "/work/social/la-cabane/03.webp"
+            },
+            {
+              "src": "/work/social/la-cabane/04.webp"
+            },
+            {
+              "src": "/work/social/la-cabane/05.webp"
+            },
+            {
+              "src": "/work/social/la-cabane/06.webp"
+            },
+            {
+              "src": "/work/social/la-cabane/07.webp"
+            },
+            {
+              "src": "/work/social/la-cabane/11.webp"
+            },
+            {
+              "src": "/work/social/la-cabane/12.webp"
+            }
+          ]
+        },
+        {
           "slug": "space-cup",
           "name": "Space Cup",
           "nameAr": "سبيس كب",
@@ -376,54 +428,44 @@
           ]
         },
         {
-          "slug": "la-cabane",
-          "name": "La Cabane",
-          "nameAr": "لا كابان",
-          "tag": "Tunisian restaurant · Qatar",
-          "tagAr": "مطعم تونسي · قطر",
-          "brand_en": "La Cabane is a Tunisian restaurant in Qatar that brings home-style Tunisian food to the Gulf.",
-          "brand_ar": "لا كابان مطعم تونسي في قطر يقدّم المطبخ التونسي المنزلي لجمهور الخليج.",
-          "project_en": "Food campaigns with Arabic calligraphy and rich, cinematic dish compositions, including a winter storefront concept.",
-          "project_ar": "حملات طعام بخط عربي وتكوينات سينمائية للأطباق، ومنها فكرة الواجهة الشتوية.",
+          "slug": "olive-garden",
+          "name": "Olive Garden",
+          "nameAr": "أوليف جاردن",
+          "tag": "Italian kitchen",
+          "tagAr": "مطبخ إيطالي",
+          "brand_en": "Olive Garden is an Italian kitchen that celebrates sharing meals like family: breadsticks, salads, soups and pasta.",
+          "brand_ar": "أوليف جاردن مطبخ إيطالي يحتفي بمشاركة الطعام مع العائلة: الخبز والسلطات والشوربات والمعكرونة.",
+          "project_en": "Social visuals that adapt the brand's warmth for the region: earthy tones, clean iconography and layouts that feel authentic.",
+          "project_ar": "تصاميم سوشيال ميديا تنقل دفء العلامة إلى المنطقة: ألوان ترابية وأيقونات بسيطة وتنسيق أصيل.",
           "carousels": [],
-          "stories": [
-            {
-              "src": "/work/social/la-cabane/08.webp"
-            },
-            {
-              "src": "/work/social/la-cabane/09.webp"
-            },
-            {
-              "src": "/work/social/la-cabane/10.webp"
-            }
-          ],
+          "stories": [],
           "feed": [
             {
-              "src": "/work/social/la-cabane/01.webp"
+              "src": "/work/social/olive-garden/01.webp"
             },
             {
-              "src": "/work/social/la-cabane/02.webp"
+              "src": "/work/social/olive-garden/02.webp"
             },
             {
-              "src": "/work/social/la-cabane/03.webp"
+              "src": "/work/social/olive-garden/03.webp"
             },
             {
-              "src": "/work/social/la-cabane/04.webp"
+              "src": "/work/social/olive-garden/04.webp"
             },
             {
-              "src": "/work/social/la-cabane/05.webp"
+              "src": "/work/social/olive-garden/05.webp"
             },
             {
-              "src": "/work/social/la-cabane/06.webp"
+              "src": "/work/social/olive-garden/06.webp"
             },
             {
-              "src": "/work/social/la-cabane/07.webp"
+              "src": "/work/social/olive-garden/07.webp"
             },
             {
-              "src": "/work/social/la-cabane/11.webp"
+              "src": "/work/social/olive-garden/08.webp"
             },
             {
-              "src": "/work/social/la-cabane/12.webp"
+              "src": "/work/social/olive-garden/09.webp"
             }
           ]
         },
@@ -480,48 +522,6 @@
               "src": "/work/social/shatta-lemon/13.webp"
             }
           ]
-        },
-        {
-          "slug": "olive-garden",
-          "name": "Olive Garden",
-          "nameAr": "أوليف جاردن",
-          "tag": "Italian kitchen",
-          "tagAr": "مطبخ إيطالي",
-          "brand_en": "Olive Garden is an Italian kitchen that celebrates sharing meals like family: breadsticks, salads, soups and pasta.",
-          "brand_ar": "أوليف جاردن مطبخ إيطالي يحتفي بمشاركة الطعام مع العائلة: الخبز والسلطات والشوربات والمعكرونة.",
-          "project_en": "Social visuals that adapt the brand's warmth for the region: earthy tones, clean iconography and layouts that feel authentic.",
-          "project_ar": "تصاميم سوشيال ميديا تنقل دفء العلامة إلى المنطقة: ألوان ترابية وأيقونات بسيطة وتنسيق أصيل.",
-          "carousels": [],
-          "stories": [],
-          "feed": [
-            {
-              "src": "/work/social/olive-garden/01.webp"
-            },
-            {
-              "src": "/work/social/olive-garden/02.webp"
-            },
-            {
-              "src": "/work/social/olive-garden/03.webp"
-            },
-            {
-              "src": "/work/social/olive-garden/04.webp"
-            },
-            {
-              "src": "/work/social/olive-garden/05.webp"
-            },
-            {
-              "src": "/work/social/olive-garden/06.webp"
-            },
-            {
-              "src": "/work/social/olive-garden/07.webp"
-            },
-            {
-              "src": "/work/social/olive-garden/08.webp"
-            },
-            {
-              "src": "/work/social/olive-garden/09.webp"
-            }
-          ]
         }
       ]
     },
@@ -530,6 +530,45 @@
       "name": "Food Products",
       "nameAr": "منتجات غذائية",
       "clients": [
+        {
+          "slug": "bafak",
+          "name": "Bafak",
+          "nameAr": "بفك",
+          "tag": "Snacks",
+          "tagAr": "سناكس",
+          "brand_en": "Bafak is a snack brand made for every moment of the day.",
+          "brand_ar": "بفك علامة سناكس لكل أوقات اليوم.",
+          "project_en": "When childhood, memories, gatherings, and favorite moments live in a flavor... Bafak is back to bring back those mornings, their warmth, and the joy of remembering—carried with pride and love. Bafak: 40 years strong and still going.",
+          "project_ar": "عندما ترتبط طفولتنا وذكرياتنا وجزء من جمعاتنا وأهم اوقاتنا بنكهة ..\nبفك عاد ليعيد رائحة تلك الصباحات،\nوأجواءها واوقاتها لتعيد لنا الفرحة وذكرياتنا ...\nعاد بفكك بلشرف حامل معه كل ذلك بأيادي محبة وبكل حب\nبفك ... من أربعين عام ومكملين.",
+          "carousels": [],
+          "stories": [],
+          "feed": [
+            {
+              "src": "/work/social/bafak/01.webp"
+            },
+            {
+              "src": "/work/social/bafak/02.webp"
+            },
+            {
+              "src": "/work/social/bafak/03.webp"
+            },
+            {
+              "src": "/work/social/bafak/04.webp"
+            },
+            {
+              "src": "/work/social/bafak/05.webp"
+            },
+            {
+              "src": "/work/social/bafak/06.webp"
+            },
+            {
+              "src": "/work/social/bafak/07.webp"
+            },
+            {
+              "src": "/work/social/bafak/08.webp"
+            }
+          ]
+        },
         {
           "slug": "zahrat-al-yusr",
           "name": "Zahrat Al-Yusr",
@@ -617,45 +656,6 @@
             },
             {
               "src": "/work/social/tanour/07.webp"
-            }
-          ]
-        },
-        {
-          "slug": "bafak",
-          "name": "Bafak",
-          "nameAr": "بفك",
-          "tag": "Snacks",
-          "tagAr": "سناكس",
-          "brand_en": "Bafak is a snack brand made for every moment of the day.",
-          "brand_ar": "بفك علامة سناكس لكل أوقات اليوم.",
-          "project_en": "Campaign visuals with strong Arabic headlines and humour that connect the snack to everyday moments.",
-          "project_ar": "تصاميم حملات بعناوين عربية قوية وروح مرحة تربط المنتج بلحظات اليوم.",
-          "carousels": [],
-          "stories": [],
-          "feed": [
-            {
-              "src": "/work/social/bafak/01.webp"
-            },
-            {
-              "src": "/work/social/bafak/02.webp"
-            },
-            {
-              "src": "/work/social/bafak/03.webp"
-            },
-            {
-              "src": "/work/social/bafak/04.webp"
-            },
-            {
-              "src": "/work/social/bafak/05.webp"
-            },
-            {
-              "src": "/work/social/bafak/06.webp"
-            },
-            {
-              "src": "/work/social/bafak/07.webp"
-            },
-            {
-              "src": "/work/social/bafak/08.webp"
             }
           ]
         }
