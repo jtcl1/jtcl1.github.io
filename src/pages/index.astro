@@ -110,6 +110,7 @@ const LEAVES = VINES.flatMap((v, vi) => Array.from({ length: NLEAF[vi] }, (_, i)
           <div class={`stop${j.en.now ? " now" : ""}`} style={`--r:${rot(i)}deg`} {...I("journey", `stops.${i}`, "stop")}>
             <div class="year" {...T("journey", `stops.${i}`, "year")}>{j.year}</div>
             <div class="board">
+              {j.logo && <img class="co-logo" src={j.logo} width="320" height="320" loading="lazy" alt={j.en.co} />}
               <h4 data-en={j.en.co} data-ar={j.ar.co} {...T("journey", `stops.${i}`, "co_en", "co_ar")}>{j.en.co}</h4>
               <div class="role" data-en={j.en.role} data-ar={j.ar.role} {...T("journey", `stops.${i}`, "role_en", "role_ar")}>{j.en.role}</div>
               <p data-en={j.en.note} data-ar={j.ar.note} {...T("journey", `stops.${i}`, "note_en", "note_ar")}>{j.en.note}</p>

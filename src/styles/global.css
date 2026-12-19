@@ -950,3 +950,7 @@ html[lang="en"] .ms-cap { direction: ltr; }
 .sys-list li:nth-child(even) { transform: rotate(.6deg); } .sys-list li:nth-child(odd) { transform: rotate(-.5deg); }
 .sys-list li:hover { transform: translateY(-2px) rotate(0); }
 .sys-list li::before { content: ""; width: 7px; height: 14px; flex: none; border-right: 3px solid var(--red); border-bottom: 3px solid var(--red); transform: rotate(40deg) translateY(-3px); border-radius: 1px; margin-inline: 3px 4px; }
+
+/* journey: company logo on the sign board (doodle frame, slight tilt) */
+.journey .board .co-logo { display: block; width: clamp(64px, 6vw, 92px); height: auto; aspect-ratio: 1; object-fit: contain; margin: 0 auto 10px; border: 2.5px solid var(--ink); border-radius: 18px 22px 16px 20px; background: #fff; box-shadow: 3px 4px 0 var(--ink); transform: rotate(-3deg); }
+@media (max-width: 760px) { .journey .board .co-logo { position: absolute; top: -20px; inset-inline-end: -12px; width: 46px; margin: 0; border-radius: 12px; box-shadow: 2px 3px 0 var(--ink); transform: rotate(6deg); z-index: 2; } }

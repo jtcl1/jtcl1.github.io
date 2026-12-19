@@ -22,6 +22,7 @@ export const t = {
 
 export const journey = journeyFile.stops.map((s) => ({
   year: String(s.year),
+  logo: s.logo || "",
   en: { co: s.co_en, role: s.role_en, note: s.note_en, ...(s.now ? { now: true } : {}) },
   ar: { co: s.co_ar, role: s.role_ar, note: s.note_ar, ...(s.now ? { now: true } : {}) },
 }));

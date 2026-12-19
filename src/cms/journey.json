@@ -18,7 +18,8 @@
       "note_en": "Creative agency, Mansoura. My first agency desk.",
       "co_ar": "إلينجينيوم",
       "role_ar": "جرافيك ديزاينر",
-      "note_ar": "وكالة إبداعية في المنصورة، وأول تجربة داخل وكالة."
+      "note_ar": "وكالة إبداعية في المنصورة، وأول تجربة داخل وكالة.",
+      "logo": "/work/journey/elingenium.webp"
     },
     {
       "year": "2022",
@@ -28,7 +29,8 @@
       "note_en": "Promoted to lead the design team.",
       "co_ar": "أزرق",
       "role_ar": "سينيور ديزاينر ← قائد فريق",
-      "note_ar": "ترقية لقيادة فريق التصميم."
+      "note_ar": "ترقية لقيادة فريق التصميم.",
+      "logo": "/work/journey/azzrk.webp"
     },
     {
       "year": "2023",
@@ -38,17 +40,8 @@
       "note_en": "Saudi projects from day one.",
       "co_ar": "منافسة",
       "role_ar": "سينيور جرافيك ديزاينر · الرياض (عن بُعد)",
-      "note_ar": "مشاريع سعودية منذ اليوم الأول."
-    },
-    {
-      "year": "2023",
-      "now": false,
-      "co_en": "Design Instructor",
-      "role_en": "Teaching graphic design",
-      "note_en": "Started teaching — 200+ designers trained since.",
-      "co_ar": "مدرّب تصميم",
-      "role_ar": "تدريس الجرافيك ديزاين",
-      "note_ar": "بداية التدريس، وتدريب أكثر من 200 مصمم منذ ذلك الحين."
+      "note_ar": "مشاريع سعودية منذ اليوم الأول.",
+      "logo": "/work/journey/monafasah.webp"
     },
     {
       "year": "2024",
@@ -58,7 +51,8 @@
       "note_en": "Saudi e-commerce platform — on-site, then remote.",
       "co_ar": "تجارتي",
       "role_ar": "سينيور ديزاينر وقائد فريق",
-      "note_ar": "منصة تجارة إلكترونية سعودية، من المكتب ثم عن بُعد."
+      "note_ar": "منصة تجارة إلكترونية سعودية، من المكتب ثم عن بُعد.",
+      "logo": "/work/journey/tjartii.webp"
     },
     {
       "year": "2024",
@@ -68,7 +62,8 @@
       "note_en": "Leading campaigns for Saudi brands.",
       "co_ar": "سترايد ميديا جروب",
       "role_ar": "سينيور ديزاينر وقائد فريق",
-      "note_ar": "قيادة حملات لعلامات تجارية سعودية."
+      "note_ar": "قيادة حملات لعلامات تجارية سعودية.",
+      "logo": "/work/journey/stride.webp"
     },
     {
       "year": "2026",
@@ -78,7 +73,8 @@
       "note_en": "360° marketing agency headquartered in Riyadh. Since Dec 2026 — where I am now.",
       "co_ar": "سمارت ميديا",
       "role_ar": "سينيور جرافيك ديزاينر · عن بُعد",
-      "note_ar": "وكالة تسويق متكاملة 360° مقرها الرياض. منذ ديسمبر 2026، وهي محطتي الحالية."
+      "note_ar": "وكالة تسويق متكاملة 360° مقرها الرياض. منذ ديسمبر 2026، وهي محطتي الحالية.",
+      "logo": "/work/journey/smart-media.webp"
     }
   ]
 }
