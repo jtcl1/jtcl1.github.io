@@ -534,6 +534,26 @@
       "key": "top",
       "en": "Back to top",
       "ar": "لأول الصفحة"
+    },
+    {
+      "key": "recs.title",
+      "en": "What people say",
+      "ar": "قالوا عني"
+    },
+    {
+      "key": "recs.note",
+      "en": "Recommendations from people I've worked with, from my LinkedIn. Tap any card to read it there.",
+      "ar": "توصيات من ناس اشتغلت معاهم، من حسابي على لينكدإن. اضغط على أي كارت لقراءتها هناك."
+    },
+    {
+      "key": "recs.all",
+      "en": "All on LinkedIn",
+      "ar": "كل التوصيات على لينكدإن"
+    },
+    {
+      "key": "social.cats",
+      "en": "Jump to a category",
+      "ar": "انتقل إلى تصنيف"
     }
   ]
 }

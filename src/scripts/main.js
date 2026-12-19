@@ -653,3 +653,20 @@ ScrollTrigger.refresh();
   addEventListener("scroll", update, { passive: true });
   update();
 })();
+
+/* ================= SOCIAL: category chips jump into the walk ================= */
+(() => {
+  const chips = $$(".cat-chips button"), sec = $(".social-walk"); if (!chips.length || !sec) return;
+  chips.forEach((b) => b.addEventListener("click", () => {
+    const stop = $$(".cat-stop", sec)[+b.dataset.cat]; if (!stop) return;
+    const st = socialTween?.scrollTrigger;
+    if (!st) { stop.scrollIntoView({ behavior: "smooth" }); return; }
+    // same maths as the client jumps: where the track must be for this board to sit near the walker
+    const track = $(".track", sec), W = innerWidth, rtl = document.documentElement.dir === "rtl", sign = rtl ? 1 : -1;
+    const dist = st.end - st.start, x = gsap.getProperty(track, "x"), want = W < 760 ? 0.1 * W : 0.3 * W, r = stop.getBoundingClientRect();
+    const nx = x + (rtl ? (W - want) - r.right : want - r.left);
+    const y = st.start + gsap.utils.clamp(0, 1, nx / (sign * dist)) * dist + 2;
+    if (lenis) lenis.scrollTo(y, { duration: 1.4, easing: (k) => 1 - Math.pow(1 - k, 3), force: true });
+    else scrollTo({ top: y, behavior: "smooth" });
+  }));
+})();

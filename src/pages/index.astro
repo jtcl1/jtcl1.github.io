@@ -8,6 +8,7 @@ import { brandCases } from "../data/brandcases.js";
 import { clients } from "../data/clients.js";
 import { T, I, IMG } from "../data/cms-attr.js";
 import HERO from "../data/hero.json";
+import RECS from "../cms/recommendations.json";
 
 const en = t.en;
 const D = (n) => `/doodles/${n}`;
@@ -133,6 +134,9 @@ const LEAVES = VINES.flatMap((v, vi) => Array.from({ length: NLEAF[vi] }, (_, i)
     <section class="divider" id="work">
       <div class="sky"><img class="c1" src={D("cloud-b.svg")} alt="" /><img class="moon" src={D("moon.svg")} alt="" /><img class="c2" src={D("cloud-c.svg")} alt="" /><img class="birds" src={D("birds.svg")} alt="" /></div>
       <h2 class="display reveal" data-i18n="social.title">{en["social.title"]}</h2>
+      <nav class="cat-chips reveal" aria-label="Social media categories">
+        {work.socialCats.map((cat, ci) => <button data-cat={ci} data-sfx="tick"><b>{String(ci + 1).padStart(2, "0")}</b> <span data-en={cat.name} data-ar={cat.nameAr}>{cat.name}</span></button>)}
+      </nav>
       <div class="ground"></div>
     </section>
     <section class="walk social-walk" id="social" data-walk>
@@ -152,7 +156,7 @@ const LEAVES = VINES.flatMap((v, vi) => Array.from({ length: NLEAF[vi] }, (_, i)
             {cat.clients.map((c, k) => { const cp = `categories.${ci}.clients.${k}`; return (
               <div class="client-stop" {...I("social", cp, "client")}>
                 <div class="client-head">
-                  <img src={D("icon-shop.png")} alt="" />
+                  {c.logo ? <span class="cl-logo" style={`--lb:${c.logoBg}`}><img src={c.logo} alt={c.name} loading="lazy" /></span> : <img src={D("icon-shop.png")} alt="" />}
                   <span data-i18n="client">{en.client}</span>
                   <span class="marker name"><span data-en={c.name} data-ar={c.nameAr} {...T("social", cp, "name", "nameAr")}>{c.name}</span><svg class="ring" viewBox="0 0 300 100" preserveAspectRatio="none"><path d={RING} /></svg></span>
                 </div>
@@ -479,6 +483,23 @@ const LEAVES = VINES.flatMap((v, vi) => Array.from({ length: NLEAF[vi] }, (_, i)
           {[1, 2, 3].map((n) => <button class="ws-ph reveal" data-lb="workshop" data-src={D(`workshop-${n}.webp`)} data-sfx="pop" aria-label="Workshop photo"><img loading="lazy" src={D(`workshop-${n}.webp`)} alt="" /></button>)}
         </div>
       </div>
+    </section>
+
+    <!-- RECOMMENDATIONS (from his LinkedIn) -->
+    <section class="recs" id="recs">
+      <h2 class="display reveal" data-i18n="recs.title">{en["recs.title"]}</h2>
+      <p class="recs-note reveal" data-i18n="recs.note">{en["recs.note"]}</p>
+      <div class="recs-row">
+        {RECS.items.map((r, i) => (
+          <a class="rec" href={RECS.page} target="_blank" rel="noopener" style={`--r:${rot(i)}deg`} data-sfx="tick">
+            <span class="q" aria-hidden="true">“</span>
+            <p dir="ltr">{r.text}</p>
+            <span class="who">{r.photo ? <img class="av" src={r.photo} width="112" height="112" loading="lazy" alt="" /> : <span class="av ini">{r.name[0]}</span>}<b>{r.name}</b><small dir="ltr">{r.title}</small><small dir="ltr">{r.relation} · {r.date}</small></span>
+            <span class="li" aria-hidden="true">in</span>
+          </a>
+        ))}
+      </div>
+      <a class="chip recs-all" href={RECS.page} target="_blank" rel="noopener" data-sfx="tick"><span data-i18n="recs.all">{en["recs.all"]}</span> ↗</a>
     </section>
 
     <!-- CONTACT -->

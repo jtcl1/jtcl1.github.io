@@ -48,7 +48,9 @@
             {
               "src": "/work/social/code-time/10.webp"
             }
-          ]
+          ],
+          "logo": "/work/clients/code-time.svg",
+          "logoBg": "#000000"
         },
         {
           "slug": "stride",
@@ -182,7 +184,9 @@
             {
               "src": "/work/social/stride/p-08.webp"
             }
-          ]
+          ],
+          "logo": "/work/clients/stride.webp",
+          "logoBg": "#ffffff"
         },
         {
           "slug": "tjartii",
@@ -218,7 +222,9 @@
             {
               "src": "/work/social/tjartii/07.webp"
             }
-          ]
+          ],
+          "logo": "/work/clients/tjartii.webp",
+          "logoBg": "#ffffff"
         },
         {
           "slug": "bayn",
@@ -303,7 +309,9 @@
             {
               "src": "/work/social/hook/12.webp"
             }
-          ]
+          ],
+          "logo": "/work/clients/hook.svg",
+          "logoBg": "#ffffff"
         }
       ]
     },
@@ -362,7 +370,9 @@
             {
               "src": "/work/social/la-cabane/12.webp"
             }
-          ]
+          ],
+          "logo": "/work/clients/la-cabane.svg",
+          "logoBg": "#3b2d24"
         },
         {
           "slug": "space-cup",
@@ -467,7 +477,9 @@
             {
               "src": "/work/social/olive-garden/09.webp"
             }
-          ]
+          ],
+          "logo": "/work/clients/olive-garden.webp",
+          "logoBg": "#ffffff"
         },
         {
           "slug": "shatta-lemon",
@@ -621,7 +633,9 @@
             {
               "src": "/work/social/zahrat-al-yusr/13.webp"
             }
-          ]
+          ],
+          "logo": "/work/clients/zahrat-al-yusr.webp",
+          "logoBg": "#ffffff"
         },
         {
           "slug": "tanour",
@@ -1088,7 +1102,9 @@
             {
               "src": "/work/social/dre-sho/11.webp"
             }
-          ]
+          ],
+          "logo": "/work/clients/dre-sho.svg",
+          "logoBg": "#16a3a8"
         }
       ]
     },

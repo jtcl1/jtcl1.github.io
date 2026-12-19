@@ -12,7 +12,7 @@ const socialCats = social.categories.map((cat) => ({
   clients: (cat.clients || []).map((c) => {
     const feed = list(c.feed), stories = list(c.stories);
     return {
-      slug: c.slug, name: c.name, nameAr: c.nameAr, tag: c.tag, tagAr: c.tagAr,
+      slug: c.slug, name: c.name, nameAr: c.nameAr, tag: c.tag, tagAr: c.tagAr, logo: c.logo || "", logoBg: c.logoBg || "#fff",
       feed, stories, items: [...stories, ...feed],
       carousels: (c.carousels || []).map((cr) => ({ en: cr.en, ar: cr.ar, slides: list(cr.slides) })),
     };

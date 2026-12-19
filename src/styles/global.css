@@ -954,3 +954,32 @@ html[lang="en"] .ms-cap { direction: ltr; }
 /* journey: company logo on the sign board (doodle frame, slight tilt) */
 .journey .board .co-logo { display: block; width: clamp(64px, 6vw, 92px); height: auto; aspect-ratio: 1; object-fit: contain; margin: 0 auto 10px; border: 2.5px solid var(--ink); border-radius: 18px 22px 16px 20px; background: #fff; box-shadow: 3px 4px 0 var(--ink); transform: rotate(-3deg); }
 @media (max-width: 760px) { .journey .board .co-logo { position: absolute; top: -20px; inset-inline-end: -12px; width: 46px; margin: 0; border-radius: 12px; box-shadow: 2px 3px 0 var(--ink); transform: rotate(6deg); z-index: 2; } }
+
+/* social: client logo in place of the shop icon */
+.client-head .cl-logo { flex: none; height: 46px; min-width: 46px; max-width: 140px; display: grid; place-items: center; padding: 6px; background: var(--lb, #fff); border: 2.5px solid var(--ink); border-radius: 12px 14px 10px 13px; box-shadow: 2px 3px 0 var(--ink); transform: rotate(-4deg); overflow: hidden; }
+.client-head .cl-logo img { height: 100%; width: auto; max-width: 100%; object-fit: contain; }
+@media (max-width: 760px) { .client-head .cl-logo { height: 36px; min-width: 36px; max-width: 100px; padding: 4px; border-radius: 9px; } }
+
+/* social: category chips under the section title */
+.cat-chips { position: relative; z-index: 3; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 980px; margin: 18px auto 0; padding: 0 var(--gutter, 16px); }
+.cat-chips button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: #fff; border: 2.5px solid var(--ink); border-radius: 999px; font-weight: 800; box-shadow: 3px 3px 0 var(--ink); transition: transform .2s, background .2s, color .2s; }
+.cat-chips button b { color: var(--red); font-family: var(--f-display); }
+.cat-chips button:hover { transform: translateY(-3px) rotate(-1deg); background: var(--ink); color: #fff; }
+@media (max-width: 760px) { .cat-chips { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 6px; } .cat-chips button { flex: none; padding: 7px 12px; font-size: 14px; } }
+
+/* recommendations: hand-drawn notes in a sideways scroll, each opens LinkedIn */
+.recs { padding-block: clamp(60px, 9vw, 120px); text-align: center; overflow: hidden; }
+.recs .display { font-size: clamp(56px, 9vw, 130px); line-height: 1.15; margin: 0 0 44px; }
+.recs-note { color: var(--muted); max-width: 640px; margin: 6px auto 26px; }
+.recs-row { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 18px max(var(--gutter, 16px), calc((100vw - 1200px) / 2)) 30px; scrollbar-width: thin; text-align: start; }
+.rec { direction: ltr; flex: none; width: min(360px, 82vw); scroll-snap-align: center; position: relative; display: flex; flex-direction: column; gap: 14px; padding: 40px 24px 22px; background: #fff; color: var(--ink); text-decoration: none; border: 3px solid var(--ink); border-radius: 18px 24px 16px 22px; box-shadow: 6px 7px 0 var(--ink); transform: rotate(var(--r)); transition: transform .25s, box-shadow .25s; }
+.rec:hover { transform: rotate(0) translateY(-6px); box-shadow: 8px 11px 0 var(--ink); }
+.rec .q { position: absolute; top: -22px; inset-inline-start: 18px; font: 900 64px/1 Georgia, serif; color: var(--red); background: #fff; padding: 0 6px; }
+.rec p { margin: 0; font-size: 15px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; text-align: left; }
+.rec .who { margin-top: auto; display: grid; grid-template-columns: 52px 1fr; column-gap: 12px; row-gap: 2px; align-items: center; border-top: 2.5px dashed var(--ink); padding-top: 12px; padding-right: 30px; text-align: left; }
+.rec .who b { font-size: 17px; } .rec .who small { color: var(--muted); font-size: 12.5px; }
+.rec .li { position: absolute; bottom: 14px; right: 16px; width: 26px; height: 26px; display: grid; place-items: center; background: #0a66c2; color: #fff; font: 800 14px/1 Arial, sans-serif; border-radius: 6px; }
+.recs-all { margin-top: 6px; }
+
+.rec .who .av { grid-row: span 3; width: 52px; height: 52px; border-radius: 50%; border: 2.5px solid var(--ink); object-fit: cover; box-shadow: 2px 2px 0 var(--ink); }
+.rec .who .ini { display: grid; place-items: center; background: var(--red); color: #fff; font: 800 22px/1 var(--f-display); }
