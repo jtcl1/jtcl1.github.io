@@ -955,10 +955,12 @@ html[lang="en"] .ms-cap { direction: ltr; }
 .journey .board .co-logo { display: block; width: clamp(64px, 6vw, 92px); height: auto; aspect-ratio: 1; object-fit: contain; margin: 0 auto 10px; border: 2.5px solid var(--ink); border-radius: 18px 22px 16px 20px; background: #fff; box-shadow: 3px 4px 0 var(--ink); transform: rotate(-3deg); }
 @media (max-width: 760px) { .journey .board .co-logo { position: absolute; top: -20px; inset-inline-end: -12px; width: 46px; margin: 0; border-radius: 12px; box-shadow: 2px 3px 0 var(--ink); transform: rotate(6deg); z-index: 2; } }
 
-/* social: client logo in place of the shop icon */
-.client-head .cl-logo { flex: none; height: 46px; min-width: 46px; max-width: 140px; display: grid; place-items: center; padding: 6px; background: var(--lb, #fff); border: 2.5px solid var(--ink); border-radius: 12px 14px 10px 13px; box-shadow: 2px 3px 0 var(--ink); transform: rotate(-4deg); overflow: hidden; }
-.client-head .cl-logo img { height: 100%; width: auto; max-width: 100%; object-fit: contain; }
-@media (max-width: 760px) { .client-head .cl-logo { height: 36px; min-width: 36px; max-width: 100px; padding: 4px; border-radius: 9px; } }
+/* social: the client's logo sits inside the red marker ring, in place of the name */
+.client-head .marker.has-logo { padding: 6px 22px; }
+.client-head .cl-logo { display: inline-flex; align-items: center; }
+.client-head .cl-logo[style] { background: var(--lb); padding: 6px 12px; border-radius: 10px; }
+.client-head .cl-logo img { display: block; height: clamp(40px, 4.2vw, 58px); width: auto; max-width: clamp(130px, 16vw, 220px); object-fit: contain; }
+@media (max-width: 760px) { .client-head .cl-logo img { height: 34px; max-width: 120px; } .client-head .marker.has-logo { padding: 4px 14px; } }
 
 /* social: category chips under the section title */
 .cat-chips { position: relative; z-index: 3; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 980px; margin: 18px auto 0; padding: 0 var(--gutter, 16px); }
